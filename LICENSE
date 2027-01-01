@@ -1,0 +1,14 @@
+Copyright (c) 2027 Geneon. All Rights Reserved.
+
+All brand assets, wordmarks, monograms, custom SVG icons, design tokens,
+guidelines (brand.md, DESIGN.md, llms.txt), processed reference photography,
+and brand guide portal files in this repository are proprietary to Geneon
+and are published solely for viewing and reference. No part of these materials
+may be copied, modified, redistributed, or used commercially or as a trademark
+without prior written permission from Geneon.
+
+Third-Party Fonts
+-----------------
+The open-source fonts bundled under `assets/fonts/` (IBM Plex Sans JP,
+IBM Plex Mono, LINE Seed JP, JetBrains Mono) remain licensed under their
+respective original SIL Open Font License 1.1 (OFL-1.1).

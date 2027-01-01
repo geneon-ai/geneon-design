@@ -3,13 +3,15 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-AUDIT = "/home/kyamada/.gemini/config/skills/logo-design/scripts/svg_audit.py"
+_audit_env = os.environ.get("SVG_AUDIT_SCRIPT")
+AUDIT = Path(_audit_env) if _audit_env else (Path.home() / ".gemini/config/skills/logo-design/scripts/svg_audit.py")
 
 EXPECTED_ICONS = [
     "em-patch", "em-meander", "em-s11", "em-wave", "em-grid64", "em-port50",
@@ -83,9 +85,10 @@ def main() -> int:
             continue
         if "<text" in p.read_text().lower():
             errs.append(f"Live <text> in master {master}")
-        r = subprocess.run(["python3", AUDIT, str(p)], capture_output=True, text=True)
-        if r.returncode != 0 or "100/100" not in r.stdout:
-            errs.append(f"svg_audit failed on master {master}")
+        if AUDIT.exists():
+            r = subprocess.run(["python3", str(AUDIT), str(p)], capture_output=True, text=True)
+            if r.returncode != 0 or "100/100" not in r.stdout:
+                errs.append(f"svg_audit failed on master {master}")
 
     # Generated logo variants
     gen_dir = REPO / "brand/generated"

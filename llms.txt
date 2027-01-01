@@ -14,8 +14,8 @@
 - `geneon-web` (public corporate & B2B LP): Reads `../geneon-design` directly. Independent of `geneon-studio`.
 
 ## Brand Core & Japanese Voice
-- **Manifesto (Posters/Hero)**: 電磁界設計から人間を排除する。 / OPEN RF · ENTER RF WORLD.
-- **B2B Sales / LP Framing**: Free RF engineers from manual trial-and-error loops so they can focus on architecture and physical verification. State physical metrics (GHz, dB, seconds, substrate) plainly; ZERO hype adjectives (`圧倒的`, `革新的`, `業界初`, `シームレス`, `seamless`, `revolutionary`, `game-changing`). Polite form (`です・ます`) for LP prose; plain/noun form for tables, badges, and slide bullets.
+- **Manifesto (Posters/Hero)**: 電磁界設計から人間を解放する / OPEN RF · ENTER RF WORLD. (No trailing `。` on 1-line copy; old phrase `人間を排除する` banned.)
+- **B2B Sales / LP Framing**: Free RF engineers from manual trial-and-error loops so they can focus on architecture and physical verification. State physical metrics (GHz, dB, seconds, substrate) plainly; ZERO hype adjectives (`圧倒的`, `革新的`, `業界初`, `シームレス`, `seamless`, `revolutionary`, `game-changing`). **NEVER put a trailing `。` on 1-line copy (headings, taglines, slide titles, poster slogans).** Polite form (`です・ます`) for multi-sentence LP/FAQ prose; plain/noun form for tables, badges, and slide bullets.
 
 ## Locked Logo System (v1.0.0)
 - **Wordmark (`Geneon`)**: `brand/masters/geneon-wordmark-master.svg` (`svg_audit` 100/100, 0 `<text>`). Title Case `Geneon`, vertical-stadium `R63/R28`, `SW=35/31`, unified `+18.5°` slant across `G` and `e`, kerning `[22, 22, 23, 18, 22]`. Clear space >= `0.5x` height; min width `88px`.

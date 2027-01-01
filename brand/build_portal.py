@@ -181,7 +181,7 @@ def fonts() -> str:
 
 # ---------- 各節 ----------
 NAV = [("overview", "00", "概要"), ("voice", "01", "方針とトーン"), ("logo", "02", "ロゴ体系"), ("color", "03", "色トークン"),
-       ("type", "04", "書体・余白・2 層 UI"), ("configurator", "05", "実寸 RF Configurator"), ("maximalism", "06", "万博 7 原則と吹き出し"),
+       ("type", "04", "書体・余白・角と影"), ("configurator", "05", "実寸 RF Configurator"), ("maximalism", "06", "万博 7 原則と吹き出し"),
        ("photo", "07", "写真 T1 / T2"), ("media", "08", "媒体 4 軸"), ("icons", "09", "アイコン 24 点"), ("docs", "10", "正本文書")]
 
 GRID = '<rect width="{w}" height="{h}" fill="#38BDF8"/><rect width="{w}" height="{h}" fill="url(#bp)"/>'
@@ -299,7 +299,7 @@ MINIS = [
     app_fig(720, 456, "RF コンソール(System UI Dark)のミニチュア"),
     # 軸 3: ポスターと OGP
     f'<svg viewBox="0 0 720 456" role="img" aria-label="ポスターと OGP のミニチュア"><rect width="720" height="456" fill="#fff"/><path d="M36 28H316V444H36Z" fill="#0F172A"/><svg x="28" y="20" width="280" height="416" viewBox="0 0 280 416">{GRID.format(w=280, h=416)}<svg x="0" y="0" width="280" height="200" viewBox="0 0 280 200"><defs><clipPath id="mc1"><path d="M0 0H110L0 64Z"/></clipPath></defs><image data-ph="t1_trace" width="280" height="210" preserveAspectRatio="xMidYMid slice" clip-path="url(#mc1)"/></svg><path d="M-10 70L132 -12H170L-10 92Z" fill="url(#ht)" stroke="#0F172A" stroke-width="3"/>{swarm((196, 6, "εr 3.66", "k", "dr", 13), (222, 24, "5.80 GHz", "w", "dl", 13), (212, 44, "50Ω LOCK", "y", "dl", 13), (-30, 140, "64×64 Cu", "k", "dr", 13), (-14, 158, "REV.A", "w", "dr", 13), (218, 168, "2.5D MoM", "k", "dl", 13), (224, 188, "28.0 GHz", "y", "ul", 13), (214, 272, "GERBER READY", "w", "ul", 13), (236, 290, "SMA", "k", "ur", 13), (-34, 244, "S11 -28.4", "y", "ur", 13), (-20, 264, "DRC OK", "w", "ur", 15))}'
-    f'<path d="M68 120H220V272H68Z" fill="#0F172A"/><path d="M60 112H212V264H60Z" {CARD}/>{topo(74, 126, 124)}<path d="M28 316H252V396H28Z" {CARD}/>{t(42, 350, "電磁界設計から", 25, cls="s")}{t(42, 382, "人間を排除する。", 25, cls="s")}<path d="M16 16H152V60H16Z" fill="#38BDF8"/>{logo(30, 26, 108)}</svg><path d="M28 20H308V436H28Z" fill="none" stroke="#0F172A" stroke-width="4"/>'
+    f'<path d="M68 120H220V272H68Z" fill="#0F172A"/><path d="M60 112H212V264H60Z" {CARD}/>{topo(74, 126, 124)}<path d="M28 316H252V396H28Z" {CARD}/>{t(42, 350, "電磁界設計から", 25, cls="s")}{t(42, 382, "人間を解放する", 25, cls="s")}<path d="M16 16H152V60H16Z" fill="#38BDF8"/>{logo(30, 26, 108)}</svg><path d="M28 20H308V436H28Z" fill="none" stroke="#0F172A" stroke-width="4"/>'
     f'<path d="M356 100H700V280H356Z" fill="#0F172A"/><svg x="348" y="92" width="344" height="180" viewBox="0 0 344 180">{GRID.format(w=344, h=180)}<path d="M236 190L344 128V160L292 190Z" fill="url(#ht)" stroke="#0F172A" stroke-width="3"/><path d="M12 12H196V76H12Z" fill="#38BDF8"/>{logo(28, 27, 152)}<path d="M20 92H204V160H20Z" {CARD}/>{t(34, 122, "ENTER", 22)}{t(34, 148, "RF WORLD.", 22)}{swarm((262, -6, "5.80 GHz", "w", "dl", 13), (300, 10, "εr 3.66", "k", "ul", 13), (284, 116, "REV.A", "k", "ul", 13), (214, 120, "DRC OK", "w", "ur", 13), (244, 132, "GERBER READY", "y", "ur", 13))}<path d="M228 20H324V116H228Z" fill="#fff" stroke="#0F172A" stroke-width="3"/>{topo(236, 28, 80)}</svg><path d="M348 92H692V272H348Z" fill="none" stroke="#0F172A" stroke-width="4"/>{t(348, 308, "OGP 1200×630", 18)}{t(348, 340, "左: 展示ポスター A1 / B1", 18, cls="s")}{t(348, 372, "数値は SAMPLE DATA", 18, cls="s")}</svg>',
     # 軸 4: 基板
     f'<svg viewBox="0 0 720 456" role="img" aria-label="実機基板と銘板のミニチュア">{GRID.format(w=720, h=456)}<path d="M52 44H492V428H52Z" fill="#fff" stroke="#0F172A" stroke-width="4"/><path d="M40 32H480V416H40Z" fill="#0F172A"/><path d="M52 44H468V404H52Z" fill="none" stroke="#fff" stroke-width="2"/><svg x="140" y="64" width="240" height="240" viewBox="0 0 64 64" shape-rendering="crispEdges"><path data-topo="patch" transform="rotate(-90 32 32)" fill="#FACC15"/></svg><path d="M252 304H268V384H252Z" fill="#FACC15"/><path d="M228 384H292V440H228Z" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>'
@@ -349,42 +349,6 @@ def swatches(group: dict, names: dict) -> str:
 def squeeze(css: str) -> str:
     """ページに埋め込む分だけ、注釈と字下げを落とす(配布する tokens.css はそのまま)。"""
     return re.sub(r"\n\s*", "\n", re.sub(r"/\*.*?\*/", "", css, flags=re.S)).strip()
-
-
-def surfaces() -> str:
-    """同じ HTML を 3 つの面に置いた RF パラメータ・インスペクタ。違うのは data-surface / data-theme だけ。"""
-    l, r, t, b = 36, 332, 8, 84  # プロットの枠(viewBox 340×104)
-    x, y = lambda f: l + (f - 5.2) / 1.2 * (r - l), lambda v: t - v / 40 * (b - t)
-    curve = "M" + "L".join(f"{x(f):.1f} {y(-.5 - 21.1 / (1 + ((f - 5.8) / .075) ** 2)):.1f}" for f in (5.8 + .6 * u * abs(u) for u in (i / 24 for i in range(-24, 25))))  # 共振の近くほど細かく刻む
-    svg = '<svg class="insp-plot" viewBox="0 0 340 104" role="img" aria-label="S11 の周波数特性。5.80 GHz で −21.6 dB（見本）">{}</svg>'
-    plot = (f'<g id="insp-g" class="insp-g"><path class="gr" d="'
-            + "".join(f"M{l} {y(v):g}H{r}" for v in (0, -10, -20, -30, -40)) + "".join(f"M{x(5.2 + k * .2):g} {t}V{b}" for k in range(7)) + '"/>'
-            + "".join(f'<text x="{l - 8}" y="{y(v) + 4:g}" text-anchor="end">{str(v).replace("-", "−")}</text>' for v in (0, -20, -40))
-            + "".join(f'<text x="{x(f):g}" y="100" text-anchor="{a}">{f:.2f}</text>' for f, a in ((5.2, "start"), (5.8, "middle"), (6.4, "end")))
-            + f'<path class="tr tr-target" d="M{l} {y(-20):g}H{r}"/><path class="tr tr-s11" d="{curve}"/><rect class="mk" x="{x(5.8) - 3:g}" y="{y(-21.6) - 3:.1f}" width="6" height="6"/></g>')
-    field = lambda n, v, u: f'<label class="insp-f"><span>{n}</span><span class="gn-num-field"><input value="{v}" inputmode="decimal" autocomplete="off"><span class="gn-num-unit">{u}</span></span></label>'
-    row = lambda k, n, v, lim, key="": f'<tr{key}><th scope="row">{k}<small>{n}</small></th><td class="gn-num">{v}</td><td class="gn-num gn-lim">{lim}</td></tr>'
-    body = ('<div class="gn-topbar"><span class="insp-id"><svg class="ic" aria-hidden="true"><use href="#gn-icon-em-patch"/></svg>PATCH_5G80 · REV.A</span><span class="insp-m">2.5D MoM</span></div>'
-            '<p class="gn-pane-head"><span>条件</span></p><div class="insp-in">' + field("中心周波数", "5.80", "GHz") + field("比誘電率", "3.66", "εr") + '</div>'
-            '<p class="gn-pane-head"><span>結果</span><span>SAMPLE DATA</span></p>{plot}'
-            + '<div class="gn-table-wrap"><table class="gn-table"><thead><tr><th>項目</th><th class="gn-num">値</th><th class="gn-num">目標</th></tr></thead><tbody>'
-            + row("S11", "反射", "−21.6 dB", "≤ −20.0", ' class="is-key"') + row("S21", "結合", "−17.0 dB", "≤ −15.0") + row("BW", "−10 dB 帯域", "166 MHz", "≥ 150") + '</tbody></table></div>'
-            '<div class="insp-act"><button class="gn-btn gn-btn-run" type="button"><svg class="ic" aria-hidden="true"><use href="#gn-icon-app-play"/></svg>計算を実行</button><button class="gn-btn gn-btn-secondary" type="button">保存</button>'
-            '<button class="gn-btn gn-btn-ghost" type="button">戻す</button><button class="gn-btn gn-btn-danger" type="button">削除</button></div>'
-            '<div class="gn-statusbar"><span>READY 4.2 s</span><span style="margin-left:auto">Cu 18μm</span></div>')
-    USE = '<use href="#insp-g"/>'  # 図は 1 度だけ書き、色は置いた面の変数を継ぐ
-    return "".join(f'<figure><figcaption>{n}<code>{c}</code></figcaption><div class="gn-console insp" {a}>{body.replace("{plot}", svg.format(plot if c == "brand" else USE))}</div></figure>' for n, c, a in (
-        ("Brand", "brand", 'data-surface="brand"'), ("System UI Light", "app", 'data-surface="app"'), ("System UI Dark", "app / dark", 'data-surface="app" data-theme="dark"')))
-
-
-def tiers() -> str:
-    """System UI のボタン階層。上ほど強い。"""
-    play = '<svg class="ic" aria-hidden="true"><use href="#gn-icon-app-play"/></svg>'
-    rows = (("run", play + "計算を実行", "ソルバの実行だけ。1 画面に 1 つ"), ("primary", "適用", "フォームの主操作"), ("secondary", "保存", "並びの操作"),
-            ("ghost", "戻す <kbd>Ctrl Z</kbd>", "取り消しや補助。枠なし"), ("danger", "削除", "赤は文字と細い枠だけ"), ("danger", "削除する", "最終確認の画面（.gn-float）の中だけ塗る"))
-    body = "".join(f'<div class="tier"><span{' class="gn-float"' if "削除する" in t else ""}><button class="gn-btn gn-btn-{k}" type="button">{t}</button></span><div><b>.gn-btn-{k}</b><p>{d}</p></div></div>' for k, t, d in rows)
-    return "".join(f'<figure><figcaption>{n}</figcaption><div class="gn-console insp" {a}>{body}</div></figure>' for n, a in (
-        ("System UI Light", 'data-surface="app"'), ("System UI Dark", 'data-surface="app" data-theme="dark"')))
 
 
 def lum(h: str) -> float:
@@ -476,8 +440,7 @@ def main() -> None:
         "RATIO": "".join(f'<div class="bg-{k}" style="flex:{ratio[k][:-1]};background:{COL["brand"][k]["$value"]};color:{"#FFFFFF" if k == "ink" else "#0F172A"}"><b>{ratio[k]}</b>{n}</div>' for k, n in (("sky", "Sky"), ("ink", "Ink"), ("white", "White"), ("yellow", "Yellow"))),
         "SW_PRIM": swatches(COL["brand"], names), "SW_SEM": swatches(COL["semantic"], names), "WCAG": wcag(),
         "FORBIDDEN": md(sec(BRAND, "禁止配色")), "TYPE_RULES": md(s4[s4.rindex("|\n") + 2:]), "TYPE_SCALE": scale,
-        "SURFACES": surfaces(), "TIERS": tiers(), "SURFACE_TABLE": table(tbl(sec(DESIGN, "2-1-B.")), "tk2"),
-        "LADDER": "".join(f'<div><span>{v}</span><code>--gn-space-{k}</code><i style="width:{v}"></i></div>' for k, v in TOK["spacing"].items()),
+                "LADDER": "".join(f'<div><span>{v}</span><code>--gn-space-{k}</code><i style="width:{v}"></i></div>' for k, v in TOK["spacing"].items()),
         "LAWS": "".join(f'<article class="law">{f}<div><h4>{inline(a)}</h4><p>{inline(b)}</p></div></article>' for f, (a, b) in zip(LAW_FIGS, laws)),
         "ZFIG": ZFIG, "LAYERS": table(tbl(sec(BRAND, "5-2."))),
         "PARTS": "".join(f'<div class="part">{f}<div class="md">{md("- " + p)}</div></div>' for f, p in zip(PART_FIGS, parts)),

@@ -95,8 +95,7 @@ LP・ポスター・Canva・動画のネオブルータリズム装飾を、毎�
 | コンポーネント | クラス / トークン | 仕様 |
 |---|---|---|
 | **ナビゲーション** | `.gn-nav` | 高さ `64px`、下端 `3px solid #0F172A`、`960px` 未満でモバイルメニューへ格納。左端は必ず `Geneon` 単体ワードマーク（`G Geneon` 二重表記禁止）。 |
-| **ボタン・操作系** | `.gn-btn`（`.gn-btn-run` / `.gn-btn-primary` / `.gn-btn-secondary` / `.gn-btn-ink` / `.gn-btn-ghost` / `.gn-btn-danger`） | Brand 層は最小 `44–48px`・`3px` 墨枠・ハード影。App 層（`[data-surface="app"]`）は `32px`（密 `28px`）・`1px` 枠・影なし・ホバー移動禁止。App 層の通常主操作 `.gn-btn-primary` はモノクローム（Light `#0F172A` / Dark `#F8FAFC`）、黄は画面内唯一の物理実行 `.gn-btn-run` 専用、`.gn-btn-danger` は静かな赤文字＋極細赤枠（最終確認モーダル `.gn-float` 内のみ赤塗り）。 |
-| **単位付き数値入力** | `.gn-num-field` | 数値入力と右端の単位セル（`5.80 \| GHz` 等）を一体化し、`tabular-nums`・`1px` 枠で組む精密計器フィールド。 |
+| **ボタン・操作系（Brand 層）** | `.gn-btn`（`.gn-btn-primary` / `.gn-btn-secondary` / `.gn-btn-ink`） | Brand 層（LP・ポータル等）の操作ボタン（最小 `44–48px`・`3px` 墨枠・ハード影）。※**System UI 層（App 向けボタン・入力・表・ワークベンチ部品）は v2.0 として実プロダクト設計時に `ui-research` からゼロ設計して追加予定**（色・寸法変数のみ先行保持）。 |
 | **製図背景** | `.gn-blueprint` | `#38BDF8` 地＋純 SVG パターン 2 段方眼（`20px` `#E0F2FE` / `80px` `#FFFFFF`）。CSS `linear-gradient` を使わない。 |
 | **絶縁フレーム・カード** | `.gn-frame` / `.gn-island` / `.gn-insulate` / `.gn-kpi` / `.gn-pair` | 白絶縁縁（`12–16px`）＋全周 `3–4px` 墨枠＋ハード影。 |
 | **データ表** | `.gn-table` | 見出し行は墨地 `#0F172A` × 黄字 `#FACC15`、強調行は黄地 `#FACC15` × 墨字 `#0F172A`、`tabular-nums` 必須。根拠未実測の例示値には必ず `SAMPLE DATA` を明記する。 |
@@ -124,7 +123,7 @@ Canva インポート用ネイティブ編集可能 `.pptx` およびプレゼ�
 | **配色・影** | 4 色ベタ塗り＋`0px` 角＋全周 `3–4px` 墨枠＋ハード影 | 濃いコバルト `#1D4ED8/#1E40AF`、紫グラデ、ぼかし影、角丸カード、片側 `border-left` 色帯 |
 | **競合分離** | 64×64 銅箔トポロジ・S11 共振曲線・FDTD 波面・T1/T2 写真 | **スミスチャート**、**Serif 体**、汎用リロード矢印、マウスカーソル、Wi-Fi 弧 |
 | **写真** | `prepare_brand_photo.py` で事前焼き込みした T1 / T2＋`licenses.md` | 生カラー写真直貼り、CSS `filter` 疑似加工、`UNCALIBRATED` 映り込み放置 |
-| **コピー** | 周波数・dB・秒数などの物理実測で静かに言い切る | 根拠なき数値捏造、空疎な誇張語（`圧倒的`/`革新的`/`業界初`/`seamless`/`revolutionary` 等） |
+| **コピー** | 周波数・dB・秒数などの物理実測で静かに言い切る。**1 行コピー（見出し・宣言・タグライン）は末尾に「。」を付けない** | 根拠なき数値捏造、空疎な誇張語（`圧倒的`/`革新的`/`業界初`/`seamless`/`revolutionary` 等）、**1 行コピー末尾の「。」**、旧表現「人間を排除する」 |
 
 ---
 

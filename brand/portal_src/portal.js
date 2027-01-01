@@ -148,7 +148,7 @@ const S = {
   sur: { label: 'SURROGATE', over: .4, time: .3, mesh: 0, flag: 'surrogate', iter: 40 }
 };
 const c = { f: 'patch', s: 'mom', t: '20' };
-const c0 = { ...c }, con = $('#con'), neg = v => v.toFixed(1).replace('-', '−'), db = v => neg(v) + ' dB';
+const c0 = { ...c }, neg = v => v.toFixed(1).replace('-', '−'), db = v => neg(v) + ' dB';
 const SIZE = { bpf: 18, patch: 16, array: 21.4 }, FLOOR = -40;
 function s11(p, depth, f) { return -.5 - (depth - .5) * Math.max(...p.poles.map((o, i) => (p.poles.length > 1 && o ? .86 : 1) / (1 + ((f - p.f0 - o) / p.w) ** 2))); }
 /* S21: BPF は通過特性、アンテナは隣接プローブとの結合。Meas: S11 を少しずらして波打たせた「実測の見本」 */
@@ -169,14 +169,13 @@ function render() {
   V = { p, depth, g, W, H, L: 48, R: 16, T: 16, B: 44, F0: p.f0 - p.span / 2 };
   if (cur === null || Math.abs(cur - p.f0) > p.span / 2) cur = p.f0;
   const line = fn => { let d = ''; for (let i = 0; i <= 480; i++) { const f = V.F0 + p.span * i / 480; d += `${i ? 'L' : 'M'}${X(f).toFixed(1)} ${Y(fn(f)).toFixed(1)}`; } return d; };
-  let o = '', hot = '';
+  let o = '';
   for (let v = 0; v >= FLOOR; v -= 5) o += `<path class="${v % 10 ? 'gr2' : 'gr'}" d="M${V.L} ${Y(v)}H${W - V.R}"/>` + (v % 10 ? '' : `<text x="${V.L - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`);
   for (let i = 0; i <= 8; i++) { const f = V.F0 + p.span * i / 8; o += `<path class="${i % 2 ? 'gr2' : 'gr'}" d="M${X(f)} ${V.T}V${H - V.B}"/>` + (i % 2 ? '' : `<text x="${X(f)}" y="${H - V.B + 16}" text-anchor="${i === 8 ? 'end' : 'middle'}">${f.toFixed(fx)}</text>`); }
-  for (let i = 0; i <= 480; i++) { const f = V.F0 + p.span * i / 480, v = s11(p, depth, f); if (v <= -10) hot += `${hot ? 'L' : 'M'}${X(f).toFixed(1)} ${Y(v).toFixed(1)}`; }
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = o + `<path class="ax" d="M${V.L} ${V.T}V${H - V.B}H${W - V.R}"/><text x="${(V.L + W - V.R) / 2}" y="${H - 8}" text-anchor="middle">周波数 [GHz]</text><text transform="translate(12 ${(V.T + H - V.B) / 2}) rotate(-90)" text-anchor="middle">振幅 [dB]</text>`
-    + `<path class="tr tr-target" d="M${V.L} ${Y(-t)}H${W - V.R}"/><path class="tr tr-s21 app-only" d="${line(f => s21(p, f))}"/><path class="tr tr-meas app-only" d="${line(f => meas(p, depth, f))}"/>`
-    + `<path class="tr tr-s11" d="${line(f => s11(p, depth, f))}"/><path class="hot" d="${hot}"/><rect class="mk" x="${X(p.f0) - 4}" y="${Y(peak) - 4}" width="8" height="8"/><path class="tr-cur" id="cur"/>`;
+    + `<path class="tr tr-target" d="M${V.L} ${Y(-t)}H${W - V.R}"/><path class="tr tr-s21" d="${line(f => s21(p, f))}"/><path class="tr tr-meas" d="${line(f => meas(p, depth, f))}"/>`
+    + `<path class="tr tr-s11" d="${line(f => s11(p, depth, f))}"/><rect class="mk" x="${X(p.f0) - 4}" y="${Y(peak) - 4}" width="8" height="8"/><path class="tr-cur" id="cur"/>`;
   const spec = [['S11（中心）', db(peak)], ['中心周波数', p.f0.toFixed(2) + ' GHz'], ['−10 dB 帯域', Math.round((hi - lo) * 1000) + ' MHz'], ['計算時間', s.time.toFixed(1) + ' s'], ['基板', 'εr 3.66'], ['外形', p.size]];
   $('#specs').innerHTML = spec.map(([a, b], i) => `<div${i ? '' : ' class="is-selected"'}><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   const k = x => `<span class="gn-tok-key">${x}</span>`, q = x => `<span class="gn-tok-str">${x}</span>`;
@@ -188,7 +187,7 @@ function read() {
   const { p, depth, H, T, B } = V, x = X(cur).toFixed(1);
   $('#cur').setAttribute('d', `M${x} ${T}V${H - B}`);
   $('#con-cur').value = cur.toFixed(3);
-  $('#read').innerHTML = `<span>CURSOR ${cur.toFixed(3)} GHz</span><span>S11 ${neg(s11(p, depth, cur))}</span><span class="app-only">S21 ${neg(s21(p, cur))}</span><span class="app-only">Meas ${neg(meas(p, depth, cur))}</span><span>dB</span>`;
+  $('#read').innerHTML = `<span>CURSOR ${cur.toFixed(3)} GHz</span><span>S11 ${neg(s11(p, depth, cur))}</span><span>S21 ${neg(s21(p, cur))}</span><span>Meas ${neg(meas(p, depth, cur))}</span><span>dB</span>`;
 }
 function probe() {
   const [x, y] = pos, mm = v => ((v + .5) / 64 * SIZE[c.f]).toFixed(2), v = V.g[y][x];
@@ -218,16 +217,6 @@ $('#con-csv').onclick = () => {
 };
 $('#con-run').onclick = e => { const b = e.currentTarget; if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); $('#st').textContent = '計算中'; setTimeout(() => { b.removeAttribute('aria-busy'); render(); }, 700); };
 
-/* 見た目の切替と、Brand 版との実測比較 */
-const wear = v => { con.dataset.surface = v === 'brand' ? 'brand' : 'app'; if (v === 'brand') delete con.dataset.theme; else con.dataset.theme = v; };
-let skin = 'dark';
-group($('#skin'), v => { skin = v; wear(v); render(); });
-function compare() {
-  const at = v => { wear(v); const g = (s, p) => getComputedStyle($(s))[p], sh = g('#con', 'boxShadow'); return [g('#con', 'borderTopWidth'), sh === 'none' ? 'なし' : sh.match(/-?\d+px/g).slice(0, 3).join(' '), $('#con-run').offsetHeight + 'px', $$('#s11 .tr').filter(e => e.getClientRects().length).length + ' 本', con.offsetHeight + 'px']; };
-  const a = at('dark'), b = at('brand'); wear(skin);
-  $('#cmp').innerHTML = ['枠線', '常に付く影', '実行ボタンの高さ', 'グラフの線', 'コンソール全体の高さ'].map((n, i) => `<tr><th scope="row">${n}</th><td>${a[i]}</td><td>${b[i]}</td></tr>`).join('');
-}
-
 /* 実寸トークン */
 function live() {
   const w = innerWidth, cs = (s, p) => getComputedStyle($(s))[p], sh = cs('#maximalism .gn-insulate', 'boxShadow').match(/-?\d+(\.\d+)?px/g).slice(0, 3).join(' ');
@@ -236,24 +225,8 @@ function live() {
     ['border-radius', cs('.gn-frame', 'borderTopLeftRadius')], ['枠線', cs('.gn-frame', 'borderTopWidth')], ['hard-shadow（shadow-lg）', sh]];
   $('#live').innerHTML = rows.map(([a, b]) => `<tr><th scope="row">${a}</th><td class="gn-num" style="text-align:left;white-space:normal">${b}</td></tr>`).join('');
 }
-let rz; addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { render(); compare(); live(); }); });
-render(); compare(); live(); document.fonts.ready.then(() => { render(); compare(); });
-
-/* 6 状態の試作フォーム */
-{
-  const f = $('#demo'), i = $('#demo-f'), h = $('#demo-h'), out = $('#demo-out'), b = $('[type=submit]', f); let tm;
-  const empty = () => { out.innerHTML = '<div class="gn-empty"><p class="body-1">まだ結果がありません</p><p class="small">周波数を入れて「計算する」を押してください。</p></div>'; };
-  const ok = on => { i.setAttribute('aria-invalid', !on); h.className = on ? 'gn-hint' : 'gn-hint gn-hint-error'; h.textContent = on ? '1〜40 の数値を入れてください。' : '計算できません。1〜40 の数値に直してください。'; };
-  const stop = () => { clearTimeout(tm); b.removeAttribute('aria-busy'); };
-  f.addEventListener('submit', e => {
-    e.preventDefault(); stop(); const v = Number(i.value), good = i.value.trim() !== '' && v >= 1 && v <= 40; ok(good);
-    if (!good) { empty(); i.focus(); return; }
-    b.setAttribute('aria-busy', 'true'); out.innerHTML = '<div class="sk" role="status" aria-label="計算中"><div class="gn-skeleton"></div><div class="gn-skeleton"></div><div class="gn-skeleton"></div></div>';
-    tm = setTimeout(() => { stop(); out.innerHTML = `<div class="gn-kpi gn-kpi-yellow"><p class="gn-kpi-label">S11 @ ${v.toFixed(2)} GHz / SAMPLE DATA</p><p class="gn-kpi-value">−21.6 <small>dB</small></p></div>`; }, 900);
-  });
-  f.addEventListener('reset', () => { stop(); ok(true); empty(); });
-  empty();
-}
+let rz; addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { render(); live(); }); });
+render(); live(); document.fonts.ready.then(() => { render(); });
 
 /* 万博ステージ */
 {

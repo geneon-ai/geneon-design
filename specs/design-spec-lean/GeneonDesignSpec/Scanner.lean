@@ -206,7 +206,7 @@ def scanLine (relPath : String) (styleFile docOrCode isLogoOrIconSvg : Bool) (li
     if containsSubstr l "smith-chart" || containsSubstr l "smithchart" || containsSubstr l "smith_chart" || containsSubstr line "スミスチャート" then
       vs := vs ++ [⟨relPath, lineNo, .g3CompetitorSmith, "競合重複モチーフ（スミスチャート）の言及・描画を検出", ex⟩]
     let hypeTerms : List String :=
-      [ "圧倒的", "革新的", "業界初", "魔法のような", "シームレス"
+      [ "圧倒的", "革新的", "業界初", "魔法のような", "シームレス", "人間を排除"
       , "revolutionary", "game-changing", "seamless", "supercharge", "cutting edge", "world class"
       ]
     if let some hit := hypeTerms.find? (fun w => containsCI line w) then

@@ -44,14 +44,10 @@ with sync_playwright() as p:
             ok = ok and r["sky"] >= 35 and words[1] <= 4
             bad += not ok; print("PASS" if ok else "FAIL", w, d, r)
             f = QA / f"_{w}_{d}.png"; g.locator("#stage").screenshot(path=str(f)); ims.append(Image.open(f).convert("RGB"))
-        for k in ("dark", "light", "brand"):
-            g.click(f"#skin [value={k}]"); g.mouse.move(2, 2)
-            v = [share(g.locator("#con").screenshot(), YEL)]
-            if k != "brand":
-                for q in ("bpf", "array", "patch"):
-                    g.click(f"[data-cfg=f] [value={q}]"); v.append(share(g.locator("#con").screenshot(), YEL))
-                bad += max(v) > 3
-            print("参考" if k == "brand" else "PASS" if max(v) <= 3 else "FAIL", w, k, "黄の面積 %", [round(x, 2) for x in v])
+        v = []
+        for q in ("bpf", "array", "patch"):
+            g.click(f"[data-cfg=f] [value={q}]"); g.mouse.move(2, 2); v.append(share(g.locator("#con").screenshot(), YEL))
+        bad += max(v) > 3; print("PASS" if max(v) <= 3 else "FAIL", w, "コンソールの黄の面積 %", [round(x, 2) for x in v])
         if w == 1440:
             g.click("#t-m3"); g.evaluate(BLACK, "#p-m3 image"); g.wait_for_timeout(200)
             m = Image.open(io.BytesIO(g.locator("#p-m3 .mini svg").first.screenshot())).convert("RGB"); z = m.width / 720

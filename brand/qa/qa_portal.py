@@ -84,12 +84,6 @@ def interact(g, w):
         g.locator("#p-prim .swt").first.locator("button").nth(i).click(); g.wait_for_timeout(80)
         ok(T + f"色コピー {want}", clip() == want)
     # 6 状態
-    g.fill("#demo-f", "99"); g.click("#demo [type=submit]")
-    ok(T + "Error 表示", g.get_attribute("#demo-f", "aria-invalid") == "true")
-    g.fill("#demo-f", "5.8"); g.click("#demo [type=submit]")
-    ok(T + "Loading 表示", g.locator("#demo-out .gn-skeleton").count() == 3)
-    g.wait_for_selector("#demo-out .gn-kpi"); ok(T + "結果表示", True)
-    g.click("#demo [type=reset]"); ok(T + "Empty 表示", g.locator("#demo-out .gn-empty").is_visible())
     # Configurator 3×3×3
     seen = set()
     for f in ("bpf", "patch", "array"):
@@ -106,15 +100,10 @@ def interact(g, w):
         g.click(f"[data-cfg={k}] [value='{v}']")
     # 2 層の面: 1px・影なし・32px・ホバー移動なし ↔ 旧 Brand
     st = lambda s, p: g.locator(s).first.evaluate(f"e => getComputedStyle(e).{p}")
-    for k, bw, sh, hh in (("light", "1px", True, 32), ("brand", "3px", False, 44), ("dark", "1px", True, 32)):
-        g.click(f"#skin [value={k}]"); g.hover("#con-run"); g.wait_for_timeout(350)
-        rad = g.evaluate("[...document.querySelectorAll('#con, #con *')].every(e => getComputedStyle(e).borderTopLeftRadius === '0px')")
-        flat = g.evaluate("[...document.querySelectorAll('#con, #con *')].every(e => getComputedStyle(e).boxShadow === 'none')")
-        move = st("#con-run", "transform") == "none"
-        ok(T + f"面 {k}: 枠 {bw}・影・高さ・移動・0px 角", st("#con", "borderTopWidth") == bw and flat == sh and g.locator("#con-run").bounding_box()["height"] >= hh and (move or not sh) and rad and overflow(g) <= 0)
-        if sh: ok(T + f"面 {k}: 操作部品 32 / 28px", g.locator("#con-run").bounding_box()["height"] == 32 and g.locator("#con .gn-tab").first.bounding_box()["height"] in (28, 30))
+    g.hover("#con-run"); g.wait_for_timeout(200)
+    flat = g.evaluate("[...document.querySelectorAll('#con, #con *')].every(e => { const c = getComputedStyle(e); return c.borderTopLeftRadius === '0px' && c.boxShadow === 'none'; })")
+    ok(T + "コンソール: 1px 枠・影なし・0px 角・ホバー移動なし・32px", flat and st("#con", "borderTopWidth") == "1px" and st("#con-run", "transform") == "none" and g.locator("#con-run").bounding_box()["height"] == 32 and g.locator("#con .gn-tab").first.bounding_box()["height"] == 28, str(g.locator("#con .gn-tab").first.bounding_box()["height"]))
     ok(T + "Dark の地と 4 系列の色", st("#con .gn-pane", "backgroundColor") == "rgb(15, 23, 42)" and [st(f"#s11 .tr-{k}", "stroke") for k in ("s11", "s21", "target", "meas")] == ["rgb(56, 189, 248)", "rgb(52, 211, 153)", "rgb(250, 204, 21)", "rgb(248, 250, 252)"])
-    ok(T + "Brand 版との実測比較", "1px" in g.locator("#cmp").inner_text() and "6px 6px 0px" in g.locator("#cmp").inner_text())
     g.locator("#s11").scroll_into_view_if_needed(); a = g.locator("#read").inner_text(); bx = g.locator("#s11").bounding_box(); g.mouse.move(bx["x"] + bx["width"] * .3, bx["y"] + 60); b1 = g.locator("#read").inner_text()
     g.focus("#s11"); g.keyboard.press("ArrowRight"); ok(T + "カーソル読取(指す・矢印キー)", a != b1 != g.locator("#read").inner_text() and "GHz" in b1)
     a = g.locator("#topo-r").inner_text(); g.focus("#topo"); g.keyboard.press("ArrowUp"); g.keyboard.press("ArrowLeft"); ok(T + "銅箔の座標読取", a != g.locator("#topo-r").inner_text() and "mm" in a)
@@ -125,16 +114,7 @@ def interact(g, w):
     g.click("[data-cfg=f] [value=bpf]"); g.click("#con-reset"); ok(T + "条件を戻す", "patch_5g80_s20" in g.locator("#con-file").inner_text())
     g.mouse.move(2, 2)
     ok(T + "Hero のアイコンの意味", g.evaluate("[...document.querySelectorAll('.hero .gn-btn use')].map(u => u.getAttribute('href')).join()") == "#gn-icon-app-copy,#gn-icon-app-download,#gn-icon-app-download")
-    ok(T + "Ghost / Danger 標本と 2 層対比表", g.locator("#type .states .gn-btn-ghost, #type .states .gn-btn-danger").count() == 2 and g.locator(".tk2 tbody tr").count() == 9)
-    # 04 インスペクタ: 黄の塗りは実行だけ、赤は塗らない、選択行は箱で囲まない
-    for k, rail, red, foc in (("System UI Light", "rgb(15, 23, 42)", "rgb(185, 28, 28)", "rgb(15, 23, 42)"), ("System UI Dark", "rgb(250, 204, 21)", "rgb(248, 113, 113)", "rgb(56, 189, 248)")):
-        f = g.locator(".duo figure", has_text=k); q = lambda s, p, e="": f.locator(s).first.evaluate(f"(x) => getComputedStyle(x, '{e}' || null).{p}")
-        yel = f.evaluate("e => [...e.querySelectorAll('.insp *')].filter(x => getComputedStyle(x).backgroundColor === 'rgb(250, 204, 21)').map(x => x.className).join()")
-        ok(T + f"{k}: 黄の面は実行だけ・削除は塗らない", yel == "gn-btn gn-btn-run" and q(".gn-btn-danger", "backgroundColor") == "rgba(0, 0, 0, 0)" and q(".gn-btn-danger", "color") == red, yel)
-        ok(T + f"{k}: 選択行は 2px レール、左右の枠なし", q("tr.is-key", "outlineStyle") == "none" and q(".gn-table-wrap", "borderLeftWidth") == "0px" and q("tr.is-key th", "width", "::before") == "2px" and q("tr.is-key th", "backgroundColor", "::before") == rail)
-        f.locator(".gn-num-field input").first.focus()
-        ok(T + f"{k}: 単位付き入力のフォーカス", q(".gn-num-field", "borderTopColor") == foc and "inset" in q(".gn-num-field", "boxShadow") and f.locator(".gn-num-unit").all_inner_texts() == ["GHz", "εr"])
-        ok(T + f"{k}: ボタンが 1 行に収まる", len({b["y"] for b in (e.bounding_box() for e in f.locator(".insp-act .gn-btn").all())}) == 1)
+    ok(T + "仮の System UI 標本が残っていない", g.evaluate("!document.querySelector('#skin,#cmp,.duo,.tiers,.states,.gn-btn-run,.gn-num-field,[data-surface=app]:not(#con)')") and g.locator("#type .gn-frame").last.get_attribute("id") == "v2" and g.locator("#v2").is_visible())
     ok(T + "05 の入力値は本文色", g.evaluate("getComputedStyle(document.querySelector('#con-cur')).color === getComputedStyle(document.querySelector('#con')).color"))
     g.fill("#con-cur", "5.9"); g.keyboard.press("Enter"); a = g.locator("#read").inner_text(); g.fill("#con-cur", "99"); g.keyboard.press("Enter"); b1 = g.input_value("#con-cur"); g.fill("#con-cur", "x"); g.keyboard.press("Enter")
     ok(T + "読み取り周波数の入力(反映・範囲外・文字)", "5.900 GHz" in a and b1 == "6.400" == g.input_value("#con-cur"), b1)
@@ -228,10 +208,8 @@ with sync_playwright() as p:
         g.wait_for_timeout(2200)
         if w == 1440:
             shot(g, "#overview", "qa_desktop_01_hero.png", 1040)
-            parts = []
-            for k in ("dark", "light", "brand"):
-                g.click(f"#skin [value={k}]"); g.mouse.move(2, 2); shot(g, "#skin", f"_c_{k}.png", 900 if k != "brand" else 1300, -16); parts.append(QA / f"_c_{k}.png")
-            join(parts, QA / "qa_desktop_02_console_dark_light_before.png"); g.click("#skin [value=dark]")
+            shot(g, "#configurator", "qa_desktop_02_console.png", 1000)
+            shot(g, "#type", "qa_desktop_05_type.png", 2300)
             shot(g, "#maximalism", "qa_desktop_03_expo_95.png", 1270)
             shot(g, "#icons", "qa_desktop_04_icons_24.png", 1280)
             if "--all" in sys.argv:
@@ -247,7 +225,7 @@ with sync_playwright() as p:
             for k in range(0, len(ims), 4): join(ims[k:k + 4], QA / f"_tab_{k // 4}.png", horiz=True)
         if w == 390:
             ims = []
-            for k, sel in enumerate(("#overview", "#configurator", "#maximalism", "#icons")):
+            for k, sel in enumerate(("#overview", "#type", "#configurator", "#maximalism", "#icons")):
                 shot(g, sel, f"_m{k}.png", 1900, 0 if k else -64); ims.append(QA / f"_m{k}.png")
             join(ims, QA / "qa_mobile_390.png", horiz=True)
             if "--all" in sys.argv:

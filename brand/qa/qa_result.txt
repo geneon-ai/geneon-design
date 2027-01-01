@@ -22,33 +22,16 @@ PASS [1440] Semantic タブ
 PASS [1440] Primitive タブ
 PASS [1440] 色コピー #38BDF8
 PASS [1440] 色コピー var(--gn-sky)
-PASS [1440] Error 表示
-PASS [1440] Loading 表示
-PASS [1440] 結果表示
-PASS [1440] Empty 表示
 PASS [1440] Configurator 27 通りがすべて異なり目標を満たす
-PASS [1440] 面 light: 枠 1px・影・高さ・移動・0px 角
-PASS [1440] 面 light: 操作部品 32 / 28px
-PASS [1440] 面 brand: 枠 3px・影・高さ・移動・0px 角
-PASS [1440] 面 dark: 枠 1px・影・高さ・移動・0px 角
-PASS [1440] 面 dark: 操作部品 32 / 28px
+PASS [1440] コンソール: 1px 枠・影なし・0px 角・ホバー移動なし・32px  28
 PASS [1440] Dark の地と 4 系列の色
-PASS [1440] Brand 版との実測比較
 PASS [1440] カーソル読取(指す・矢印キー)
 PASS [1440] 銅箔の座標読取
 PASS [1440] 計算を実行
 PASS [1440] CSV 書き出し
 PASS [1440] 条件を戻す
 PASS [1440] Hero のアイコンの意味
-PASS [1440] Ghost / Danger 標本と 2 層対比表
-PASS [1440] System UI Light: 黄の面は実行だけ・削除は塗らない  gn-btn gn-btn-run
-PASS [1440] System UI Light: 選択行は 2px レール、左右の枠なし
-PASS [1440] System UI Light: 単位付き入力のフォーカス
-PASS [1440] System UI Light: ボタンが 1 行に収まる
-PASS [1440] System UI Dark: 黄の面は実行だけ・削除は塗らない  gn-btn gn-btn-run
-PASS [1440] System UI Dark: 選択行は 2px レール、左右の枠なし
-PASS [1440] System UI Dark: 単位付き入力のフォーカス
-PASS [1440] System UI Dark: ボタンが 1 行に収まる
+PASS [1440] 仮の System UI 標本が残っていない
 PASS [1440] 05 の入力値は本文色
 PASS [1440] 読み取り周波数の入力(反映・範囲外・文字)  6.400
 PASS [1440] T2 は長辺 480px 以上
@@ -87,7 +70,7 @@ PASS [1440] 目次 11 節の移動と現在位置
 PASS [1440] 操作後も横スクロール 0  [1440, 1440]
 PASS [1440] コンソールエラー 0・外部通信 0
 
-88 checks, 0 fail []
+71 checks, 0 fail []
 PASS [820] 横スクロール 0  [820, 820]
 PASS [820] 枠からのはみ出し 0
 PASS [820] ローカル書体
@@ -112,33 +95,16 @@ PASS [820] Semantic タブ
 PASS [820] Primitive タブ
 PASS [820] 色コピー #38BDF8
 PASS [820] 色コピー var(--gn-sky)
-PASS [820] Error 表示
-PASS [820] Loading 表示
-PASS [820] 結果表示
-PASS [820] Empty 表示
 PASS [820] Configurator 27 通りがすべて異なり目標を満たす
-PASS [820] 面 light: 枠 1px・影・高さ・移動・0px 角
-PASS [820] 面 light: 操作部品 32 / 28px
-PASS [820] 面 brand: 枠 3px・影・高さ・移動・0px 角
-PASS [820] 面 dark: 枠 1px・影・高さ・移動・0px 角
-PASS [820] 面 dark: 操作部品 32 / 28px
+PASS [820] コンソール: 1px 枠・影なし・0px 角・ホバー移動なし・32px  28
 PASS [820] Dark の地と 4 系列の色
-PASS [820] Brand 版との実測比較
 PASS [820] カーソル読取(指す・矢印キー)
 PASS [820] 銅箔の座標読取
 PASS [820] 計算を実行
 PASS [820] CSV 書き出し
 PASS [820] 条件を戻す
 PASS [820] Hero のアイコンの意味
-PASS [820] Ghost / Danger 標本と 2 層対比表
-PASS [820] System UI Light: 黄の面は実行だけ・削除は塗らない  gn-btn gn-btn-run
-PASS [820] System UI Light: 選択行は 2px レール、左右の枠なし
-PASS [820] System UI Light: 単位付き入力のフォーカス
-PASS [820] System UI Light: ボタンが 1 行に収まる
-PASS [820] System UI Dark: 黄の面は実行だけ・削除は塗らない  gn-btn gn-btn-run
-PASS [820] System UI Dark: 選択行は 2px レール、左右の枠なし
-PASS [820] System UI Dark: 単位付き入力のフォーカス
-PASS [820] System UI Dark: ボタンが 1 行に収まる
+PASS [820] 仮の System UI 標本が残っていない
 PASS [820] 05 の入力値は本文色
 PASS [820] 読み取り周波数の入力(反映・範囲外・文字)  6.400
 PASS [820] T2 は長辺 480px 以上
@@ -181,7 +147,7 @@ PASS [820] 目次 11 節の移動と現在位置
 PASS [820] 操作後も横スクロール 0  [820, 820]
 PASS [820] コンソールエラー 0・外部通信 0
 
-92 checks, 0 fail []
+75 checks, 0 fail []
 PASS [390] 横スクロール 0  [390, 390]
 PASS [390] 枠からのはみ出し 0
 PASS [390] ローカル書体
@@ -206,33 +172,16 @@ PASS [390] Semantic タブ
 PASS [390] Primitive タブ
 PASS [390] 色コピー #38BDF8
 PASS [390] 色コピー var(--gn-sky)
-PASS [390] Error 表示
-PASS [390] Loading 表示
-PASS [390] 結果表示
-PASS [390] Empty 表示
 PASS [390] Configurator 27 通りがすべて異なり目標を満たす
-PASS [390] 面 light: 枠 1px・影・高さ・移動・0px 角
-PASS [390] 面 light: 操作部品 32 / 28px
-PASS [390] 面 brand: 枠 3px・影・高さ・移動・0px 角
-PASS [390] 面 dark: 枠 1px・影・高さ・移動・0px 角
-PASS [390] 面 dark: 操作部品 32 / 28px
+PASS [390] コンソール: 1px 枠・影なし・0px 角・ホバー移動なし・32px  28
 PASS [390] Dark の地と 4 系列の色
-PASS [390] Brand 版との実測比較
 PASS [390] カーソル読取(指す・矢印キー)
 PASS [390] 銅箔の座標読取
 PASS [390] 計算を実行
 PASS [390] CSV 書き出し
 PASS [390] 条件を戻す
 PASS [390] Hero のアイコンの意味
-PASS [390] Ghost / Danger 標本と 2 層対比表
-PASS [390] System UI Light: 黄の面は実行だけ・削除は塗らない  gn-btn gn-btn-run
-PASS [390] System UI Light: 選択行は 2px レール、左右の枠なし
-PASS [390] System UI Light: 単位付き入力のフォーカス
-PASS [390] System UI Light: ボタンが 1 行に収まる
-PASS [390] System UI Dark: 黄の面は実行だけ・削除は塗らない  gn-btn gn-btn-run
-PASS [390] System UI Dark: 選択行は 2px レール、左右の枠なし
-PASS [390] System UI Dark: 単位付き入力のフォーカス
-PASS [390] System UI Dark: ボタンが 1 行に収まる
+PASS [390] 仮の System UI 標本が残っていない
 PASS [390] 05 の入力値は本文色
 PASS [390] 読み取り周波数の入力(反映・範囲外・文字)  6.400
 PASS [390] T2 は長辺 480px 以上
@@ -276,24 +225,18 @@ PASS [390] 目次 11 節の移動と現在位置
 PASS [390] 操作後も横スクロール 0  [390, 390]
 PASS [390] コンソールエラー 0・外部通信 0
 
-93 checks, 0 fail []
+76 checks, 0 fail []
 PASS 1440 70 {'total': 18, 'visible': 18, 'overlapped': 18, 'clean': True, 'alone': [], 'sky': 48.2, 'word': ('5.80 GHz', 1)}
-PASS 1440 95 {'total': 30, 'visible': 30, 'overlapped': 30, 'clean': True, 'alone': [], 'sky': 36.0, 'word': ('REV.A', 2)}
-PASS 1440 dark 黄の面積 % [1.2, 0.79, 1.62, 1.2]
-PASS 1440 light 黄の面積 % [1.08, 0.67, 1.57, 1.08]
-参考 1440 brand 黄の面積 % [7.49]
+PASS 1440 95 {'total': 30, 'visible': 30, 'overlapped': 30, 'clean': True, 'alone': [], 'sky': 35.9, 'word': ('REV.A', 2)}
+PASS 1440 コンソールの黄の面積 % [0.79, 1.62, 1.19]
 PASS ポスター 水色 % 39.1
 PASS OGP 水色 % 40.4
 PASS 820 70 {'total': 18, 'visible': 18, 'overlapped': 18, 'clean': True, 'alone': [], 'sky': 47.6, 'word': ('5.80 GHz', 1)}
-PASS 820 95 {'total': 30, 'visible': 30, 'overlapped': 30, 'clean': True, 'alone': [], 'sky': 39.8, 'word': ('REV.A', 2)}
-PASS 820 dark 黄の面積 % [1.48, 0.89, 2.21, 1.48]
-PASS 820 light 黄の面積 % [1.43, 0.82, 2.21, 1.43]
-参考 820 brand 黄の面積 % [7.31]
+PASS 820 95 {'total': 30, 'visible': 30, 'overlapped': 30, 'clean': True, 'alone': [], 'sky': 39.9, 'word': ('REV.A', 2)}
+PASS 820 コンソールの黄の面積 % [0.89, 2.21, 1.48]
 PASS 390 70 {'total': 18, 'visible': 18, 'overlapped': 18, 'clean': True, 'alone': [], 'sky': 39.6, 'word': ('5.80 GHz', 1)}
 PASS 390 95 {'total': 30, 'visible': 19, 'overlapped': 19, 'clean': True, 'alone': [], 'sky': 35.3, 'word': ('REV.A', 2)}
-PASS 390 dark 黄の面積 % [1.31, 0.98, 1.36, 1.31]
-PASS 390 light 黄の面積 % [1.28, 0.89, 1.32, 1.28]
-参考 390 brand 黄の面積 % [6.32]
+PASS 390 コンソールの黄の面積 % [0.98, 1.75, 1.31]
 ============================================================
  Geneon Design System v1.1.0 — Lean 4 違反チェッカー
  Target : .
@@ -301,7 +244,7 @@ PASS 390 light 黄の面積 % [1.28, 0.89, 1.32, 1.28]
 ============================================================
 [PASS] デザインガイド違反は 0 件です。
 {
-  "repo": "/home/kyamada/orca/workspaces/geneon_host/geneon-design",
+  "repo": ".",
   "version": "1.1.0",
   "wcag_verified": {
     "inkOnWhite": 17.9,

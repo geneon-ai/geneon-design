@@ -145,12 +145,10 @@ def photo(name: str, box: tuple, size: tuple, baked: bool = False) -> str:
     if baked:  # ブランド色そのものの固定パレットへ戻す(自動減色だと墨が青へずれる)
         pal = Image.new("P", (1, 1))
         pal.putpalette([v for c in INK_SKY_WHITE for v in c])
-        im.quantize(palette=pal, dither=Image.Dither.NONE).save(b, "PNG", optimize=True)
-        mime = "png"
+        im.quantize(palette=pal, dither=Image.Dither.NONE).convert("RGB").save(b, "WEBP", lossless=True, quality=100, method=6)
     else:
-        im.save(b, "JPEG", quality=56, optimize=True)
-        mime = "jpeg"
-    return f"data:image/{mime};base64,{base64.b64encode(b.getvalue()).decode()}"
+        im.save(b, "WEBP", quality=58, method=6)
+    return f"data:image/webp;base64,{base64.b64encode(b.getvalue()).decode()}"
 
 
 def inner(svg: str) -> str:
@@ -183,15 +181,38 @@ def fonts() -> str:
 
 # ---------- 各節 ----------
 NAV = [("overview", "00", "概要"), ("voice", "01", "方針とトーン"), ("logo", "02", "ロゴ体系"), ("color", "03", "色トークン"),
-       ("type", "04", "書体・余白・UI"), ("configurator", "05", "実寸 RF Configurator"), ("maximalism", "06", "万博 7 原則と吹き出し"),
-       ("photo", "07", "写真 T1 / T2"), ("media", "08", "媒体 4 軸"), ("icons", "09", "アイコン 18 点"), ("docs", "10", "正本文書")]
+       ("type", "04", "書体・余白・2 層 UI"), ("configurator", "05", "実寸 RF Configurator"), ("maximalism", "06", "万博 7 原則と吹き出し"),
+       ("photo", "07", "写真 T1 / T2"), ("media", "08", "媒体 4 軸"), ("icons", "09", "アイコン 24 点"), ("docs", "10", "正本文書")]
 
 GRID = '<rect width="{w}" height="{h}" fill="#38BDF8"/><rect width="{w}" height="{h}" fill="url(#bp)"/>'
+
+
+def app_fig(w: int, h: int, label: str = "") -> str:
+    """System UI(Dark)のミニチュア。1px 線・影なし、黄は実行ボタン・主電流・共振点・選択線だけ。"""
+    x1, x2 = round(w * .22), round(w * .56)
+    top, bot = round(h * .11), round(h * .94)
+    s = min(x2 - x1, bot - top) - 24
+    cx, cy = (x1 + x2 - s) // 2, (top + bot - s) // 2
+    pl, pr, pt, pb = x2 + 24, w - 14, top + 16, bot - 18
+    rows = "".join(f'<path d="M12 {y}H{round(x1 * .45)}" stroke="#94A3B8" stroke-width="3"/><path d="M{round(x1 * .6)} {y}H{x1 - 12}" stroke="#F8FAFC" stroke-width="3"/>' for y in range(top + 20, bot - 8, max(16, h // 15)))
+    grid = "".join(f"M{pl} {round(pt + (pb - pt) * k / 4)}H{pr}M{round(pl + (pr - pl) * k / 4)} {pt}V{pb}" for k in range(5))
+    m, d = (pl + pr) // 2, pb - pt
+    dip = lambda a, b, c: f"M{pl} {pt + a}H{m - 34}C{m - 12} {pt + a} {m - 9} {pt + b} {m + c} {pt + b}C{m + 9} {pt + b} {m + 12} {pt + a} {m + 34} {pt + a}H{pr}"
+    a11y = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
+    return (f'<svg viewBox="0 0 {w} {h}" {a11y}><rect width="{w}" height="{h}" fill="#090E1A"/><rect y="{top}" width="{w}" height="{bot - top}" fill="#0F172A"/>'
+            f'<svg x="12" y="{round(top * .5 - h * .025)}" width="{round(h * .05 * 763 / 166)}" height="{round(h * .05)}" viewBox="0 0 763 166" color="#F8FAFC"><use href="#wm"/></svg><rect x="{w - round(w * .1) - 12}" y="{round(top * .2)}" width="{round(w * .1)}" height="{round(top * .6)}" fill="#FACC15"/>'
+            f'<path d="M0 {top}H{w}M0 {bot}H{w}M{x1} {top}V{bot}M{x2} {top}V{bot}" stroke="#334155" fill="none"/>{rows}<path d="M12 {top + 30}H{x1 - 12}" stroke="#FACC15" stroke-width="2"/>'
+            f'<svg x="{cx}" y="{cy}" width="{s}" height="{s}" viewBox="0 0 64 64" shape-rendering="crispEdges"><path data-topo="patch" fill="#94A3B8"/><path d="M0 30H60V34H0Z" fill="#FACC15"/></svg>'
+            f'<g fill="none"><path d="{grid}" stroke="#1E293B"/><path d="M{pl} {pt + round(d * .62)}H{pr}" stroke="#FACC15"/><path d="{dip(round(d * .1), round(d * .74), 3)}" stroke="#F8FAFC" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M{pl} {pb - 6}H{m - 40}C{m - 16} {pb - 6} {m - 12} {pt + round(d * .42)} {m} {pt + round(d * .42)}C{m + 12} {pt + round(d * .42)} {m + 16} {pb - 6} {m + 40} {pb - 6}H{pr}" stroke="#34D399" stroke-width="1.5"/><path d="{dip(round(d * .06), round(d * .8), 0)}" stroke="#38BDF8" stroke-width="2"/></g>'
+            f'<rect x="{m - 4}" y="{pt + round(d * .8) - 4}" width="8" height="8" fill="#FACC15"/></svg>')
+
+
 PILLAR_FIGS = [
-    f'<svg viewBox="0 0 320 128" aria-hidden="true">{GRID.format(w=320, h=128)}<rect x="112" y="16" width="96" height="96" fill="#0F172A"/><svg x="116" y="20" width="88" height="88" viewBox="0 0 64 64" shape-rendering="crispEdges"><path data-topo="patch" fill="#FACC15"/></svg><path d="M232 16V112M224 16H240M224 112H240" stroke="#0F172A" stroke-width="3" fill="none"/></svg>',
-    '<svg viewBox="0 0 320 128" aria-hidden="true"><rect width="320" height="128" fill="#FACC15"/><path d="M56 32H208V104H56Z" fill="#0F172A"/><path d="M48 24H200V96H48Z" fill="#fff" stroke="#0F172A" stroke-width="4"/><path d="M232 48H280V104H232Z" fill="#0F172A"/><path d="M224 40H272V96H224Z" fill="#38BDF8" stroke="#0F172A" stroke-width="4"/></svg>',
-    f'<svg viewBox="0 0 320 128" aria-hidden="true">{GRID.format(w=320, h=128)}<g fill="#0F172A"><rect x="16" y="16" width="48" height="24"/><rect x="16" y="88" width="48" height="24"/><rect x="256" y="16" width="48" height="24"/><rect x="256" y="88" width="48" height="24"/></g><path d="M80 24H240V104H80Z" fill="#fff" stroke="#0F172A" stroke-width="4"/><svg x="106" y="50" width="108" height="28" viewBox="0 0 763 166" color="#0F172A"><use href="#wm"/></svg></svg>',
+    f'<svg viewBox="0 0 560 240" aria-hidden="true">{GRID.format(w=560, h=240)}<path d="M-20 262L260 100V144L60 260Z" fill="url(#ht)" stroke="#0F172A" stroke-width="3"/><path d="M212 36H532V212H212Z" fill="#0F172A"/><path d="M204 28H524V204H204Z" fill="#fff" stroke="#0F172A" stroke-width="4"/><svg x="226" y="52" width="128" height="128" viewBox="0 0 64 64" shape-rendering="crispEdges"><rect width="64" height="64" fill="#0F172A"/><path data-topo="patch" fill="#FACC15"/></svg><svg x="376" y="60" width="124" height="27" viewBox="0 0 763 166" color="#0F172A"><use href="#wm"/></svg><path d="M376 128H500V172H376Z" fill="#FACC15" stroke="#0F172A" stroke-width="4"/></svg>',
+    app_fig(560, 240),
 ]
+
+
 def swarm(*bs) -> str:
     """重なり吹き出し(SVG)。各要素は (x, y, 文字, 色, しっぽ dl/dr/ul/ur, 文字サイズ)。後の要素ほど手前。"""
     out = ""
@@ -216,7 +237,7 @@ LAW_FIGS = [
     f'<svg viewBox="0 0 320 140" aria-hidden="true"><rect width="320" height="140" fill="#38BDF8"/>{DOTS.format(x=0, w=104, h=140)}<rect x="104" width="112" height="140" fill="#0F172A"/><svg x="112" y="22" width="96" height="96" viewBox="0 0 64 64" shape-rendering="crispEdges"><path data-topo="bpf" fill="#FACC15"/></svg><rect x="216" width="104" height="140" fill="#fff"/><path d="M104 0V140M216 0V140" stroke="#0F172A" stroke-width="4"/><g font-size="18" text-anchor="middle"><path d="M28 54H76V86H28Z" fill="#fff" stroke="#0F172A" stroke-width="3"/><text x="52" y="76" fill="#0F172A">高</text><path d="M136 54H184V86H136Z" fill="#fff" stroke="#0F172A" stroke-width="3"/><text x="160" y="76" fill="#0F172A">中</text><text x="268" y="76" fill="#0F172A">低</text></g></svg>',
     f'<svg viewBox="0 0 320 140" aria-hidden="true">{GRID.format(w=320, h=140)}<path d="M-8 20H176V120H-8Z" fill="#0F172A"/><path d="M192 20H328V120H192Z" fill="#fff" stroke="#0F172A" stroke-width="4"/><path d="M96 52H264V92H96Z" fill="#FACC15" stroke="#fff" stroke-width="10"/><path d="M96 52H264V92H96Z" fill="#FACC15" stroke="#0F172A" stroke-width="4"/><text x="180" y="78" font-size="18" text-anchor="middle" fill="#0F172A">BREAKOUT</text></svg>',
     f'<svg viewBox="0 0 320 140" aria-hidden="true">{GRID.format(w=320, h=140)}<path d="M52 44L160 70L268 104" fill="none" stroke="#0F172A" stroke-width="4" stroke-dasharray="8 6"/><g stroke="#0F172A" stroke-width="4"><path d="M20 20H100V60H20Z" fill="#fff"/><path d="M116 36H212V104H116Z" fill="#FACC15"/><path d="M232 84H304V124H232Z" fill="#fff"/></g><g font-size="24" text-anchor="middle" fill="#0F172A"><text x="60" y="49">1</text><text x="164" y="79">2</text><text x="268" y="113">3</text></g></svg>',
-    f'<svg viewBox="0 0 320 140" aria-hidden="true">{GRID.format(w=320, h=140)}{swarm((-20, 2, "REV.A", "k", "dr", 14), (30, -6, "5.80 GHz", "w", "dl", 14), (112, -4, "64×64 Cu", "y", "dr", 14), (196, -8, "εr 3.66", "k", "dl", 14), (262, 0, "50Ω LOCK", "w", "dl", 14), (-14, 24, "50Ω LOCK", "y", "dr", 14), (236, 22, "SIM = REAL.", "y", "dl", 14), (-8, 62, "REV.A", "w", "ur", 14), (256, 58, "REV.A", "k", "ul", 14), (-20, 94, "GERBER READY", "k", "ur", 14), (70, 104, "5.80 GHz", "w", "ul", 14), (140, 112, "εr 3.66", "y", "ur", 14), (196, 100, "50Ω LOCK", "k", "ul", 14), (258, 92, "64×64 Cu", "w", "ul", 14))}<rect x="76" y="46" width="168" height="60" fill="#fff" stroke="#0F172A" stroke-width="4"/><svg x="110" y="65" width="100" height="22" viewBox="0 0 763 166" color="#0F172A"><use href="#wm"/></svg></svg>',
+    f'<svg viewBox="0 0 320 140" aria-hidden="true">{GRID.format(w=320, h=140)}{swarm((-20, 4, "REV.A", "k", "dr", 14), (24, -6, "5.80 GHz", "w", "dl", 14), (222, -8, "εr 3.66", "k", "dl", 14), (262, 8, "50Ω LOCK", "w", "dl", 14), (-14, 28, "DRC OK", "y", "dr", 14), (248, 34, "28.0 GHz", "y", "dl", 14), (-20, 94, "GERBER READY", "k", "ur", 14), (40, 114, "FIG. 01", "w", "ul", 14), (212, 112, "3D FDTD", "k", "ul", 14), (258, 92, "64×64 Cu", "w", "ul", 14))}<rect x="76" y="46" width="168" height="60" fill="#fff" stroke="#0F172A" stroke-width="4"/><svg x="110" y="65" width="100" height="22" viewBox="0 0 763 166" color="#0F172A"><use href="#wm"/></svg></svg>',
 ]
 
 
@@ -240,7 +261,7 @@ PART_FIGS = [
     f'<svg viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{GRID.format(w=320, h=128)}<path d="M-20 170L340 -38V22L-20 230Z" fill="url(#ht)" stroke="#0F172A" stroke-width="3"/><rect x="24" y="16" width="64" height="64" fill="#0F172A"/><svg x="28" y="20" width="56" height="56" viewBox="0 0 64 64" shape-rendering="crispEdges"><path data-topo="array" fill="#FACC15"/></svg></svg>',
     f'<svg viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{GRID.format(w=320, h=128)}<g stroke="#0F172A" stroke-width="3"><path d="M64 44H256V56H64Z" fill="#FACC15"/><path d="M64 60H256V88H64Z" fill="#fff"/><path d="M64 92H256V104H64Z" fill="#0F172A"/><path d="M64 16V32M256 16V32M64 24H256" fill="none"/></g></svg>',
     '<svg viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image data-ph="t1_trace" y="-56" width="320" height="240"/><path d="M0 92H320V128H0Z" fill="#0F172A"/><text x="16" y="116" font-size="16" fill="#fff">PCB REV.A  εr 3.66  50Ω</text></svg>',
-    f'<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{GRID.format(w=320, h=240)}{swarm((30, -14, "εr 3.66", "k", "dr", 18), (140, -8, "50Ω LOCK", "w", "dl", 18), (40, 20, "5.80 GHz", "y", "dr", 18), (172, 22, "REV.A", "k", "dl", 18), (44, 206, "GERBER READY", "w", "ur", 18), (186, 212, "εr 3.66", "k", "ul", 18), (34, 174, "SIM = REAL.", "y", "ur", 18), (168, 180, "64×64 Cu", "w", "ul", 18), (-12, 60, "REV.A", "k", "dr", 18), (64, 52, "64×64 Cu", "w", "ur", 18), (190, 58, "GERBER READY", "y", "dl", 18), (-24, 102, "S11 -28.4 dB", "y", "ur", 18), (222, 96, "εr 3.66", "k", "ul", 18), (96, 88, "SIM = REAL.", "w", "dl", 20), (20, 138, "50Ω LOCK", "k", "ur", 18), (128, 134, "5.80 GHz", "y", "dr", 20), (230, 140, "REV.A", "w", "ul", 20))}</svg>',
+    f'<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{GRID.format(w=320, h=240)}{swarm((40, 20, "5.80 GHz", "y", "dr", 18), (172, 26, "REV.A", "k", "dl", 18), (34, 180, "SIM = REAL.", "y", "ur", 18), (168, 186, "DRC OK", "w", "ul", 18), (64, 54, "64×64 Cu", "w", "ur", 18), (196, 60, "28.0 GHz", "y", "dl", 18), (-24, 102, "S11 -28.4 dB", "y", "ur", 18), (96, 88, "50Ω LOCK", "w", "dl", 20), (20, 138, "3D FDTD", "k", "ur", 18), (136, 132, "εr 3.66", "k", "dr", 20))}</svg>',
 ]
 
 
@@ -274,15 +295,12 @@ MINIS = [
     + "".join(f'<path d="M{x} 292H{x + 116}V396H{x}Z" {CARD}/><svg x="{x + 12}" y="304" width="32" height="32" color="#0F172A"><use href="#gn-icon-{n}"/></svg><path d="M{x + 12} 354H{x + 100}M{x + 12} 374H{x + 72}" stroke="#0F172A" stroke-width="5"/>' for x, n in ((48, "em-s11"), (178, "pcb-gerber"), (308, "pcb-verify")))
     + f'<path d="M484 108H704V232H484Z" fill="#0F172A"/><path d="M476 100H696V224H476Z" {CARD}/><rect x="478" y="102" width="216" height="118" fill="#38BDF8"/><rect x="478" y="102" width="216" height="118" fill="url(#bp)"/><path d="M500 126H640V176H500Z" fill="#38BDF8"/>{logo(508, 138, 124)}<path d="M500 186H588V208H500Z" fill="#0F172A"/>{t(544, 202, "16:9 表紙", 14, "#FACC15", "s", "middle")}{topo(652, 180, 32, "bpf")}'
     f'<path d="M484 268H704V392H484Z" fill="#0F172A"/><path d="M476 260H696V384H476Z" {CARD}/><path d="M476 260H696V274H476Z" fill="#0F172A"/>{t(492, 302, "1 枚に 1 主張", 18, cls="s")}<path d="M492 322H580M492 340H564M492 358H576" stroke="#0F172A" stroke-width="5"/><path d="M600 316H680V368H600Z" fill="#0F172A"/>{curve(606, 326, 0, 30)}</svg>',
-    # 軸 2: コンソール
-    f'<svg viewBox="0 0 720 456" role="img" aria-label="RF コンソールのミニチュア"><rect width="720" height="456" fill="#F8FAFC"/><path d="M24 24H696V432H24Z" {CARD}/><path d="M24 76H696" stroke="#0F172A" stroke-width="4"/>{logo(44, 39, 104)}{t(676, 56, "SAMPLE SPEC", 16, anchor="end")}'
-    f'<path d="M196 76V432M24 360H196" stroke="#0F172A" stroke-width="4"/>{t(44, 112, "周波数", 16, cls="s")}<path d="M44 122H176V156H44Z" fill="#fff" stroke="#0F172A" stroke-width="3"/>{t(54, 146, "5.80 GHz", 18)}{t(44, 192, "目標 S11", 16, cls="s")}<path d="M44 202H176V236H44Z" fill="#fff" stroke="#0F172A" stroke-width="3"/>{t(54, 226, "-20 dB", 18)}{t(44, 272, "ソルバ", 16, cls="s")}<path d="M44 282H176V316H44Z" fill="#0F172A"/>{t(54, 306, "2.5D MoM", 18, "#FACC15")}<path d="M44 378H176V414H44Z" fill="#FACC15" stroke="#0F172A" stroke-width="3"/>{t(110, 402, "計算する", 17, cls="s", anchor="middle")}'
-    f'{topo(220, 100, 212)}<path d="M456 98H674V314H456Z" fill="#0F172A"/><path d="M472 122H658M472 178H658M472 234H658M472 290H658" stroke="#334155" stroke-width="2"/>{curve(472, 126, 57, 140)}{t(658, 306, "-21.6 dB", 16, "#FACC15", anchor="end")}'
-    + "".join(f'<path d="M{x} 338H{x + 140}V410H{x}Z" fill="{c}" stroke="#0F172A" stroke-width="3"/>{t(x + 12, 362, a, 14, cls="s")}{t(x + 12, 394, b, 22)}' for x, a, b, c in ((220, "S11", "-21.6 dB", "#FACC15"), (377, "帯域", "166 MHz", "#fff"), (534, "計算時間", "4.2 s", "#fff"))) + "</svg>",
+    # 軸 2: コンソール(System UI Dark)
+    app_fig(720, 456, "RF コンソール(System UI Dark)のミニチュア"),
     # 軸 3: ポスターと OGP
-    f'<svg viewBox="0 0 720 456" role="img" aria-label="ポスターと OGP のミニチュア"><rect width="720" height="456" fill="#fff"/><path d="M36 28H316V444H36Z" fill="#0F172A"/><svg x="28" y="20" width="280" height="416" viewBox="0 0 280 416">{GRID.format(w=280, h=416)}<svg x="0" y="0" width="280" height="200" viewBox="0 0 280 200"><defs><clipPath id="mc1"><path d="M0 0H280V30L0 192Z"/></clipPath></defs><image data-ph="t1_trace" width="280" height="210" preserveAspectRatio="xMidYMid slice" clip-path="url(#mc1)"/></svg><path d="M-10 198L290 25V53L-10 226Z" fill="url(#ht)" stroke="#0F172A" stroke-width="3"/>{swarm((168, 8, "εr 3.66", "k", "dr", 13), (214, 22, "5.80 GHz", "w", "dl", 13), (164, 42, "64×64 Cu", "w", "dr", 13), (204, 60, "50Ω LOCK", "y", "dl", 15), (-22, 88, "GERBER READY", "k", "dr", 13), (-10, 112, "REV.A", "w", "dl", 15), (226, 96, "REV.A", "k", "ul", 13), (212, 124, "SIM = REAL.", "w", "dl", 13), (-34, 146, "S11 -28.4", "y", "ur", 13), (220, 156, "5.80 GHz", "y", "ul", 15), (-20, 178, "50Ω LOCK", "k", "ur", 13), (226, 196, "εr 3.66", "k", "ul", 15), (-24, 208, "64×64 Cu", "w", "dr", 15), (214, 230, "50Ω LOCK", "w", "ul", 13), (-14, 244, "εr 3.66", "y", "ur", 13), (222, 264, "GERBER", "y", "ul", 15), (-26, 272, "SIM = REAL.", "k", "ur", 13))}'
-    f'<path d="M60 124H236V300H60Z" fill="#0F172A"/><path d="M48 112H224V288H48Z" {CARD}/>{topo(64, 128, 144)}<path d="M20 304H260V396H20Z" {CARD}/>{t(36, 344, "電磁界設計から", 27, cls="s")}{t(36, 380, "人間を排除する。", 27, cls="s")}<path d="M16 16H152V60H16Z" fill="#38BDF8"/>{logo(30, 26, 108)}</svg><path d="M28 20H308V436H28Z" fill="none" stroke="#0F172A" stroke-width="4"/>'
-    f'<path d="M356 100H700V280H356Z" fill="#0F172A"/><svg x="348" y="92" width="344" height="180" viewBox="0 0 344 180">{GRID.format(w=344, h=180)}<path d="M150 190L344 78V110L206 190Z" fill="url(#ht)" stroke="#0F172A" stroke-width="3"/><path d="M12 12H196V76H12Z" fill="#38BDF8"/>{logo(28, 27, 152)}<path d="M20 92H204V160H20Z" {CARD}/>{t(34, 122, "ENTER", 22)}{t(34, 148, "RF WORLD.", 22)}{swarm((206, -8, "REV.A", "k", "dr", 13), (262, -6, "5.80 GHz", "w", "dl", 13), (202, 24, "εr 3.66", "y", "dr", 13), (296, 24, "50Ω LOCK", "y", "dl", 13), (306, 58, "REV.A", "k", "ul", 13), (212, 92, "SIM = REAL.", "w", "ur", 13), (294, 88, "64×64 Cu", "w", "ul", 13), (206, 124, "50Ω LOCK", "k", "ur", 15), (286, 122, "εr 3.66", "y", "ul", 15), (222, 152, "5.80 GHz", "y", "ur", 13), (288, 154, "GERBER", "w", "ul", 13))}<path d="M228 20H324V116H228Z" fill="#fff" stroke="#0F172A" stroke-width="3"/>{topo(236, 28, 80)}</svg><path d="M348 92H692V272H348Z" fill="none" stroke="#0F172A" stroke-width="4"/>{t(348, 308, "OGP 1200×630", 18)}{t(348, 340, "左: 展示ポスター A1 / B1", 18, cls="s")}{t(348, 372, "数値は SAMPLE DATA", 18, cls="s")}</svg>',
+    f'<svg viewBox="0 0 720 456" role="img" aria-label="ポスターと OGP のミニチュア"><rect width="720" height="456" fill="#fff"/><path d="M36 28H316V444H36Z" fill="#0F172A"/><svg x="28" y="20" width="280" height="416" viewBox="0 0 280 416">{GRID.format(w=280, h=416)}<svg x="0" y="0" width="280" height="200" viewBox="0 0 280 200"><defs><clipPath id="mc1"><path d="M0 0H110L0 64Z"/></clipPath></defs><image data-ph="t1_trace" width="280" height="210" preserveAspectRatio="xMidYMid slice" clip-path="url(#mc1)"/></svg><path d="M-10 70L132 -12H170L-10 92Z" fill="url(#ht)" stroke="#0F172A" stroke-width="3"/>{swarm((196, 6, "εr 3.66", "k", "dr", 13), (222, 24, "5.80 GHz", "w", "dl", 13), (212, 44, "50Ω LOCK", "y", "dl", 13), (-30, 140, "64×64 Cu", "k", "dr", 13), (-14, 158, "REV.A", "w", "dr", 13), (218, 168, "2.5D MoM", "k", "dl", 13), (224, 188, "28.0 GHz", "y", "ul", 13), (214, 272, "GERBER READY", "w", "ul", 13), (236, 290, "SMA", "k", "ur", 13), (-34, 244, "S11 -28.4", "y", "ur", 13), (-20, 264, "DRC OK", "w", "ur", 15))}'
+    f'<path d="M68 120H220V272H68Z" fill="#0F172A"/><path d="M60 112H212V264H60Z" {CARD}/>{topo(74, 126, 124)}<path d="M28 316H252V396H28Z" {CARD}/>{t(42, 350, "電磁界設計から", 25, cls="s")}{t(42, 382, "人間を排除する。", 25, cls="s")}<path d="M16 16H152V60H16Z" fill="#38BDF8"/>{logo(30, 26, 108)}</svg><path d="M28 20H308V436H28Z" fill="none" stroke="#0F172A" stroke-width="4"/>'
+    f'<path d="M356 100H700V280H356Z" fill="#0F172A"/><svg x="348" y="92" width="344" height="180" viewBox="0 0 344 180">{GRID.format(w=344, h=180)}<path d="M236 190L344 128V160L292 190Z" fill="url(#ht)" stroke="#0F172A" stroke-width="3"/><path d="M12 12H196V76H12Z" fill="#38BDF8"/>{logo(28, 27, 152)}<path d="M20 92H204V160H20Z" {CARD}/>{t(34, 122, "ENTER", 22)}{t(34, 148, "RF WORLD.", 22)}{swarm((262, -6, "5.80 GHz", "w", "dl", 13), (300, 10, "εr 3.66", "k", "ul", 13), (284, 116, "REV.A", "k", "ul", 13), (214, 120, "DRC OK", "w", "ur", 13), (244, 132, "GERBER READY", "y", "ur", 13))}<path d="M228 20H324V116H228Z" fill="#fff" stroke="#0F172A" stroke-width="3"/>{topo(236, 28, 80)}</svg><path d="M348 92H692V272H348Z" fill="none" stroke="#0F172A" stroke-width="4"/>{t(348, 308, "OGP 1200×630", 18)}{t(348, 340, "左: 展示ポスター A1 / B1", 18, cls="s")}{t(348, 372, "数値は SAMPLE DATA", 18, cls="s")}</svg>',
     # 軸 4: 基板
     f'<svg viewBox="0 0 720 456" role="img" aria-label="実機基板と銘板のミニチュア">{GRID.format(w=720, h=456)}<path d="M52 44H492V428H52Z" fill="#fff" stroke="#0F172A" stroke-width="4"/><path d="M40 32H480V416H40Z" fill="#0F172A"/><path d="M52 44H468V404H52Z" fill="none" stroke="#fff" stroke-width="2"/><svg x="140" y="64" width="240" height="240" viewBox="0 0 64 64" shape-rendering="crispEdges"><path data-topo="patch" transform="rotate(-90 32 32)" fill="#FACC15"/></svg><path d="M252 304H268V384H252Z" fill="#FACC15"/><path d="M228 384H292V440H228Z" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>'
     + "".join(f'<rect x="{x}" y="{y}" width="20" height="20" fill="#0F172A" stroke="#FACC15" stroke-width="5"/>' for x in (68, 432) for y in (60,))
@@ -328,6 +346,23 @@ def swatches(group: dict, names: dict) -> str:
     return out
 
 
+def squeeze(css: str) -> str:
+    """ページに埋め込む分だけ、注釈と字下げを落とす(配布する tokens.css はそのまま)。"""
+    return re.sub(r"\n\s*", "\n", re.sub(r"/\*.*?\*/", "", css, flags=re.S)).strip()
+
+
+def surfaces() -> str:
+    """同じ部品を 3 つの面に置いた標本。違うのは data-surface / data-theme だけ。"""
+    out = ""
+    for i, (attr, name) in enumerate((('data-surface="brand"', "Brand"), ('data-surface="app"', "System UI Light"), ('data-surface="app" data-theme="dark"', "System UI Dark"))):
+        out += (f'<div {attr}><p class="duo-h">{name}</p>'
+                '<div class="row"><button class="gn-btn gn-btn-primary" type="button">計算</button><button class="gn-btn gn-btn-secondary" type="button">保存</button></div>'
+                '<div class="row"><button class="gn-btn gn-btn-ghost" type="button">戻す</button><button class="gn-btn gn-btn-danger" type="button">削除</button></div>'
+                f'<label class="gn-field"><span class="gn-label">中心周波数（GHz）</span><input class="gn-input" value="5.80" inputmode="decimal"></label>'
+                '<div class="gn-table-wrap duo-t"><table class="gn-table"><thead><tr><th>SAMPLE DATA</th><th class="gn-num">dB</th></tr></thead><tbody><tr class="is-key"><th>S11</th><td class="gn-num">−21.6</td></tr><tr><th>S21</th><td class="gn-num">−17.0</td></tr></tbody></table></div></div>')
+    return out
+
+
 def lum(h: str) -> float:
     c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
     r, g, b = (x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in c)
@@ -370,7 +405,7 @@ def main() -> None:
     laws = [split_bold(x) for x in items(sec(BRAND, "5-1."))]
     parts = items(sec(BRAND, "5-3."))
     media = tbl(sec(BRAND, "7. "))
-    assert len(pillars) == 3 and len(laws) == 7 and len(parts) == 5 and len(media) == 5 and len(ICONS) == 18
+    assert len(pillars) == 2 and len(laws) == 7 and len(parts) == 5 and len(media) == 5 and len(ICONS) == 24
 
     ratio = COL["areaRatio"]
     names = {"sky": "Sky Blue（主地）", "skyTint": "Sky Tint（補助）", "skyHover": "Sky Hover", "ink": "Deep Ink（墨）", "inkMuted": "Ink Muted（補助墨）",
@@ -382,7 +417,7 @@ def main() -> None:
         c = cls[n] if n in cls else f"{cls[n.split()[0]]}-{n.split()[1]}"
         assert f".{c} {{" in CSS_TOKENS, c
         mono = ' style="font-family:var(--gn-font-mono)"' if n.startswith("Button") else ""
-        scale += f'<div class="ty"><p class="{c}"{mono}>{"電磁界設計" if n.startswith("Heading") else "条件を入れると、数秒で S11 を出力します"}</p><code>{n} / {v["size"]} / {v["lineHeight"]} / {v["weight"]}</code></div>'
+        scale += f'<div class="ty"><p class="{c}"{mono}>{"電磁界設計" if n.startswith("Heading") else "条件を入れると、数秒で S11 を出力します"}</p><code>{n} / {v["size"]} / {"1.2" if n in ("Heading 1", "Heading 2", "Heading 3") else v["lineHeight"]} / {v["weight"]}</code></div>'
 
     short = ["B2B LP・Canva スライド", "RF コンソール UI", "展示ポスター・OGP", "実機 PCB・ハードウェア"]
     tabs = "".join(f'<button class="gn-tab" role="tab" id="t-m{i}" aria-controls="p-m{i}" aria-selected="{str(i == 1).lower()}">軸 {i}: {s}</button>' for i, s in enumerate(short, 1))
@@ -404,11 +439,11 @@ def main() -> None:
 
     slots = {
         "VERSION": VERSION, "LOCKED": TOK["meta"]["lockedDate"], "FAVICON": f"data:image/svg+xml,{fav}", "FONTS": fonts(),
-        "TOKENS_CSS": CSS_TOKENS, "CSS": css, "LOGO_SYMBOLS": SYMBOLS,
+        "TOKENS_CSS": squeeze(CSS_TOKENS), "CSS": squeeze(css), "LOGO_SYMBOLS": SYMBOLS,
         "SPRITE_SYMBOLS": re.search(r"<svg[^>]*>(.*)</svg>", SPRITE, re.S)[1].strip(),
         "NAV": "".join(f'<a href="#{i}"><span>{n}</span>{x}</a>' for i, n, x in NAV),
         "CORE": "".join(f"<p>{inline(x.replace('**', '') if k == 0 else x)}</p>" for k, x in enumerate(core)),
-        "PILLARS": "".join(f'<div class="pillar">{f}<div class="md"><h4>{inline(a)}</h4><p>{inline(b)}</p></div></div>' for f, (a, b) in zip(PILLAR_FIGS, pillars)),
+        "PILLARS": "".join(f'<div class="pillar">{f}<div class="md"><h4>{inline(a)}</h4>{md(re.sub(r"(?m)^ +", "", b))}</div></div>' for f, (a, b) in zip(PILLAR_FIGS, pillars)),
         "VOICE_RULES": md("\n".join(x for x in sec(BRAND, "日本語のトーンとボイス").split("\n") if x.startswith("- "))),
         "VOICE_TABLE": table(tbl(s1), "say"),
         "LAB_WM": lab("wm", "Geneon ワードマーク", 180, [88, 120, 180, 260], '<svg class="mark" viewBox="0 0 763 166" role="img" aria-label="Geneon ワードマーク"><use href="#wm"/></svg>'),
@@ -417,6 +452,7 @@ def main() -> None:
         "RATIO": "".join(f'<div class="bg-{k}" style="flex:{ratio[k][:-1]};background:{COL["brand"][k]["$value"]};color:{"#FFFFFF" if k == "ink" else "#0F172A"}"><b>{ratio[k]}</b>{n}</div>' for k, n in (("sky", "Sky"), ("ink", "Ink"), ("white", "White"), ("yellow", "Yellow"))),
         "SW_PRIM": swatches(COL["brand"], names), "SW_SEM": swatches(COL["semantic"], names), "WCAG": wcag(),
         "FORBIDDEN": md(sec(BRAND, "禁止配色")), "TYPE_RULES": md(s4[s4.rindex("|\n") + 2:]), "TYPE_SCALE": scale,
+        "SURFACES": surfaces(), "SURFACE_TABLE": table(tbl(sec(DESIGN, "2-1-B.")), "tk2"),
         "LADDER": "".join(f'<div><span>{v}</span><code>--gn-space-{k}</code><i style="width:{v}"></i></div>' for k, v in TOK["spacing"].items()),
         "LAWS": "".join(f'<article class="law">{f}<div><h4>{inline(a)}</h4><p>{inline(b)}</p></div></article>' for f, (a, b) in zip(LAW_FIGS, laws)),
         "ZFIG": ZFIG, "LAYERS": table(tbl(sec(BRAND, "5-2."))),

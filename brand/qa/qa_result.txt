@@ -27,6 +27,21 @@ PASS [1440] Loading 表示
 PASS [1440] 結果表示
 PASS [1440] Empty 表示
 PASS [1440] Configurator 27 通りがすべて異なり目標を満たす
+PASS [1440] 面 light: 枠 1px・影・高さ・移動・0px 角
+PASS [1440] 面 light: 操作部品 32 / 28px
+PASS [1440] 面 brand: 枠 3px・影・高さ・移動・0px 角
+PASS [1440] 面 dark: 枠 1px・影・高さ・移動・0px 角
+PASS [1440] 面 dark: 操作部品 32 / 28px
+PASS [1440] Dark の地と 4 系列の色
+PASS [1440] Brand 版との実測比較
+PASS [1440] カーソル読取(指す・矢印キー)
+PASS [1440] 銅箔の座標読取
+PASS [1440] 計算を実行
+PASS [1440] CSV 書き出し
+PASS [1440] 条件を戻す
+PASS [1440] Hero のアイコンの意味
+PASS [1440] Ghost / Danger 標本と 2 層対比表
+PASS [1440] T2 は長辺 480px 以上
 PASS [1440] 実寸トークン表
 PASS [1440] 密度 25%
 PASS [1440] 密度 70%
@@ -41,6 +56,7 @@ PASS [1440] 媒体 軸 4
 PASS [1440] アイコン分類 em
 PASS [1440] アイコン分類 pcb
 PASS [1440] アイコン分類 ui
+PASS [1440] アイコン分類 app
 PASS [1440] アイコン分類 all
 PASS [1440] アイコン 16px
 PASS [1440] アイコン 24px
@@ -48,7 +64,7 @@ PASS [1440] アイコン 32px
 PASS [1440] アイコン面 sky
 PASS [1440] アイコン面 ink
 PASS [1440] アイコン面 white
-PASS [1440] 18 点の SVG コピー = ファイルと一致
+PASS [1440] 24 点の SVG コピー = ファイルと一致
 PASS [1440] sprite ダウンロード
 PASS [1440] DESIGN.md タブ
 PASS [1440] DESIGN.md 全文コピー
@@ -60,6 +76,8 @@ PASS [1440] brand.md コピー + トースト
 PASS [1440] 目次 11 節の移動と現在位置
 PASS [1440] 操作後も横スクロール 0  [1440, 1440]
 PASS [1440] コンソールエラー 0・外部通信 0
+
+78 checks, 0 fail []
 PASS [820] 横スクロール 0  [820, 820]
 PASS [820] 枠からのはみ出し 0
 PASS [820] ローカル書体
@@ -89,6 +107,21 @@ PASS [820] Loading 表示
 PASS [820] 結果表示
 PASS [820] Empty 表示
 PASS [820] Configurator 27 通りがすべて異なり目標を満たす
+PASS [820] 面 light: 枠 1px・影・高さ・移動・0px 角
+PASS [820] 面 light: 操作部品 32 / 28px
+PASS [820] 面 brand: 枠 3px・影・高さ・移動・0px 角
+PASS [820] 面 dark: 枠 1px・影・高さ・移動・0px 角
+PASS [820] 面 dark: 操作部品 32 / 28px
+PASS [820] Dark の地と 4 系列の色
+PASS [820] Brand 版との実測比較
+PASS [820] カーソル読取(指す・矢印キー)
+PASS [820] 銅箔の座標読取
+PASS [820] 計算を実行
+PASS [820] CSV 書き出し
+PASS [820] 条件を戻す
+PASS [820] Hero のアイコンの意味
+PASS [820] Ghost / Danger 標本と 2 層対比表
+PASS [820] T2 は長辺 480px 以上
 PASS [820] 実寸トークン表
 PASS [820] 密度 25%
 PASS [820] 密度 70%
@@ -103,6 +136,7 @@ PASS [820] 媒体 軸 4
 PASS [820] アイコン分類 em
 PASS [820] アイコン分類 pcb
 PASS [820] アイコン分類 ui
+PASS [820] アイコン分類 app
 PASS [820] アイコン分類 all
 PASS [820] アイコン 16px
 PASS [820] アイコン 24px
@@ -110,7 +144,7 @@ PASS [820] アイコン 32px
 PASS [820] アイコン面 sky
 PASS [820] アイコン面 ink
 PASS [820] アイコン面 white
-PASS [820] 18 点の SVG コピー = ファイルと一致
+PASS [820] 24 点の SVG コピー = ファイルと一致
 PASS [820] sprite ダウンロード
 PASS [820] DESIGN.md タブ
 PASS [820] DESIGN.md 全文コピー
@@ -126,6 +160,8 @@ PASS [820] 外側で閉じる
 PASS [820] 目次 11 節の移動と現在位置
 PASS [820] 操作後も横スクロール 0  [820, 820]
 PASS [820] コンソールエラー 0・外部通信 0
+
+82 checks, 0 fail []
 PASS [390] 横スクロール 0  [390, 390]
 PASS [390] 枠からのはみ出し 0
 PASS [390] ローカル書体
@@ -155,6 +191,22 @@ PASS [390] Loading 表示
 PASS [390] 結果表示
 PASS [390] Empty 表示
 PASS [390] Configurator 27 通りがすべて異なり目標を満たす
+PASS [390] 面 light: 枠 1px・影・高さ・移動・0px 角
+PASS [390] 面 light: 操作部品 32 / 28px
+PASS [390] 面 brand: 枠 3px・影・高さ・移動・0px 角
+PASS [390] 面 dark: 枠 1px・影・高さ・移動・0px 角
+PASS [390] 面 dark: 操作部品 32 / 28px
+PASS [390] Dark の地と 4 系列の色
+PASS [390] Brand 版との実測比較
+PASS [390] カーソル読取(指す・矢印キー)
+PASS [390] 銅箔の座標読取
+PASS [390] 計算を実行
+PASS [390] CSV 書き出し
+PASS [390] 条件を戻す
+PASS [390] Hero のアイコンの意味
+PASS [390] Ghost / Danger 標本と 2 層対比表
+PASS [390] T2 は長辺 480px 以上
+PASS [390] 縦の依存矢印
 PASS [390] 実寸トークン表
 PASS [390] 密度 25%
 PASS [390] 密度 70%
@@ -169,6 +221,7 @@ PASS [390] 媒体 軸 4
 PASS [390] アイコン分類 em
 PASS [390] アイコン分類 pcb
 PASS [390] アイコン分類 ui
+PASS [390] アイコン分類 app
 PASS [390] アイコン分類 all
 PASS [390] アイコン 16px
 PASS [390] アイコン 24px
@@ -176,7 +229,7 @@ PASS [390] アイコン 32px
 PASS [390] アイコン面 sky
 PASS [390] アイコン面 ink
 PASS [390] アイコン面 white
-PASS [390] 18 点の SVG コピー = ファイルと一致
+PASS [390] 24 点の SVG コピー = ファイルと一致
 PASS [390] sprite ダウンロード
 PASS [390] DESIGN.md タブ
 PASS [390] DESIGN.md 全文コピー
@@ -193,18 +246,52 @@ PASS [390] 目次 11 節の移動と現在位置
 PASS [390] 操作後も横スクロール 0  [390, 390]
 PASS [390] コンソールエラー 0・外部通信 0
 
-194 checks, 0 fail []
-
-real	0m57.193s
-user	0m4.747s
-sys	0m1.390s
-PASS 1440 70 {'total': 18, 'visible': 18, 'overlapped': 18, 'clean': True, 'alone': []}
-PASS 1440 95 {'total': 99, 'visible': 99, 'overlapped': 99, 'clean': True, 'alone': []}
-PASS 820 70 {'total': 18, 'visible': 18, 'overlapped': 18, 'clean': True, 'alone': []}
-PASS 820 95 {'total': 99, 'visible': 89, 'overlapped': 89, 'clean': True, 'alone': []}
-PASS 390 70 {'total': 18, 'visible': 18, 'overlapped': 18, 'clean': True, 'alone': []}
-PASS 390 95 {'total': 99, 'visible': 87, 'overlapped': 87, 'clean': True, 'alone': []}
-
-real	0m4.203s
-user	0m1.113s
-sys	0m0.231s
+83 checks, 0 fail []
+PASS 1440 70 {'total': 18, 'visible': 18, 'overlapped': 18, 'clean': True, 'alone': [], 'sky': 48.2, 'word': ('5.80 GHz', 1)}
+PASS 1440 95 {'total': 30, 'visible': 30, 'overlapped': 30, 'clean': True, 'alone': [], 'sky': 35.9, 'word': ('REV.A', 2)}
+PASS 1440 dark 黄の面積 % [1.27, 0.87, 1.7, 1.27]
+PASS 1440 light 黄の面積 % [1.24, 0.82, 1.73, 1.24]
+参考 1440 brand 黄の面積 % [7.49]
+PASS ポスター 水色 % 39.1
+PASS OGP 水色 % 40.4
+PASS 820 70 {'total': 18, 'visible': 18, 'overlapped': 18, 'clean': True, 'alone': [], 'sky': 47.6, 'word': ('5.80 GHz', 1)}
+PASS 820 95 {'total': 30, 'visible': 30, 'overlapped': 30, 'clean': True, 'alone': [], 'sky': 39.9, 'word': ('REV.A', 2)}
+PASS 820 dark 黄の面積 % [1.55, 0.96, 2.28, 1.55]
+PASS 820 light 黄の面積 % [1.57, 0.96, 2.34, 1.57]
+参考 820 brand 黄の面積 % [7.31]
+PASS 390 70 {'total': 18, 'visible': 18, 'overlapped': 18, 'clean': True, 'alone': [], 'sky': 39.7, 'word': ('5.80 GHz', 1)}
+PASS 390 95 {'total': 30, 'visible': 19, 'overlapped': 19, 'clean': True, 'alone': [], 'sky': 35.3, 'word': ('REV.A', 2)}
+PASS 390 dark 黄の面積 % [1.56, 1.21, 1.99, 1.56]
+PASS 390 light 黄の面積 % [1.65, 1.24, 2.16, 1.65]
+参考 390 brand 黄の面積 % [6.32]
+中央値 26.7%  最小 17.9%  最大 38.9%
+{'em-patch': 29.0, 'em-meander': 27.6, 'em-s11': 26.1, 'em-wave': 25.0, 'em-grid64': 38.9, 'em-port50': 28.5, 'pcb-gerber': 32.2, 'pcb-via': 38.9, 'pcb-layer': 26.2, 'pcb-silk': 22.4, 'pcb-sma': 26.4, 'pcb-verify': 31.2, 'ui-generate': 21.3, 'ui-speed': 17.9, 'ui-spec': 37.5, 'ui-export': 24.2, 'ui-cli': 31.7, 'ui-demo': 37.8, 'app-copy': 27.1, 'app-download': 19.0, 'app-close': 21.0, 'app-search': 20.8, 'app-settings': 33.3, 'app-play': 22.9}
+PASS
+============================================================
+ Geneon Design System v1.0.0 — Lean 4 違反チェッカー
+ Target : .
+ Scanned: 63 files | Axioms: 16 | Violations: 0
+============================================================
+[PASS] デザインガイド違反は 0 件です。
+{
+  "repo": "/home/kyamada/orca/workspaces/geneon_host/geneon-design",
+  "version": "1.1.0",
+  "wcag_verified": {
+    "inkOnWhite": 17.9,
+    "inkOnSky": 8.3,
+    "inkOnYellow": 11.7,
+    "whiteOnInk": 17.9,
+    "whiteOnSky_FORBIDDEN": 2.1
+  },
+  "master_svg_count": 2,
+  "generated_svg_count": 8,
+  "generated_png_count": 15,
+  "web_icon_count": 15,
+  "custom_icon_count": 24,
+  "has_icon_sprite": true,
+  "has_icon_manifest": true,
+  "has_portal": true,
+  "portal_synced": true,
+  "errors": [],
+  "pass": true
+}

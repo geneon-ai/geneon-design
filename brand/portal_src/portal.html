@@ -47,9 +47,9 @@
         <h1>ブランドガイド</h1>
         <p class="hero-lead">ロゴ・色・書体・アイコン・写真処理の決まりと、そのまま使える素材をまとめています。Web、スライド、ポスター、基板のどこでも同じ見た目になります。</p>
         <div class="row">
-          <button class="gn-btn gn-btn-sm gn-btn-primary" type="button" data-copy-doc="brand.md"><svg class="ic" aria-hidden="true"><use href="#gn-icon-ui-spec"/></svg><span>brand.md をコピー</span></button>
-          <button class="gn-btn gn-btn-sm gn-btn-secondary" type="button" data-dl-doc="brand.md"><svg class="ic" aria-hidden="true"><use href="#gn-icon-ui-export"/></svg><span>brand.md を DL</span></button>
-          <button class="gn-btn gn-btn-sm gn-btn-secondary" type="button" data-dl-doc="DESIGN.md"><svg class="ic" aria-hidden="true"><use href="#gn-icon-ui-export"/></svg><span>DESIGN.md を DL</span></button>
+          <button class="gn-btn gn-btn-sm gn-btn-primary" type="button" data-copy-doc="brand.md"><svg class="ic" aria-hidden="true"><use href="#gn-icon-app-copy"/></svg><span>brand.md をコピー</span></button>
+          <button class="gn-btn gn-btn-sm gn-btn-secondary" type="button" data-dl-doc="brand.md"><svg class="ic" aria-hidden="true"><use href="#gn-icon-app-download"/></svg><span>brand.md を DL</span></button>
+          <button class="gn-btn gn-btn-sm gn-btn-secondary" type="button" data-dl-doc="DESIGN.md"><svg class="ic" aria-hidden="true"><use href="#gn-icon-app-download"/></svg><span>DESIGN.md を DL</span></button>
         </div>
       </div>
       <figure class="hero-topo gn-insulate">
@@ -64,6 +64,7 @@
       <div class="repos">
         <div class="repo ssot"><b>geneon-design</b><p class="small">唯一の正本（SSOT）。規則・トークン・ロゴ・アイコンを管理します。</p></div>
         <svg class="repo-ar" viewBox="0 0 96 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100H40M40 48V152M40 48H76M40 152H76" fill="none" stroke="#0F172A" stroke-width="4"/><path d="M96 48L72 40V56ZM96 152L72 144V160Z" fill="#0F172A"/></svg>
+        <div class="repo-dn" aria-hidden="true"><svg viewBox="0 0 24 48"><path d="M12 0V32" stroke="#0F172A" stroke-width="4"/><path d="M12 48L4 24H20Z" fill="#0F172A"/></svg><svg viewBox="0 0 24 48"><path d="M12 0V32" stroke="#0F172A" stroke-width="4"/><path d="M12 48L4 24H20Z" fill="#0F172A"/></svg></div>
         <div class="repo-to">
           <div class="repo"><b>geneon-web</b><p class="small">公開 LP。正本を一方向に参照します。</p></div>
           <div class="repo"><b>geneon-studio</b><p class="small">スライド・ポスター・動画。正本を一方向に参照します。</p></div>
@@ -76,8 +77,8 @@
 <section class="sec" id="voice" data-sec><div class="wrap">
   <header class="sh"><b>01</b><div><h2>方針とトーン</h2><p>何を掲げ、どんな言葉で伝えるか。ポスターの宣言と営業の説明では、言い方を分けます。</p></div></header>
   <div class="core">{{CORE}}</div>
-  <h3 class="sub">視覚コンセプトの 3 本柱</h3>
-  <div class="grid c3">{{PILLARS}}</div>
+  <h3 class="sub">2 つの面（Brand / System UI）を使い分ける</h3>
+  <div class="grid c2">{{PILLARS}}</div>
   <h3 class="sub">ポスターの宣言と、B2B 営業の使い分け</h3>
   <div class="grid c2">
     <div class="gn-frame"><div class="gn-frame-head"><span>ポスター・ブランド宣言</span></div><div class="gn-frame-body stack"><p class="heading-4">「電磁界設計から人間を排除する。」</p><p>思想を短く言い切ります。説明は添えません。</p></div></div>
@@ -135,6 +136,10 @@
     <div><h3 class="sub">余白ラダー</h3><div class="lad">{{LADDER}}</div></div>
     <div><h3 class="sub">角・枠線・影</h3><div class="geo"><div>border-radius<br>0px</div><div style="border-width:4px">border<br>4px solid ink</div><div style="box-shadow:var(--gn-shadow-sm)">shadow-sm<br>4px 4px 0</div><div style="box-shadow:var(--gn-shadow-md)">shadow-md<br>6px 6px 0</div><div style="box-shadow:var(--gn-shadow-lg)">shadow-lg<br>10px 10px 0</div><div style="background:var(--gn-ink);color:var(--gn-white);box-shadow:var(--gn-shadow-yel)">shadow-yel<br>6px 6px 0</div></div></div>
   </div>
+  <h3 class="sub">Brand と System UI の 2 層トークン</h3>
+  <p class="lead">同じクラス名のまま、外側の <code>data-surface</code> だけで切り替わります。長時間使う道具には Brand 層の太枠と影を持ち込みません。</p>
+  <div class="grid c3 duo">{{SURFACES}}</div>
+  <div class="mt">{{SURFACE_TABLE}}</div>
   <h3 class="sub">操作の 6 状態</h3>
   <div class="grid c75">
     <div class="gn-frame"><div class="gn-frame-head"><span>ボタン</span><span>.gn-btn</span></div><div class="gn-frame-body states">
@@ -143,6 +148,8 @@
       <div><button class="gn-btn gn-btn-primary is-active" type="button" tabindex="-1">計算</button>Active</div>
       <div><button class="gn-btn gn-btn-primary is-focus" type="button" tabindex="-1">計算</button>Focus</div>
       <div><button class="gn-btn gn-btn-ink" type="button">書き出し</button>Ink</div>
+      <div><button class="gn-btn gn-btn-ghost" type="button">条件を戻す</button>Ghost</div>
+      <div><button class="gn-btn gn-btn-danger" type="button">削除</button>Danger</div>
       <div><button class="gn-btn gn-btn-secondary" type="button" disabled>計算</button>無効</div>
       <div style="grid-column:1/-1" class="row"><span class="gn-badge gn-badge-yellow">GERBER READY</span><span class="gn-badge gn-badge-ink">50Ω</span><span class="gn-badge gn-badge-white">REV.A</span><span class="gn-badge gn-badge-sky">SAMPLE DATA</span></div>
     </div></div>
@@ -157,24 +164,41 @@
 </div></section>
 
 <section class="sec" id="configurator" data-sec><div class="wrap">
-  <header class="sh"><b>05</b><div><h2>実寸 RF Configurator</h2><p>条件を変えると、銅箔トポロジ・S11・ログ・スペックがその場で変わります。数値はすべて見本で、実際の計算結果ではありません。</p></div></header>
-  <div class="gn-frame"><div class="gn-frame-head"><span>RF DESIGN CONSOLE</span><span>SAMPLE SPEC</span></div><div class="gn-frame-body cfg">
-    <div class="cfg-ctl">
-      <div class="ctl"><span id="l-f">周波数</span><div class="seg" role="group" aria-labelledby="l-f" data-cfg="f"><button class="gn-tab" type="button" value="bpf" aria-pressed="false">2.45 GHz BPF</button><button class="gn-tab" type="button" value="patch" aria-pressed="true">5.80 GHz PATCH</button><button class="gn-tab" type="button" value="array" aria-pressed="false">28.0 GHz ARRAY</button></div></div>
-      <div class="ctl"><span id="l-s">ソルバ</span><div class="seg" role="group" aria-labelledby="l-s" data-cfg="s"><button class="gn-tab" type="button" value="mom" aria-pressed="true">2.5D MoM</button><button class="gn-tab" type="button" value="fdtd" aria-pressed="false">3D FDTD</button><button class="gn-tab" type="button" value="sur" aria-pressed="false">SURROGATE</button></div></div>
-      <div class="ctl"><span id="l-t">目標 S11</span><div class="seg" role="group" aria-labelledby="l-t" data-cfg="t"><button class="gn-tab" type="button" value="15" aria-pressed="false">-15 dB</button><button class="gn-tab" type="button" value="20" aria-pressed="true">-20 dB</button><button class="gn-tab" type="button" value="28" aria-pressed="false">-28 dB</button></div></div>
+  <header class="sh"><b>05</b><div><h2>実寸 RF Configurator</h2><p>毎日使う道具の面（<code>data-surface="app"</code>）の実物です。見た目を切り替えて、旧 Brand 版と比べられます。数値はすべて見本で、実際の計算結果ではありません。</p></div></header>
+  <div class="seg" role="group" aria-label="コンソールの見た目" id="skin"><button class="gn-tab" type="button" value="dark" aria-pressed="true">App Dark（推奨）</button><button class="gn-tab" type="button" value="light" aria-pressed="false">App Light</button><button class="gn-tab" type="button" value="brand" aria-pressed="false">旧 Brand 比較（Before）</button></div>
+  <div class="gn-console con" id="con" data-surface="app" data-theme="dark">
+    <div class="gn-topbar">
+      <svg class="con-wm" viewBox="0 0 763 166" role="img" aria-label="Geneon"><use href="#wm"/></svg>
+      <span class="con-file" id="con-file"></span><span class="gn-badge">SAMPLE SPEC</span>
+      <span class="con-act"><button class="gn-btn gn-btn-ghost" type="button" id="con-reset">条件を戻す</button><button class="gn-btn gn-btn-secondary" type="button" id="con-csv"><svg class="ic" aria-hidden="true"><use href="#gn-icon-app-download"/></svg><span>CSV</span></button><button class="gn-btn gn-btn-primary" type="button" id="con-run"><svg class="ic" aria-hidden="true"><use href="#gn-icon-app-play"/></svg><span>計算を実行</span></button></span>
     </div>
-    <div class="cfg-main">
-      <div class="stack">
-        <div class="scr"><p class="scr-h"><span>64×64 BINARY COPPER</span><span id="topo-n"></span></p><svg id="topo" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="64×64 銅箔トポロジ"><rect width="64" height="64" fill="#0F172A"/><path id="topo-p" fill="#FACC15"/><path id="topo-m" fill="none" stroke="#38BDF8" stroke-width=".25"/></svg></div>
-      </div>
-      <div class="stack">
-        <div class="scr"><p class="scr-h"><span>S11 [dB]</span><span id="s11-n"></span></p><svg id="s11" role="img" aria-label="S11 共振曲線"></svg></div>
-        <dl class="specs" id="specs" aria-live="polite"></dl>
-      </div>
+    <div class="gn-split con-grid">
+      <section class="gn-pane con-rail" aria-label="条件と結果">
+        <p class="gn-pane-head"><span>条件</span></p>
+        <div class="con-ctl">
+          <div class="ctl"><span id="l-f">周波数</span><div class="gn-tabs is-col" role="group" aria-labelledby="l-f" data-cfg="f"><button class="gn-tab" type="button" value="bpf" aria-pressed="false">2.45 GHz BPF</button><button class="gn-tab" type="button" value="patch" aria-pressed="true">5.80 GHz PATCH</button><button class="gn-tab" type="button" value="array" aria-pressed="false">28.0 GHz ARRAY</button></div></div>
+          <div class="ctl"><span id="l-s">ソルバ</span><div class="gn-tabs is-col" role="group" aria-labelledby="l-s" data-cfg="s"><button class="gn-tab" type="button" value="mom" aria-pressed="true">2.5D MoM</button><button class="gn-tab" type="button" value="fdtd" aria-pressed="false">3D FDTD</button><button class="gn-tab" type="button" value="sur" aria-pressed="false">SURROGATE</button></div></div>
+          <div class="ctl"><span id="l-t">目標 S11 [dB]</span><div class="gn-tabs" role="group" aria-labelledby="l-t" data-cfg="t"><button class="gn-tab" type="button" value="15" aria-pressed="false">-15</button><button class="gn-tab" type="button" value="20" aria-pressed="true">-20</button><button class="gn-tab" type="button" value="28" aria-pressed="false">-28</button></div></div>
+        </div>
+        <p class="gn-pane-head con-h2"><span>結果</span></p>
+        <dl class="specs" id="specs"></dl>
+      </section>
+      <section class="gn-pane con-topo" aria-label="64×64 銅箔">
+        <p class="gn-pane-head"><span>64×64 銅箔 <span id="topo-n"></span></span><span id="topo-r"></span></p>
+        <svg id="topo" viewBox="-5 -1 70 70" tabindex="0" role="img" aria-label="64×64 銅箔トポロジ。矢印キーで読み取り位置を動かせます"><g id="topo-ax"></g><path id="topo-g" class="g0"/><g shape-rendering="crispEdges"><path id="topo-p" class="cu"/><path id="topo-hot" class="cu-hot"/></g><path id="topo-g2" class="g1"/><path id="topo-m" class="mesh"/><path id="topo-c" class="cur"/></svg>
+        <p class="con-key"><span><i class="k-cu"></i>銅箔</span><span class="app-only"><i class="k-hot"></i>主電流の経路</span><span><i class="k-mesh"></i>ソルバの格子</span></p>
+      </section>
+      <section class="gn-pane con-plot" aria-label="S パラメータ">
+        <p class="gn-pane-head"><span>S パラメータ</span><span class="lg"><span><i class="t-s11"></i>S11</span><span class="app-only"><i class="t-s21"></i>S21</span><span><i class="t-target"></i>Target</span><span class="app-only"><i class="t-meas"></i>Meas</span></span></p>
+        <div class="plot"><svg id="s11" tabindex="0" role="img" aria-label="S11・S21・目標・実測見本の周波数特性。左右の矢印キーで読み取り周波数を動かせます"></svg></div>
+        <p class="con-read" id="read"></p>
+      </section>
+      <section class="gn-pane gn-code con-cli"><div class="gn-code-head"><span>CLI LOG</span></div><pre id="cli" tabindex="0" aria-label="CLI 出力ログの例"></pre></section>
     </div>
-    <div class="gn-code" style="box-shadow:none"><div class="gn-code-head"><span>CLI LOG</span><span style="padding-right:16px">SAMPLE DATA</span></div><pre id="cli" tabindex="0" aria-label="CLI 出力ログの例"></pre></div>
-  </div></div>
+    <div class="gn-statusbar"><span id="st" role="status"></span><span>εr 3.66</span><span>Cu 18μm</span><span class="st-r">SAMPLE DATA</span></div>
+  </div>
+  <h3 class="sub">Brand 版との差（この画面での実測）</h3>
+  <div class="gn-table-wrap"><table class="gn-table"><thead><tr><th>項目</th><th>App（推奨）</th><th>旧 Brand（Before）</th></tr></thead><tbody id="cmp"></tbody></table></div>
   <h3 class="sub">今の画面幅での実寸トークン</h3>
   <div class="gn-table-wrap"><table class="gn-table"><thead><tr><th>項目</th><th>このページの実測値</th></tr></thead><tbody id="live"></tbody></table></div>
 </div></section>
@@ -186,7 +210,7 @@
   <div class="stage" id="stage" data-d="95">
     <div class="lyr gn-blueprint d70" aria-hidden="true"></div>
     <svg class="lyr d70" viewBox="0 0 1160 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" shape-rendering="crispEdges" id="st-cu"></svg>
-    <svg class="lyr d95" viewBox="0 0 1160 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="cpa"><path d="M-40 420L560 74V-60H-40Z"/></clipPath><clipPath id="cpb"><path d="M1200 220L600 566V700H1200Z"/></clipPath></defs><image data-ph="t1_trace" x="-40" y="-60" width="640" height="480" preserveAspectRatio="xMidYMid slice" clip-path="url(#cpa)"/><image data-ph="t2_pcb" x="580" y="220" width="620" height="480" preserveAspectRatio="xMidYMid slice" clip-path="url(#cpb)"/><g transform="rotate(-30 580 320)"><rect x="-300" y="216" width="1760" height="40" fill="url(#ht)" stroke="#0F172A" stroke-width="4"/><rect x="-300" y="384" width="1760" height="40" fill="url(#ht)" stroke="#0F172A" stroke-width="4"/></g></svg>
+    <svg class="lyr d95" viewBox="0 0 1160 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="cpa"><path d="M-40 250L350 25V-60H-40Z"/></clipPath><clipPath id="cpb"><path d="M1200 400L810 625V700H1200Z"/></clipPath></defs><image data-ph="t1_trace" x="-40" y="-60" width="480" height="360" preserveAspectRatio="xMidYMid slice" clip-path="url(#cpa)"/><image data-ph="t2_pcb" x="580" y="220" width="620" height="480" preserveAspectRatio="xMidYMid slice" clip-path="url(#cpb)"/><g transform="rotate(-30 580 320)"><rect x="-300" y="-51" width="1760" height="40" fill="url(#ht)" stroke="#0F172A" stroke-width="4"/><rect x="-300" y="659" width="1760" height="40" fill="url(#ht)" stroke="#0F172A" stroke-width="4"/></g></svg>
     <svg class="ruler" aria-hidden="true"><rect width="100%" height="32" fill="url(#rl)"/></svg>
     <div class="gn-swarm-field d95" aria-hidden="true" id="sw95"></div>
     <div class="gn-swarm-field d70" aria-hidden="true" id="sw70"></div>
@@ -207,12 +231,12 @@
 
 <section class="sec" id="photo" data-sec><div class="wrap">
   <header class="sh"><b>07</b><div><h2>写真 T1 / T2</h2><p>写真は必ず焼き込んでから置きます。生カラーの直貼りと CSS フィルタでの代用はしません。</p></div></header>
-  <div class="grid c4">
+  <div class="grid c3">
     <figure class="shot"><img id="ph-raw_trace" src="{{PH_RAW}}" width="480" height="360" alt="処理前の生カラー基板写真"><figcaption><span class="ng">NG</span><b>生カラー</b>raw_trace.jpg をそのまま置いた状態。</figcaption></figure>
     <figure class="shot"><img id="ph-t1_trace" src="{{PH_T1T}}" width="640" height="480" alt="墨・水色・白の 3 値にした基板写真"><figcaption><span class="ok">T1</span><b>建築デュオトーン（基板）</b>しきい値 [66, 218]。</figcaption></figure>
     <figure class="shot"><img id="ph-t1_scope" src="{{PH_T1S}}" width="640" height="480" alt="墨・水色・白の 3 値にした計測器写真"><figcaption><span class="ok">T1</span><b>建築デュオトーン（計測器）</b>しきい値 [92, 218]。</figcaption></figure>
-    <figure class="shot"><img id="ph-t2_pcb" src="{{PH_T2}}" width="640" height="480" alt="45° 網点と墨の輪郭で処理した基板写真"><figcaption><span class="ok">T2</span><b>45° ハーフトーン＋墨輪郭</b>斜めコマと表紙に使います。</figcaption></figure>
   </div>
+  <figure class="shot shot-l mt"><span class="shot-w"><img id="ph-t2_pcb" src="{{PH_T2}}" width="640" height="480" alt="45° 網点と墨の輪郭で処理した基板写真"></span><figcaption><span class="ok">T2</span><b>45° ハーフトーン＋墨輪郭</b>斜めコマ・表紙・ポスター専用です。縮めると墨と水色が混ざって濁るので、長辺 480px 以上で使います。</figcaption></figure>
   <h3 class="sub">焼き込みコマンド</h3>
   <div class="gn-code"><div class="gn-code-head"><span>prepare_brand_photo.py</span><button class="gn-code-copy" type="button" data-copy-el="cmd">コピー</button></div><pre tabindex="0" aria-label="焼き込みコマンド"><code id="cmd">{{PHOTO_CMD}}</code></pre></div>
   <div class="mt">{{PHOTO_TABLE}}</div>
@@ -234,14 +258,14 @@
 </div></section>
 
 <section class="sec" id="icons" data-sec><div class="wrap">
-  <header class="sh"><b>09</b><div><h2>アイコン 18 点</h2><p>24px の整数グリッド、線幅 2px、角は直角かロゴと同じ 18.5°。タイルを押すと SVG コードをコピーします。</p></div></header>
+  <header class="sh"><b>09</b><div><h2>アイコン 24 点</h2><p>24px の整数グリッド、線幅 2px、角は直角かロゴと同じ 18.5°。ブランド固有の 18 点と、App 操作の 6 点です。タイルを押すと SVG コードをコピーします。</p></div></header>
   <div class="cfg-ctl">
-    <div class="ctl"><span id="l-ic">分類</span><div class="seg" role="group" aria-labelledby="l-ic" data-ic="cat"><button class="gn-tab" type="button" value="all" aria-pressed="true">すべて (18)</button><button class="gn-tab" type="button" value="em" aria-pressed="false">EM・ソルバ (6)</button><button class="gn-tab" type="button" value="pcb" aria-pressed="false">基板・出力 (6)</button><button class="gn-tab" type="button" value="ui" aria-pressed="false">B2B・操作 (6)</button></div></div>
+    <div class="ctl"><span id="l-ic">分類</span><div class="seg" role="group" aria-labelledby="l-ic" data-ic="cat"><button class="gn-tab" type="button" value="all" aria-pressed="true">すべて (24)</button><button class="gn-tab" type="button" value="em" aria-pressed="false">EM・ソルバ (6)</button><button class="gn-tab" type="button" value="pcb" aria-pressed="false">基板・出力 (6)</button><button class="gn-tab" type="button" value="ui" aria-pressed="false">B2B・操作 (6)</button><button class="gn-tab" type="button" value="app" aria-pressed="false">App 操作 (6)</button></div></div>
     <div class="ctl"><span id="l-is">サイズ</span><div class="seg" role="group" aria-labelledby="l-is" data-ic="size"><button class="gn-tab" type="button" value="16" aria-pressed="false">16px</button><button class="gn-tab" type="button" value="24" aria-pressed="false">24px</button><button class="gn-tab" type="button" value="32" aria-pressed="true">32px</button></div></div>
     <div class="ctl"><span id="l-co">色と面</span><div class="seg" role="group" aria-labelledby="l-co" data-ic="col"><button class="gn-tab" type="button" value="white" aria-pressed="true">墨（白地）</button><button class="gn-tab" type="button" value="sky" aria-pressed="false">墨（水色地）</button><button class="gn-tab" type="button" value="ink" aria-pressed="false">黄（墨地）</button></div></div>
   </div>
   <div class="tiles" id="tiles" data-c="white" style="--is:32px">{{TILES}}</div>
-  <div class="row mt"><button class="gn-btn gn-btn-primary" type="button" id="dl-sprite"><svg class="ic" aria-hidden="true"><use href="#gn-icon-ui-export"/></svg><span>全 18 点 sprite.svg をダウンロード</span></button></div>
+  <div class="row mt"><button class="gn-btn gn-btn-primary" type="button" id="dl-sprite"><svg class="ic" aria-hidden="true"><use href="#gn-icon-app-download"/></svg><span>全 24 点 sprite.svg をダウンロード</span></button></div>
 </div></section>
 
 <section class="sec alt" id="docs" data-sec><div class="wrap">

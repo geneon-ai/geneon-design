@@ -1,0 +1,9 @@
+name = "geneon_design_spec"
+defaultTargets = ["GeneonDesignSpec", "check-geneon"]
+
+[[lean_lib]]
+name = "GeneonDesignSpec"
+
+[[lean_exe]]
+name = "check-geneon"
+root = "Main"

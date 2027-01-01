@@ -1,6 +1,6 @@
 {
   "$comment": "Machine-readable flattened media tokens for geneon-studio (Canva 16:9 .pptx slides, posters, graphics, videos). Derived from tokens/tokens.json v1.0.0.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "lockedDate": "2027-01-01",
   "colors": {
     "sky": "#38BDF8",
@@ -15,7 +15,10 @@
     "success": "#059669",
     "warning": "#D97706",
     "danger": "#DC2626",
-    "borderSubtle": "#CBD5E1"
+    "borderSubtle": "#CBD5E1",
+    "appDarkChrome": "#090E1A",
+    "appDarkElevated": "#162033",
+    "rfTraceS21": "#34D399"
   },
   "wcagContrast": {
     "inkOnWhite": 17.9,
@@ -65,13 +68,13 @@
   "assets": {
     "wordmarkMasterSvg": "brand/masters/geneon-wordmark-master.svg",
     "monogramMasterSvg": "brand/masters/geneon-monogram-g-master.svg",
-    "wordmarkPngInk": "brand/generated/png/geneon-wordmark-ink-1600w.png",
-    "wordmarkPngWhite": "brand/generated/png/geneon-wordmark-white-1600w.png",
-    "monogramPngInk": "brand/generated/png/geneon-monogram-g-ink-512.png",
+    "wordmarkPngInk": "brand/generated/png/geneon-wordmark-ink-2400w.png",
+    "wordmarkPngWhite": "brand/generated/png/geneon-wordmark-white-2400w.png",
+    "monogramPngInk": "brand/generated/png/geneon-monogram-g-ink-1024.png",
     "iconSpriteSvg": "brand/icons/geneon-icons-sprite.svg",
     "photoProcessor": "scripts/prepare_brand_photo.py"
   },
-  "prohibitions": {
+  "allowed": {
     "smithChart": false,
     "serifFont": false,
     "italicText": false,

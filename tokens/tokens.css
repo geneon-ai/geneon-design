@@ -1,6 +1,13 @@
 /* ==========================================================================
-   Geneon Design System v1.0.0 — Canonical CSS Tokens & Primitives
-   Single Source of Truth: design/brand.md & design/tokens/tokens.json
+   Geneon Design System v1.1.0 — Canonical CSS Tokens & Primitives
+   Single Source of Truth: brand.md, DESIGN.md & tokens/tokens.json
+
+   1. :root                                         Primitive (shared by both surfaces)
+   2. :root, [data-surface="brand"]                 LP / poster / Canva / video (default)
+   3. [data-surface="app"]                          RF CAD / console, Light
+      [data-surface="app"][data-theme="dark"]       same, Dark (recommended)
+   Put data-surface on the outermost element of a screen. An app island may sit inside
+   a brand page; do not nest brand components inside an app surface.
    ========================================================================== */
 
 :root {
@@ -44,22 +51,114 @@
 
   /* Geometry — Hard Architectural Corners (0px) & Hard Offset Shadows (0 blur) */
   --gn-radius: 0px;
+  --gn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Brand Surface (default) ---------- */
+:root, [data-surface="brand"] {
   --gn-border-w: 3px;
   --gn-border-w-heavy: 4px;
   --gn-shadow-sm: 4px 4px 0px #0F172A;
   --gn-shadow-md: 6px 6px 0px #0F172A;
   --gn-shadow-lg: 10px 10px 0px #0F172A;
   --gn-shadow-yel: 6px 6px 0px #FACC15;
+  --gn-shadow-float: 6px 6px 0px #0F172A;
 
-  /* Motion */
-  --gn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gn-chrome: #38BDF8;
+  --gn-panel: #FFFFFF;
+  --gn-subtle: #F8FAFC;
+  --gn-elevated: #FFFFFF;
+  --gn-text: #0F172A;
+  --gn-text-muted: #334155;
+  --gn-text-dim: #334155;
+  --gn-line-subtle: #0F172A;
+  --gn-line-default: #0F172A;
+  --gn-line-strong: #0F172A;
+
   --gn-dur-fast: 220ms;
   --gn-dur-base: 320ms;
   --gn-dur-reveal: 600ms;
 
-  /* Component Metrics */
   --gn-nav-h: 64px;
+  --gn-topbar-h: 64px;
+  --gn-status-h: 32px;
   --gn-control-h: 48px;
+  --gn-control-h-dense: 44px;
+  --gn-row-h: 48px;
+  --gn-pane-gap: 24px;
+}
+
+/* ---------- System UI Surface: precision RF instrument (DESIGN.md 2-1-B) ----------
+   0px corners, 1px lines in 3 tiers, no inline shadow, no hover travel.
+   Area budget: neutral 92% / sky 5% / yellow <= 3% (primary run, copper + resonance, 2px selection). */
+[data-surface="app"] {
+  color-scheme: light;
+  --gn-border-w: 1px;
+  --gn-border-w-heavy: 1px;
+  --gn-shadow-sm: none;
+  --gn-shadow-md: none;
+  --gn-shadow-lg: none;
+  --gn-shadow-yel: none;
+  --gn-shadow-float: 4px 4px 0 rgba(15, 23, 42, 0.14);
+
+  --gn-chrome: #F1F5F9;
+  --gn-panel: #FFFFFF;
+  --gn-subtle: #F8FAFC;
+  --gn-elevated: #FFFFFF;
+  --gn-text: #0F172A;
+  --gn-text-muted: #475569;
+  --gn-text-dim: #64748B;
+  --gn-line-subtle: #E2E8F0;
+  --gn-line-default: #CBD5E1;
+  --gn-line-strong: #0F172A;
+  --gn-focus: #0F172A;
+  --gn-danger-text: #DC2626;
+
+  /* RF multi-trace: inside plot canvases only */
+  --gn-trace-s11: #0284C7;
+  --gn-trace-target: #CA8A04;
+  --gn-trace-s21: #059669;
+  --gn-trace-meas: #0F172A;
+  --gn-trace-limit: #DC2626;
+  --gn-trace-ref: #64748B;
+  --gn-trace-dash: 6 4; /* measured data is always dashed */
+  --gn-copper: #FACC15;
+
+  --gn-dur-fast: 100ms;
+  --gn-dur-base: 180ms;
+  --gn-dur-reveal: 180ms;
+
+  --gn-nav-h: 44px;
+  --gn-topbar-h: 44px;
+  --gn-status-h: 24px;
+  --gn-control-h: 32px;
+  --gn-control-h-dense: 28px;
+  --gn-row-h: 32px;
+  --gn-pane-gap: 1px;
+
+  background-color: var(--gn-chrome);
+  color: var(--gn-text);
+}
+[data-surface="app"][data-theme="dark"] {
+  color-scheme: dark;
+  --gn-shadow-float: 4px 4px 0 rgba(0, 0, 0, 0.45);
+  --gn-chrome: #090E1A;
+  --gn-panel: #0F172A;
+  --gn-subtle: #0F172A;
+  --gn-elevated: #162033;
+  --gn-text: #F8FAFC;
+  --gn-text-muted: #94A3B8;
+  --gn-text-dim: #64748B;
+  --gn-line-subtle: #1E293B;
+  --gn-line-default: #334155;
+  --gn-line-strong: #94A3B8;
+  --gn-focus: #38BDF8;
+  --gn-danger-text: #F87171;
+  --gn-trace-s11: #38BDF8;
+  --gn-trace-target: #FACC15;
+  --gn-trace-s21: #34D399;
+  --gn-trace-meas: #F8FAFC;
+  --gn-trace-limit: #F87171;
 }
 
 /* Base Reset Rules */
@@ -71,10 +170,11 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* Named Text Styles (Tailwind scale steps, zero italics, zero 900 ultra-bold) */
-.heading-1 { font-size: 60px; line-height: 60px; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
-.heading-2 { font-size: 48px; line-height: 48px; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
-.heading-3 { font-size: 36px; line-height: 40px; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
+/* Named Text Styles (Tailwind scale steps, zero italics, zero 900 ultra-bold).
+   heading-1..3 use 1.2 so two-line Japanese headings never collide (DESIGN.md 2-1). */
+.heading-1 { font-size: 60px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+.heading-2 { font-size: 48px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+.heading-3 { font-size: 36px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
 .heading-4 { font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
 .heading-5 { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em; }
 .heading-6 { font-size: 20px; line-height: 28px; font-weight: 600; }
@@ -97,6 +197,9 @@
 .caption-1 { font-size: 14px; line-height: 20px; font-weight: 500; }
 .caption-2 { font-size: 12px; line-height: 16px; font-weight: 600; font-family: var(--gn-font-mono); }
 .caption-3 { font-size: 12px; line-height: 16px; font-weight: 400; }
+
+/* Digits never shift width while values update */
+.gn-kpi-value, .gn-input, .gn-bubble, .gn-code, .gn-badge, .gn-tab, .gn-table, .gn-statusbar { font-variant-numeric: tabular-nums; }
 
 /* Blueprint Drafting Grid Surface (flat #38BDF8 + 20px / 80px vector grid tile, zero gradient) */
 .gn-blueprint {
@@ -128,7 +231,7 @@
   justify-content: center;
   gap: var(--gn-space-75);
   padding: var(--gn-space-100) var(--gn-space-300);
-  border: var(--gn-border-w) solid var(--gn-ink);
+  border: var(--gn-border-w) solid var(--gn-btn-line, var(--gn-ink));
   border-radius: var(--gn-radius);
   font-family: var(--gn-font-mono);
   font-size: 16px;
@@ -136,58 +239,34 @@
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: var(--gn-shadow-sm);
+  box-shadow: 4px 4px 0px var(--gn-btn-shade, var(--gn-ink));
   min-height: 44px;
   transition: transform var(--gn-dur-fast) var(--gn-ease);
 }
 
-.gn-btn-primary {
-  background-color: var(--gn-yellow);
-  color: var(--gn-ink);
+.gn-btn-primary { background-color: var(--gn-yellow); color: var(--gn-ink); }
+.gn-btn-secondary { background-color: var(--gn-white); color: var(--gn-ink); }
+.gn-btn-ink { background-color: var(--gn-ink); color: var(--gn-yellow); }
+.gn-btn-danger { background-color: var(--gn-danger); color: var(--gn-white); }
+/* Ghost: no fill, no frame, no shadow. The underline carries the affordance. */
+.gn-btn-ghost {
+  background-color: transparent;
+  color: inherit;
+  border-color: transparent;
+  box-shadow: none;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 @media (hover: hover) {
-.gn-btn-primary:hover:not(:disabled) {
-  background-color: var(--gn-yellow-hover);
-  transform: translate(-2px, -2px);
-  box-shadow: var(--gn-shadow-md);
+  .gn-btn:not(.gn-btn-ghost):hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--gn-btn-shade, var(--gn-ink)); }
+  .gn-btn-primary:hover:not(:disabled) { background-color: var(--gn-yellow-hover); }
+  .gn-btn-secondary:hover:not(:disabled) { background-color: var(--gn-sky-tint); }
+  .gn-btn-ink:hover:not(:disabled) { --gn-btn-shade: var(--gn-yellow); }
+  .gn-btn-ghost:hover:not(:disabled) { background-color: var(--gn-sky-tint); color: var(--gn-ink); }
 }
-}
-.gn-btn-primary:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px var(--gn-ink);
-}
-
-.gn-btn-secondary {
-  background-color: var(--gn-white);
-  color: var(--gn-ink);
-}
-@media (hover: hover) {
-.gn-btn-secondary:hover:not(:disabled) {
-  background-color: var(--gn-sky-tint);
-  transform: translate(-2px, -2px);
-  box-shadow: var(--gn-shadow-md);
-}
-}
-.gn-btn-secondary:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px var(--gn-ink);
-}
-
-.gn-btn-ink {
-  background-color: var(--gn-ink);
-  color: var(--gn-yellow);
-}
-@media (hover: hover) {
-.gn-btn-ink:hover:not(:disabled) {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--gn-shadow-yel);
-}
-}
-
-.gn-btn-ink:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px var(--gn-yellow);
-}
+.gn-btn:not(.gn-btn-ghost):active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--gn-btn-shade, var(--gn-ink)); }
+.gn-btn-ghost:active:not(:disabled) { background-color: var(--gn-yellow); color: var(--gn-ink); }
 
 .gn-btn:focus-visible,
 .gn-input:focus-visible {
@@ -260,7 +339,9 @@
    ========================================================================== */
 
 /* Deep Ink surface context: flips focus rings, frames and shadows for dark areas */
-.gn-on-ink { background-color: var(--gn-ink); color: var(--gn-white); }
+.gn-on-ink { background-color: var(--gn-ink); color: var(--gn-white); --gn-btn-line: var(--gn-white); --gn-btn-shade: var(--gn-yellow); }
+/* ...and light islands inside it go back to ink lines */
+.gn-on-ink :is(.gn-frame-body, .gn-island, .gn-insulate, .gn-panel, .gn-kpi, .gn-verdict, .gn-alert, .gn-empty) { --gn-btn-line: var(--gn-ink); --gn-btn-shade: var(--gn-ink); }
 .gn-on-ink .gn-frame { border-color: var(--gn-white); box-shadow: var(--gn-shadow-yel); }
 /* nested figures keep a visible perimeter on ink, and an ink perimeter inside white frames */
 .gn-on-ink .gn-verdict { border-color: var(--gn-white); }
@@ -359,9 +440,9 @@
 .gn-progress-sky > span { background-color: var(--gn-sky); }
 
 /* Tabs / Segmented Control (role="tablist" or a row of aria-pressed buttons) */
-.gn-tabs { display: inline-flex; max-width: 100%; border: var(--gn-border-w) solid var(--gn-ink); background-color: var(--gn-white); }
+.gn-tabs { display: inline-flex; max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; border: var(--gn-border-w) solid var(--gn-ink); background-color: var(--gn-white); }
 .gn-tab {
-  flex: 1 1 auto;
+  flex: 1 0 auto;
   min-height: 44px;
   padding: var(--gn-space-75) var(--gn-space-200);
   border: 0;
@@ -378,7 +459,8 @@
 .gn-tab + .gn-tab { border-left: var(--gn-border-w) solid var(--gn-ink); }
 .gn-tab[aria-selected="true"], .gn-tab[aria-pressed="true"] { background-color: var(--gn-ink); color: var(--gn-yellow); }
 @media (hover: hover) { .gn-tab:not([aria-selected="true"]):not([aria-pressed="true"]):hover { background-color: var(--gn-sky-tint); } }
-.gn-tab:focus-visible { position: relative; z-index: 1; outline: 3px solid var(--gn-ink); outline-offset: 3px; }
+.gn-tab:focus-visible { outline: 3px solid var(--gn-ink); outline-offset: -6px; } /* inside, so the scroll box never clips it */
+.gn-tab:is([aria-selected="true"], [aria-pressed="true"]):focus-visible { outline-color: var(--gn-yellow); }
 @media (max-width: 480px) { .gn-input { padding-left: var(--gn-space-100); padding-right: var(--gn-space-100); } .gn-tab { padding: var(--gn-space-75) var(--gn-space-100); } }
 
 /* Alerts / Callouts */
@@ -533,6 +615,100 @@
 
 /* Empty State */
 .gn-empty { display: grid; justify-items: center; align-content: center; gap: var(--gn-space-200); padding: var(--gn-space-400) var(--gn-space-200); border: var(--gn-border-w) dashed var(--gn-ink); background-color: var(--gn-surface-subtle); color: var(--gn-ink); text-align: center; }
+
+/* ==========================================================================
+   Console Layout — same markup on both surfaces.
+   brand: separate 3px boxes with hard shadows / app: panes share one 1px line.
+   <div class="gn-console" data-surface="app" data-theme="dark">
+     <div class="gn-topbar"> <div class="gn-split"><section class="gn-pane">... <div class="gn-statusbar">
+   ========================================================================== */
+.gn-console { min-width: 0; border: var(--gn-border-w) solid var(--gn-line-strong); background-color: var(--gn-panel); color: var(--gn-text); box-shadow: var(--gn-shadow-md); }
+.gn-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gn-space-75) var(--gn-space-200); min-height: var(--gn-topbar-h); padding: var(--gn-space-50) var(--gn-space-100); border-bottom: var(--gn-border-w) solid var(--gn-line-default); background-color: var(--gn-panel); }
+.gn-statusbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--gn-space-200); min-height: var(--gn-status-h); padding: 0 var(--gn-space-100); border-top: var(--gn-border-w) solid var(--gn-line-default); background-color: var(--gn-chrome); color: var(--gn-text-muted); font-family: var(--gn-font-mono); font-size: 12px; line-height: 16px; font-weight: 500; }
+.gn-split { display: grid; gap: var(--gn-pane-gap); min-width: 0; }
+.gn-pane { min-width: 0; border: var(--gn-border-w) solid var(--gn-line-strong); background-color: var(--gn-panel); box-shadow: var(--gn-shadow-sm); }
+.gn-pane-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--gn-space-200); min-height: var(--gn-control-h-dense); padding: 0 var(--gn-space-100); border-bottom: var(--gn-border-w) solid var(--gn-line-subtle); color: var(--gn-text-muted); font-family: var(--gn-font-mono); font-size: 12px; line-height: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.gn-pane.gn-code { background-color: var(--gn-ink); }
+/* Modal / menu / popover: the only layer that may cast a shadow on the app surface */
+.gn-float { border: var(--gn-border-w) solid var(--gn-line-strong); background-color: var(--gn-elevated); color: var(--gn-text); box-shadow: var(--gn-shadow-float); }
+
+/* ==========================================================================
+   App Surface overrides for the shared components
+   .gn-blueprint / .gn-bubble / .gn-swarm / .gn-insulate are Brand-only: never use them here.
+   ========================================================================== */
+[data-surface="app"] .gn-split { background-color: var(--gn-line-default); } /* the 1px gap is the divider */
+[data-surface="app"] .gn-pane { border: 0; }
+
+[data-surface="app"] .gn-btn { min-height: var(--gn-control-h); padding: 0 var(--gn-space-100); border-color: var(--gn-line-default); box-shadow: none; font-size: 14px; line-height: 20px; font-weight: 600; transition: none; }
+[data-surface="app"] .gn-btn-sm { min-height: var(--gn-control-h-dense); padding: 0 var(--gn-space-75); font-size: 12px; line-height: 16px; }
+[data-surface="app"] .gn-btn-primary { border-color: var(--gn-yellow); }
+[data-surface="app"] .gn-btn-secondary { background-color: var(--gn-elevated); color: var(--gn-text); }
+[data-surface="app"] .gn-btn-ink { background-color: var(--gn-text); color: var(--gn-panel); border-color: var(--gn-text); }
+[data-surface="app"] .gn-btn-danger { border-color: var(--gn-danger); }
+[data-surface="app"] .gn-btn-ghost { border-color: transparent; color: var(--gn-text-muted); text-decoration: none; }
+[data-surface="app"] .gn-btn:disabled { background-color: transparent; color: var(--gn-text-dim); border-color: var(--gn-line-default); }
+@media (hover: hover) {
+  [data-surface="app"] .gn-btn:hover:not(:disabled) { transform: none; box-shadow: none; border-color: var(--gn-line-strong); }
+  [data-surface="app"] .gn-btn-secondary:hover:not(:disabled) { background-color: var(--gn-chrome); }
+  [data-surface="app"] .gn-btn-ghost:hover:not(:disabled) { background-color: var(--gn-elevated); color: var(--gn-text); }
+  [data-surface="app"] .gn-tab:not([aria-selected="true"]):not([aria-pressed="true"]):hover { background-color: var(--gn-elevated); color: var(--gn-text); }
+  [data-surface="app"] .gn-table tbody tr:not(.is-key):hover > * { background-color: var(--gn-elevated); }
+  [data-surface="app"] .gn-card-link:hover { transform: none; }
+}
+[data-surface="app"] .gn-btn:active:not(:disabled) { transform: none; box-shadow: none; border-color: var(--gn-text); }
+[data-surface="app"] .gn-card-link:active { transform: none; }
+[data-surface="app"] :focus-visible { outline: 2px solid var(--gn-focus); outline-offset: 1px; }
+
+[data-surface="app"] :is(.gn-frame, .gn-island, .gn-kpi, .gn-panel, .gn-alert, .gn-verdict, .gn-table-wrap, .gn-empty) { border-color: var(--gn-line-default); background-color: var(--gn-panel); color: var(--gn-text); box-shadow: none; }
+[data-surface="app"] .gn-frame-head { min-height: var(--gn-control-h-dense); padding: 0 var(--gn-space-100); border-bottom: 1px solid var(--gn-line-subtle); background-color: var(--gn-panel); color: var(--gn-text-muted); }
+[data-surface="app"] .gn-frame-head > :last-child:not(:first-child) { color: var(--gn-text-muted); }
+[data-surface="app"] :is(.gn-frame-body, .gn-island, .gn-kpi) { padding: var(--gn-space-100); }
+[data-surface="app"] .gn-kpi { gap: var(--gn-space-50); }
+[data-surface="app"] .gn-kpi-label { color: var(--gn-text-muted); }
+[data-surface="app"] .gn-kpi-value { font-size: 20px; line-height: 28px; }
+
+[data-surface="app"] .gn-input { min-height: var(--gn-control-h); padding: 0 var(--gn-space-75); border-color: var(--gn-line-default); background-color: var(--gn-panel); color: var(--gn-text); font-size: 14px; line-height: 20px; }
+[data-surface="app"] .gn-input::placeholder { color: var(--gn-text-muted); }
+[data-surface="app"] .gn-input[aria-invalid="true"] { border-color: var(--gn-danger-text); box-shadow: none; }
+[data-surface="app"] .gn-input[data-valid="true"] { border-color: var(--gn-success); box-shadow: none; }
+[data-surface="app"] .gn-hint { font-size: 12px; line-height: 16px; color: var(--gn-text-muted); }
+[data-surface="app"] .gn-hint-error { color: var(--gn-danger-text); }
+[data-surface="app"] .gn-label { font-size: 12px; line-height: 16px; }
+[data-surface="app"] .gn-check { min-height: var(--gn-control-h); }
+[data-surface="app"] .gn-check input { width: 16px; height: 16px; border-color: var(--gn-line-strong); background-color: var(--gn-panel); }
+[data-surface="app"] .gn-check input:checked { background-color: var(--gn-yellow); box-shadow: none; }
+
+[data-surface="app"] .gn-tabs { border-color: var(--gn-line-default); background-color: var(--gn-panel); }
+[data-surface="app"] .gn-tab { min-height: var(--gn-control-h-dense); padding: 0 var(--gn-space-100); border-bottom: 2px solid transparent; background-color: transparent; color: var(--gn-text-muted); font-size: 12px; line-height: 16px; }
+[data-surface="app"] .gn-tab + .gn-tab { border-left-color: var(--gn-line-subtle); }
+[data-surface="app"] .gn-tab:is([aria-selected="true"], [aria-pressed="true"]) { border-bottom-color: var(--gn-yellow); background-color: var(--gn-elevated); color: var(--gn-text); font-weight: 700; }
+[data-surface="app"] .gn-tab:focus-visible { outline: 2px solid var(--gn-focus); outline-offset: -2px; }
+
+[data-surface="app"] .gn-badge { padding: 0 var(--gn-space-75); border: 1px solid var(--gn-line-default); background-color: transparent; color: var(--gn-text-muted); font-weight: 600; }
+
+[data-surface="app"] .gn-table { color: var(--gn-text); font-size: 12px; line-height: 16px; }
+[data-surface="app"] :is(.gn-table th, .gn-table td) { height: var(--gn-row-h); padding: 0 var(--gn-space-100); }
+[data-surface="app"] .gn-table thead th { background-color: var(--gn-chrome); color: var(--gn-text-muted); }
+[data-surface="app"] .gn-table tbody tr + tr > * { border-top-color: var(--gn-line-subtle); }
+[data-surface="app"] .gn-table tr.is-key > * { background-color: var(--gn-elevated); }
+[data-surface="app"] .gn-table tr.is-key { outline: 2px solid var(--gn-yellow); outline-offset: -2px; }
+
+[data-surface="app"] .gn-code { border-color: var(--gn-line-default); background-color: var(--gn-panel); color: var(--gn-text); box-shadow: none; }
+[data-surface="app"] .gn-code-head { min-height: var(--gn-control-h-dense); padding-left: var(--gn-space-100); border-bottom: 1px solid var(--gn-line-subtle); background-color: var(--gn-panel); color: var(--gn-text-muted); font-size: 12px; line-height: 16px; }
+[data-surface="app"] .gn-code-copy { min-height: var(--gn-control-h-dense); background-color: transparent; color: var(--gn-text); }
+[data-surface="app"] .gn-code pre { padding: var(--gn-space-75) var(--gn-space-100); font-size: 12px; line-height: 20px; }
+[data-surface="app"] .gn-tok-key { color: var(--gn-text); font-weight: 600; }
+[data-surface="app"] .gn-tok-str { color: var(--gn-trace-s11); }
+[data-surface="app"] .gn-tok-dim { color: var(--gn-text-muted); }
+
+[data-surface="app"] .gn-nav { border-bottom-color: var(--gn-line-default); background-color: var(--gn-panel); color: var(--gn-text); }
+[data-surface="app"] :is(.gn-nav-logo, .gn-nav-link) { color: var(--gn-text); }
+[data-surface="app"] .gn-nav-link { min-height: var(--gn-control-h); font-size: 12px; line-height: 16px; }
+[data-surface="app"] .gn-nav-link[aria-current] { background-color: var(--gn-elevated); }
+[data-surface="app"] .gn-nav-menu { background-color: var(--gn-panel); border-color: var(--gn-line-default); }
+[data-surface="app"] .gn-progress { height: 8px; min-width: 64px; border: 1px solid var(--gn-line-default); background-color: var(--gn-chrome); }
+[data-surface="app"] .gn-progress > span { background-color: var(--gn-text-muted); }
+[data-surface="app"] .gn-skeleton { border: 1px solid var(--gn-line-default); background-color: var(--gn-elevated); }
 
 @media (prefers-reduced-motion: reduce) {
   .gn-btn, .gn-skeleton, .gn-nav-menu, .gn-card-link {

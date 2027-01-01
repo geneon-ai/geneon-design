@@ -5,4 +5,7 @@ __pycache__/
 node_modules/
 brand/qa/*.png
 brand/qa/*.jpg
+.lake/
+specs/*/runs/
+
 

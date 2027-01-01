@@ -1,6 +1,6 @@
-# Geneon Design System v1.0.0 実装仕様書（`DESIGN.md`）
+# Geneon Design System v1.1.0 実装仕様書（`DESIGN.md`）
 
-- **Version**: `1.0.0`（2027-01-01 確定ロック）
+- **Version**: `1.1.0`（2027-01-01 敵対的監査反映・Brand / System UI 2 層分離ロック）
 - **ブランド規則正本**: [`brand.md`](./brand.md)
 - **AI 向け同梱リファレンス**: [`llms.txt`](./llms.txt) / [`skills/geneon-design-knowledge/SKILL.md`](./skills/geneon-design-knowledge/SKILL.md)
 - **インタラクティブ・ブランドガイド**: [`brand/index.html`](./brand/index.html)（GitHub Pages 公開用: [`docs/index.html`](./docs/index.html)）
@@ -12,8 +12,11 @@
 ## 1. 配布物と検証コマンド
 
 ```sh
-# 1. 全正本・WCAG・SVG 100/100・18 アイコン・禁止表現の自動検証
-python3 scripts/verify_design_system.py
+# 1. 全正本・WCAG・SVG 100/100・24 アイコン・禁止表現の自動検証
+python3 scripts/verify_design_system.py --strict-full
+
+# 2. Lean 4 形式チェッカー（任意リポジトリの 16 公理違反を行番号付きで検出）
+scripts/check_repo.sh <対象リポジトリ>
 
 # 2. 実写写真の T1 / T2 焼き込み（生カラー直貼り・CSS filter 禁止）
 python3 scripts/prepare_brand_photo.py <input.jpg> --out-dir <out> --mode both --paper sky
@@ -51,7 +54,22 @@ python3 brand/build_portal.py
 | `Button-lg / md / sm` | `lg / base / sm` | `18/28`, `16/24`, `14/20` | `700` | `0.04em` | Mono 操作ボタン |
 | `Caption 1 / 2 / 3` | `sm / xs / xs` | `14/20`, `12/16`, `12/16` | `500 / 600 / 400` | `0.02–0.08em` | 図面注記・スタンプ札 |
 
-- 見出しは `text-wrap: balance`、本文は `text-wrap: pretty`、RF 数値・周波数・表の数字には必ず `font-variant-numeric: tabular-nums` を指定する。
+- 見出しは `text-wrap: balance`、本文は `text-wrap: pretty`。**日本語 2 行大見出し（Heading 1–3）には行間詰まり防止のため `line-height: 1.15–1.2` を適用する**。RF 数値・周波数・KPI・入力欄・表・CLI・吹き出しの数字には必ず `font-variant-numeric: tabular-nums` を指定する。
+
+### 2-1-B. 2 層 Surface トークン分離（Brand Surface vs System UI Surface）
+LP・ポスター・Canva・動画のネオブルータリズム装飾を、毎日 8 時間使う RF 設計ツールへそのまま持ち込むと視線ノイズ過多（スロップ）になる。`tokens/tokens.css` は **5 つの共通 DNA（`0px` 直交角・同一書体・ぼかし影ゼロ・4 色アンカー・`+18.5°` 造形）** を共有しつつ、`[data-surface="brand"]` と `[data-surface="app"]`（Light / **Dark 標準推奨**）を厳格に分離する。
+
+| 設計軸 | Brand Surface（`[data-surface="brand"]`） | System UI — Light（`[data-surface="app"]`） | System UI — Dark（`[data-surface="app"][data-theme="dark"]` 推奨） |
+|---|---|---|---|
+| **背景（Chrome / Panel）** | Sky `#38BDF8` / White `#FFFFFF` | Chrome `#F1F5F9` / Panel `#FFFFFF` / Subtle `#F8FAFC` | Chrome `#090E1A` / Panel `#0F172A` / Elevated `#162033` |
+| **文字（Primary / Muted）** | `#0F172A` / `#334155` | `#0F172A` / `#475569` / Dim `#64748B` | `#F8FAFC` / `#94A3B8` / Dim `#64748B` |
+| **角丸（Radius）** | `0px`（厳守） | **`0px`（厳守）** | **`0px`（厳守）** |
+| **枠線（3 段階階層）** | 全周 `3px` / `4px solid #0F172A` | Subtle `1px #E2E8F0` / Default `1px #CBD5E1` / Strong `1px #0F172A` | Subtle `1px #1E293B` / Default `1px #334155` / Strong `1px #94A3B8` |
+| **影（Shadow）** | `4/6/10px 0 #0F172A`（常設） | **インライン `none`**（浮遊層のみ `4px 4px 0 rgba(15,23,42,0.14)`） | **インライン `none`**（浮遊層のみ `4px 4px 0 rgba(0,0,0,0.45)`） |
+| **色面積・黄の役割** | Sky 36% / Ink 32% / White 20% / Yellow 12% | Neutral 92% / Sky 5% / Yellow **≤ 3%**（主実行 CTA・銅箔/共振・2px 選択線のみ） | 同左 |
+| **密度（Bar / Control / Row）** | Nav `64px` / Btn `44–48px` / Row `48px` | Topbar `44px` / Status `24px` / Control `32px`（密 `28px`）/ Row `32px` | 同左 |
+| **モーション** | `220ms / 320ms / 600ms`（CTA 反発可） | **`100ms`**（状態切替）/ `180ms`（開閉）、**ホバー移動 (`translate`) 全面禁止** | 同左 |
+| **プロット多系列色** | 4 色ロック | `S11 #0284C7` / `Target #CA8A04` / `S21 #059669` / `Meas #0F172A (dashed)` / `Limit #DC2626` | `S11 #38BDF8` / `Cu/Res #FACC15` / `S21 #34D399` / `Meas #F8FAFC (dashed)` / `Limit #F87171` |
 
 ### 2-2. 余白ラダー（厳守）
 以下の 13 段階以外の任意ピクセル値を禁止する（`--gn-space-*`）：
@@ -77,7 +95,7 @@ python3 brand/build_portal.py
 | コンポーネント | クラス / トークン | 仕様 |
 |---|---|---|
 | **ナビゲーション** | `.gn-nav` | 高さ `64px`、下端 `3px solid #0F172A`、`960px` 未満でモバイルメニューへ格納。左端は必ず `Geneon` 単体ワードマーク（`G Geneon` 二重表記禁止）。 |
-| **ボタン・操作系** | `.gn-btn`（`--primary` / `--ink` / `--ghost`） | 最小タップ領域 `48px`（最低 `44px`）、`0px` 角、`3px` 墨枠、ハード影 `4px 4px 0 #0F172A`。主 CTA は黄地 `#FACC15` × 墨字 `#0F172A`（`11.7:1`）。無効状態は破線枠で明示。 |
+| **ボタン・操作系** | `.gn-btn`（`.gn-btn-primary` / `.gn-btn-secondary` / `.gn-btn-ink` / `.gn-btn-ghost` / `.gn-btn-danger`） | Brand 層は最小 `44–48px`・`3px` 墨枠・ハード影。App 層（`[data-surface="app"]`）は `32px`（密 `28px`）・`1px` 枠・影なし・ホバー移動禁止。暗面 `.gn-on-ink` では枠・影を白/黄へ自動切替。 |
 | **製図背景** | `.gn-blueprint` | `#38BDF8` 地＋純 SVG パターン 2 段方眼（`20px` `#E0F2FE` / `80px` `#FFFFFF`）。CSS `linear-gradient` を使わない。 |
 | **絶縁フレーム・カード** | `.gn-frame` / `.gn-island` / `.gn-insulate` / `.gn-kpi` / `.gn-pair` | 白絶縁縁（`12–16px`）＋全周 `3–4px` 墨枠＋ハード影。 |
 | **データ表** | `.gn-table` | 見出し行は墨地 `#0F172A` × 黄字 `#FACC15`、強調行は黄地 `#FACC15` × 墨字 `#0F172A`、`tabular-nums` 必須。根拠未実測の例示値には必ず `SAMPLE DATA` を明記する。 |
@@ -117,8 +135,9 @@ Canva インポート用ネイティブ編集可能 `.pptx` およびプレゼ�
 2. `tokens.json` / `tokens.css` / `tailwind.theme.css` / `media-tokens.json` 間の 4 色 HEX 整合と WCAG 2.1 実測値検算（`17.9 / 8.3 / 11.7 / 2.1`）。
 3. 禁止色（`#1D4ED8` / `#1E40AF`）、`linear-gradient`/`radial-gradient`（CSS 内）、ぼかし影（`blur > 0`）の検出 0 件。
 4. `brand/masters/` および `brand/generated/svg/` 全 SVG の `<text>` 0 件と `svg_audit.py` **`100/100`**。
-5. `brand/generated/png/`（15 点以上）・`web-icons/`（必須 8 点以上）・`brand/icons/`（18 点＋`geneon-icons-sprite.svg`＋`manifest.json`）の存在検証。
+5. `brand/generated/png/`（15 点以上）・`web-icons/`（必須 8 点以上）・`brand/icons/`（24 点＝ブランド 18 点＋App 操作 6 点＋`geneon-icons-sprite.svg`＋`manifest.json`）の存在検証。
 6. `brand/index.html` と `docs/index.html` の存在と一致確認。
+7. Lean 4 形式チェッカー（`specs/design-spec-lean/` → `scripts/check_repo.sh <target>`）で任意リポジトリの 16 公理違反を 0 件検証。
 
 ### 一方向参照と昇格ゲート（3 リポ境界）
 - **`geneon-design`（本リポ）** は唯一の正本。`geneon-studio` や `geneon-web` を **絶対に参照しない**。

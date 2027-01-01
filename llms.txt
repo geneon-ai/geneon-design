@@ -6,7 +6,7 @@
 > Machine Tokens: `tokens/tokens.json`, `tokens/tokens.css`, `tokens/tailwind.theme.css`, `tokens/media-tokens.json`
 > Brand Assets: `brand/masters/`, `brand/generated/`, `brand/icons/`, `assets/fonts/`, `assets/photos/`
 > Interactive Brand Guide: `brand/index.html` (GitHub Pages: `docs/index.html`)
-> Version: `1.0.0` (Locked 2027-01-01)
+> Version: `1.1.0` (2-Surface Brand/App Separation — Locked 2027-01-01)
 
 ## 3-Repo Architecture (Unidirectional Dependency)
 - `geneon-design` (this repo): Canonical SSOT for brand rules, tokens, logo masters, 18 custom icons, and public brand portal. NEVER depends on `geneon-studio` or `geneon-web`.
@@ -42,7 +42,11 @@
 - **Photo Pipeline**: Pre-bake via `python3 scripts/prepare_brand_photo.py` into **T1** (3-stop architectural duotone) or **T2** (45° halftone + ink contour). ZERO raw color photos; ZERO CSS `filter` faking; remove `UNCALIBRATED` labels; log credits in `licenses.md`.
 - **Competitor Separation (ArenaPhysica)**: **NO Smith Charts, NO Serif fonts.** Official EM visuals = `64×64` binary copper RF topology, S11 resonance curve, quantized 2D FDTD `|E(x,y)|`, 3-layer PCB exploded stack, T1/T2 hardware photos.
 
-## Media 4-Axis & 18 Custom Icons
-- **Media 4-Axis**: (1) B2B LP & Canva 16:9 Slides (`60–85%` hero/cover, `20–30%` body), (2) RF Console / SaaS UI (`10–20%`), (3) Posters & OGP (`90–100%`), (4) Real PCB Silkscreen & Goods (monochrome `>= 0.15mm`).
-- **18 Custom Icons (`brand/icons/`)**: `24×24` integer grid, `2px` uniform stroke, `0px` corners + `+18.5°` slant DNA, `currentColor`, 3 groups × 6 (`em-*`, `pcb-*`, `ui-*`) + `geneon-icons-sprite.svg` + `manifest.json`.
-- **Verification**: Run `python3 scripts/verify_design_system.py` before shipping.
+## 2-Surface Token Separation (v1.1.0 — Brand vs System UI)
+- **Brand Surface (`[data-surface="brand"]` — LP, Posters, Canva, Video)**: Full-bleed `#38BDF8` (`>= 35%`), `3–4px` ink borders, hard offset shadows, 44–48px touch targets, overlapping callout bubbles.
+- **System UI Surface (`[data-surface="app"]` — Daily-Driver RF CAD / Solver Console, Dark Recommended `#090E1A/#0F172A` + Light `#F1F5F9/#FFFFFF`)**: Preserves `0px` orthogonal corners, `IBM Plex Sans JP/Mono` (`tabular-nums`), zero blurred shadows, and `+18.5°` DNA, while switching to 3-tier `1px` borders, **zero inline hard shadows** (flush split panes), `32px/28px` dense controls, `100ms` zero-translate hover, `Neutral 92% / Sky 5% / Yellow <= 3%` (Yellow reserved ONLY for primary `RUN SOLVER`, copper/resonance highlight, and `2px` selection indicator), and canvas-only RF Multi-Trace colors (`S11/S21/Meas/Limit`).
+
+## Media 4-Axis & 24 Custom Icons
+- **Media 4-Axis**: (1) B2B LP & Canva 16:9 Slides (`60–85%` hero/cover, `20–30%` body), (2) RF Console / SaaS UI (`[data-surface="app"]` Dark/Light, `0–10%` ornament), (3) Posters & OGP (`90–100%`, sky `>= 35%`), (4) Real PCB Silkscreen & Goods (monochrome `>= 0.15mm`).
+- **24 Custom Icons (`brand/icons/`)**: `24×24` integer grid, uniform `2px` outline stroke weight, `0px` corners + `+18.5°` slant DNA, `currentColor` — 18 Brand (`em-*`, `pcb-*`, `ui-*`) + 6 App Chrome (`app-copy`, `app-download`, `app-close`, `app-search`, `app-settings`, `app-play`) + `geneon-icons-sprite.svg` + `manifest.json`.
+- **Verification**: Run `python3 scripts/verify_design_system.py --strict-full` and `scripts/check_repo.sh <target-repo>` (Lean 4 formal checker).

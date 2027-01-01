@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "grid": 24,
   "strokeWidth": 2,
   "icons": [
@@ -9,7 +9,7 @@
       "categoryLabel": "EM・ソルバ",
       "jpLabel": "パッチアンテナ",
       "enLabel": "Patch antenna",
-      "description": "角を 18.5° で落とした矩形パッチと、切り込みへ入る給電線、給電スタブ。"
+      "description": "角を 18.5° で落とした矩形パッチの輪郭と、切り込みへ入る給電線、給電ポート。"
     },
     {
       "name": "em-meander",
@@ -65,7 +65,7 @@
       "categoryLabel": "基板・出力",
       "jpLabel": "貫通ビア配列",
       "enLabel": "Via array",
-      "description": "角ランドの中央に穴が開いた 3×3 のビア配列と、隣へつながる配線。"
+      "description": "配線の両側に並ぶ、角ランドの貫通ビア。"
     },
     {
       "name": "pcb-layer",
@@ -146,6 +146,54 @@
       "jpLabel": "技術デモ予約",
       "enLabel": "Book a demo",
       "description": "日程グリッドと、選んだ時間枠。"
+    },
+    {
+      "name": "app-copy",
+      "category": "app",
+      "categoryLabel": "App 操作",
+      "jpLabel": "コピー",
+      "enLabel": "Copy",
+      "description": "前後に重なる 2 枚のシート。"
+    },
+    {
+      "name": "app-download",
+      "category": "app",
+      "categoryLabel": "App 操作",
+      "jpLabel": "ダウンロード",
+      "enLabel": "Download",
+      "description": "受け皿へ降りる、先端 18.5° の矢印。"
+    },
+    {
+      "name": "app-close",
+      "category": "app",
+      "categoryLabel": "App 操作",
+      "jpLabel": "閉じる",
+      "enLabel": "Close",
+      "description": "3px 升の段で組んだ X。"
+    },
+    {
+      "name": "app-search",
+      "category": "app",
+      "categoryLabel": "App 操作",
+      "jpLabel": "検索",
+      "enLabel": "Search",
+      "description": "直角のレンズと、段で下がる柄。"
+    },
+    {
+      "name": "app-settings",
+      "category": "app",
+      "categoryLabel": "App 操作",
+      "jpLabel": "設定",
+      "enLabel": "Settings",
+      "description": "3 本の調整つまみ。"
+    },
+    {
+      "name": "app-play",
+      "category": "app",
+      "categoryLabel": "App 操作",
+      "jpLabel": "実行・再生",
+      "enLabel": "Run / play",
+      "description": "段で右へ狭まる再生記号。"
     }
   ]
 }

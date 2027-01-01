@@ -17,6 +17,7 @@ EXPECTED_ICONS = [
     "em-patch", "em-meander", "em-s11", "em-wave", "em-grid64", "em-port50",
     "pcb-gerber", "pcb-via", "pcb-layer", "pcb-silk", "pcb-sma", "pcb-verify",
     "ui-generate", "ui-speed", "ui-spec", "ui-export", "ui-cli", "ui-demo",
+    "app-copy", "app-download", "app-close", "app-search", "app-settings", "app-play",
 ]
 
 

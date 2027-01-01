@@ -86,7 +86,8 @@ $$('.lab').forEach(lab => {
 
 /* 64×64 バイナリ銅箔。種が同じなら必ず同じ形になる */
 function rng(s) { return () => (s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff; }
-function topo(kind, seed, rough) {
+/* 値 1 = 銅箔、2 = 給電路(主電流の経路)。fine は 1 升単位の細部を足す */
+function topo(kind, seed, rough, fine) {
   const g = Array.from({ length: 64 }, () => new Uint8Array(64));
   const f = (x0, y0, x1, y1, v = 1) => { for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) g[y][x] = v; };
   const keep = [];
@@ -109,7 +110,11 @@ function topo(kind, seed, rough) {
     if (v && n < 4 && q < rough) f(x, y, x + 2, y + 2, 0);
     if (!v && n > 0 && q < rough * .7) f(x, y, x + 2, y + 2);
   }
-  keep.forEach(k => f(...k));
+  if (fine) { /* 角の升を 1 つだけ落とす・足す */
+    const b = g.map(a => a.slice()), on = (x, y) => b[y][x];
+    for (let y = 1; y < 63; y++) for (let x = 1; x < 63; x++) { const n = on(x - 1, y) + on(x + 1, y) + on(x, y - 1) + on(x, y + 1); if (n === 2 && r() < .35) g[y][x] = on(x, y) ? 0 : 1; }
+  }
+  keep.forEach(k => f(...k, 2));
   return g;
 }
 function cells(g, test = v => v, w = g[0].length, h = g.length) {
@@ -143,36 +148,83 @@ const S = {
   sur: { label: 'SURROGATE', over: .4, time: .3, mesh: 0, flag: 'surrogate', iter: 40 }
 };
 const c = { f: 'patch', s: 'mom', t: '20' };
-const db = v => v.toFixed(1).replace('-', '−') + ' dB';
+const c0 = { ...c }, con = $('#con'), neg = v => v.toFixed(1).replace('-', '−'), db = v => neg(v) + ' dB';
+const SIZE = { bpf: 18, patch: 16, array: 21.4 }, FLOOR = -40;
 function s11(p, depth, f) { return -.5 - (depth - .5) * Math.max(...p.poles.map((o, i) => (p.poles.length > 1 && o ? .86 : 1) / (1 + ((f - p.f0 - o) / p.w) ** 2))); }
+/* S21: BPF は通過特性、アンテナは隣接プローブとの結合。Meas: S11 を少しずらして波打たせた「実測の見本」 */
+function s21(p, f) { const x = f - p.f0; return p.poles.length === 3 ? -1.1 - 10 * Math.log10(1 + (x / .17) ** 6) : -17 - 8 * Math.log10(1 + (x / (p.w * 1.6)) ** 2); }
+function meas(p, depth, f) { const x = (f - p.f0) / p.span; return Math.min(-.2, s11(p, depth - 1.2, f + p.span * .012) + .5 * Math.sin(x * 47) + .3 * Math.sin(x * 113 + 1)); }
+let V = null, cur = null, pos = [32, 31]; /* V = いま描いているプロット、cur = 読み取り周波数、pos = 読み取り升 */
+const X = f => V.L + (f - V.F0) / V.p.span * (V.W - V.L - V.R), Y = v => V.T + Math.max(v, FLOOR) / FLOOR * (V.H - V.T - V.B);
 function render() {
   const p = P[c.f], s = S[c.s], t = +c.t, depth = t + s.over, peak = s11(p, depth, p.f0), fx = c.f === 'array' ? 1 : 2;
-  const g = topo(c.f, p.seed + t, .12 + t / 100), fill = g.reduce((a, r) => a + r.reduce((x, y) => x + y, 0), 0) / 4096;
-  $('#topo-p').setAttribute('d', cells(g));
+  const g = topo(c.f, p.seed + t, .12 + t / 100, true), fill = g.reduce((a, r) => a + r.reduce((x, y) => x + (y > 0), 0), 0) / 4096;
+  $('#topo-p').setAttribute('d', cells(g)); $('#topo-hot').setAttribute('d', cells(g, v => v === 2));
   let m = ''; if (s.mesh) for (let i = s.mesh; i < 64; i += s.mesh) m += `M${i} 0V64M0 ${i}H64`;
   $('#topo-m').setAttribute('d', m); $('#topo-n').textContent = `Cu ${(fill * 100).toFixed(1)}%`;
   let lo = p.f0, hi = p.f0; const st = p.span / 2000;
   while (s11(p, depth, lo - st) <= -10) lo -= st; while (s11(p, depth, hi + st) <= -10) hi += st;
 
-  const svg = $('#s11'), W = Math.max(260, svg.clientWidth), H = svg.clientHeight, L = 44, R = 16, T = 16, B = 32, F0 = p.f0 - p.span / 2;
-  const X = f => L + (f - F0) / p.span * (W - L - R), Y = v => T + -v / 35 * (H - T - B);
-  let d = '', hot = '';
-  for (let i = 0; i <= 480; i++) { const f = F0 + p.span * i / 480, v = s11(p, depth, f), q = `${X(f).toFixed(1)} ${Y(v).toFixed(1)}`; d += (i ? 'L' : 'M') + q; if (v <= -10) hot += (hot ? 'L' : 'M') + q; }
-  let o = '';
-  for (let v = 0; v >= -30; v -= 10) o += `<path d="M${L} ${Y(v)}H${W - R}" stroke="#334155"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="#fff">${v}</text>`;
-  for (let i = 0; i <= 4; i++) { const f = F0 + p.span * i / 4; o += `<path d="M${X(f)} ${T}V${H - B}" stroke="#334155"/><text x="${X(f)}" y="${H - 10}" text-anchor="${i === 4 ? 'end' : 'middle'}" font-size="12" fill="#fff">${f.toFixed(fx)}</text>`; }
-  const right = W - X(p.f0) - R > 130, tx = X(p.f0) + 16, ty = Math.min(Y(peak) + 4, H - B - 8);
+  const svg = $('#s11'), W = Math.max(260, svg.clientWidth), H = Math.max(240, svg.clientHeight);
+  V = { p, depth, g, W, H, L: 48, R: 16, T: 16, B: 44, F0: p.f0 - p.span / 2 };
+  if (cur === null || Math.abs(cur - p.f0) > p.span / 2) cur = p.f0;
+  const line = fn => { let d = ''; for (let i = 0; i <= 480; i++) { const f = V.F0 + p.span * i / 480; d += `${i ? 'L' : 'M'}${X(f).toFixed(1)} ${Y(fn(f)).toFixed(1)}`; } return d; };
+  let o = '', hot = '';
+  for (let v = 0; v >= FLOOR; v -= 5) o += `<path class="${v % 10 ? 'gr2' : 'gr'}" d="M${V.L} ${Y(v)}H${W - V.R}"/>` + (v % 10 ? '' : `<text x="${V.L - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`);
+  for (let i = 0; i <= 8; i++) { const f = V.F0 + p.span * i / 8; o += `<path class="${i % 2 ? 'gr2' : 'gr'}" d="M${X(f)} ${V.T}V${H - V.B}"/>` + (i % 2 ? '' : `<text x="${X(f)}" y="${H - V.B + 16}" text-anchor="${i === 8 ? 'end' : 'middle'}">${f.toFixed(fx)}</text>`); }
+  for (let i = 0; i <= 480; i++) { const f = V.F0 + p.span * i / 480, v = s11(p, depth, f); if (v <= -10) hot += `${hot ? 'L' : 'M'}${X(f).toFixed(1)} ${Y(v).toFixed(1)}`; }
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  svg.innerHTML = o + `<path d="M${L} ${Y(-t)}H${W - R}" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/><text x="${L + 8}" y="${Y(-t) - 6}" font-size="12" fill="#fff">目標 −${t} dB</text>`
-    + `<path d="${d}" fill="none" stroke="${SKY}" stroke-width="3"/><path d="${hot}" fill="none" stroke="${YEL}" stroke-width="5" stroke-linejoin="bevel"/><rect x="${X(p.f0) - 5}" y="${Y(peak) - 5}" width="10" height="10" fill="${YEL}" stroke="${INK}" stroke-width="2"/>`
-    + (right ? `<text x="${tx}" y="${ty}" font-size="14" fill="${YEL}">${db(peak)}</text>` : '');
-  $('#s11-n').textContent = `${p.f0.toFixed(2)} GHz / ${db(peak)}`;
-  const spec = [['S11（中心周波数）', db(peak)], ['中心周波数', p.f0.toFixed(2) + ' GHz'], ['−10 dB 帯域', Math.round((hi - lo) * 1000) + ' MHz'], ['計算時間', s.time.toFixed(1) + ' s'], ['基板', 'εr 3.66'], ['外形', p.size]];
+  svg.innerHTML = o + `<path class="ax" d="M${V.L} ${V.T}V${H - V.B}H${W - V.R}"/><text x="${(V.L + W - V.R) / 2}" y="${H - 8}" text-anchor="middle">周波数 [GHz]</text><text transform="translate(12 ${(V.T + H - V.B) / 2}) rotate(-90)" text-anchor="middle">振幅 [dB]</text>`
+    + `<path class="tr tr-target" d="M${V.L} ${Y(-t)}H${W - V.R}"/><path class="tr tr-s21 app-only" d="${line(f => s21(p, f))}"/><path class="tr tr-meas app-only" d="${line(f => meas(p, depth, f))}"/>`
+    + `<path class="tr tr-s11" d="${line(f => s11(p, depth, f))}"/><path class="hot" d="${hot}"/><rect class="mk" x="${X(p.f0) - 4}" y="${Y(peak) - 4}" width="8" height="8"/><path class="tr-cur" id="cur"/>`;
+  const spec = [['S11（中心）', db(peak)], ['中心周波数', p.f0.toFixed(2) + ' GHz'], ['−10 dB 帯域', Math.round((hi - lo) * 1000) + ' MHz'], ['計算時間', s.time.toFixed(1) + ' s'], ['基板', 'εr 3.66'], ['外形', p.size]];
   $('#specs').innerHTML = spec.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   const k = x => `<span class="gn-tok-key">${x}</span>`, q = x => `<span class="gn-tok-str">${x}</span>`;
   $('#cli').innerHTML = `$ geneon solve --f0 ${q(p.f0.toFixed(2) + 'GHz')} --solver ${q(s.flag)} --s11 ${q('-' + t + 'dB')}\n${k('[grid]')}  64×64 binary / εr 3.66 / Cu 18μm\n${k('[solve]')} ${s.label} / ${s.iter} iter / ${s.time.toFixed(1)} s\n${k('[check]')} S11 ${db(peak)} @ ${p.f0.toFixed(2)} GHz → PASS\n${k('[out]')}   ${p.name}_s${t}.gbr → GERBER READY\n<span class="gn-tok-dim"># SAMPLE DATA: 表示用の見本で、実測値ではありません</span>`;
+  $('#con-file').textContent = `${p.name}_s${t}`; $('#st').textContent = `READY ${s.label} ${s.time.toFixed(1)} s`;
+  read(); probe();
+}
+function read() {
+  const { p, depth, H, T, B } = V, x = X(cur).toFixed(1);
+  $('#cur').setAttribute('d', `M${x} ${T}V${H - B}`);
+  $('#read').innerHTML = `<span>CURSOR ${cur.toFixed(3)} GHz</span><span>S11 ${neg(s11(p, depth, cur))}</span><span class="app-only">S21 ${neg(s21(p, cur))}</span><span class="app-only">Meas ${neg(meas(p, depth, cur))}</span><span>dB</span>`;
+}
+function probe() {
+  const [x, y] = pos, mm = v => ((v + .5) / 64 * SIZE[c.f]).toFixed(2), v = V.g[y][x];
+  $('#topo-c').setAttribute('d', `M${x + .5} 0V${y}M${x + .5} ${y + 1}V64M0 ${y + .5}H${x}M${x + 1} ${y + .5}H64M${x} ${y}h1v1h-1z`);
+  $('#topo-r').textContent = `x ${mm(x)} y ${mm(y)} mm / ${v ? 'Cu' : '基材'}`;
+}
+/* 読み取り: 指す・なぞる・矢印キー */
+{
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), sv = $('#s11'), tp = $('#topo');
+  const setF = f => { cur = clamp(f, V.F0, V.F0 + V.p.span); read(); }, setP = (x, y) => { pos = [clamp(x, 0, 63), clamp(y, 0, 63)]; probe(); };
+  const onF = e => { const b = sv.getBoundingClientRect(); setF(V.F0 + ((e.clientX - b.left) * V.W / b.width - V.L) / (V.W - V.L - V.R) * V.p.span); };
+  const onP = e => { const b = tp.getBoundingClientRect(); setP(Math.floor((e.clientX - b.left) / b.width * 70 - 5), Math.floor((e.clientY - b.top) / b.height * 70 - 1)); };
+  ['pointermove', 'pointerdown'].forEach(t => { sv.addEventListener(t, onF); tp.addEventListener(t, onP); });
+  sv.addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k) { e.preventDefault(); setF(cur + k * V.p.span / 240); } });
+  tp.addEventListener('keydown', e => { const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (k) { e.preventDefault(); setP(pos[0] + k[0], pos[1] + k[1]); } });
+  let g = ''; for (let i = 0; i <= 64; i++) g += `M${i} 0V64M0 ${i}H64`;
+  $('#topo-g').setAttribute('d', g); $('#topo-g2').setAttribute('d', g);
+  $('#topo-ax').innerHTML = [0, 16, 32, 48, 64].map(i => `<text x="${i}" y="67" text-anchor="${i ? i === 64 ? 'end' : 'middle' : 'start'}">${i}</text><text x="-1" y="${i ? i === 64 ? 64 : i + .7 : 1.6}" text-anchor="end">${i}</text>`).join('');
 }
 $$('[data-cfg]').forEach(el => group(el, v => { c[el.dataset.cfg] = v; render(); }));
+$('#con-reset').onclick = () => { for (const k in c0) $(`[data-cfg=${k}] [value='${c0[k]}']`).click(); pos = [32, 31]; cur = null; render(); };
+$('#con-csv').onclick = () => {
+  let t = '# SAMPLE DATA\nfreq_GHz,S11_dB,S21_dB,Meas_dB\n';
+  for (let i = 0; i <= 240; i++) { const f = V.F0 + V.p.span * i / 240; t += [f.toFixed(4), s11(V.p, V.depth, f).toFixed(2), s21(V.p, f).toFixed(2), meas(V.p, V.depth, f).toFixed(2)].join() + '\n'; }
+  save($('#con-file').textContent + '.csv', t, 'text/csv');
+};
+$('#con-run').onclick = e => { const b = e.currentTarget; if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); $('#st').textContent = '計算中'; setTimeout(() => { b.removeAttribute('aria-busy'); render(); }, 700); };
+
+/* 見た目の切替と、Brand 版との実測比較 */
+const wear = v => { con.dataset.surface = v === 'brand' ? 'brand' : 'app'; if (v === 'brand') delete con.dataset.theme; else con.dataset.theme = v; };
+let skin = 'dark';
+group($('#skin'), v => { skin = v; wear(v); render(); });
+function compare() {
+  const at = v => { wear(v); const g = (s, p) => getComputedStyle($(s))[p], sh = g('#con', 'boxShadow'); return [g('#con', 'borderTopWidth'), sh === 'none' ? 'なし' : sh.match(/-?\d+px/g).slice(0, 3).join(' '), $('#con-run').offsetHeight + 'px', $$('#s11 .tr').filter(e => e.getClientRects().length).length + ' 本', con.offsetHeight + 'px']; };
+  const a = at('dark'), b = at('brand'); wear(skin);
+  $('#cmp').innerHTML = ['枠線', '常に付く影', '実行ボタンの高さ', 'グラフの線', 'コンソール全体の高さ'].map((n, i) => `<tr><th scope="row">${n}</th><td>${a[i]}</td><td>${b[i]}</td></tr>`).join('');
+}
 
 /* 実寸トークン */
 function live() {
@@ -182,8 +234,8 @@ function live() {
     ['border-radius', cs('.gn-frame', 'borderTopLeftRadius')], ['枠線', cs('.gn-frame', 'borderTopWidth')], ['hard-shadow（shadow-lg）', sh]];
   $('#live').innerHTML = rows.map(([a, b]) => `<tr><th scope="row">${a}</th><td class="gn-num" style="text-align:left;white-space:normal">${b}</td></tr>`).join('');
 }
-let rz; addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { render(); live(); }); });
-render(); live();
+let rz; addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { render(); compare(); live(); }); });
+render(); compare(); live(); document.fonts.ready.then(() => { render(); compare(); });
 
 /* 6 状態の試作フォーム */
 {
@@ -203,39 +255,41 @@ render(); live();
 
 /* 万博ステージ */
 {
-  /* 吹き出しの重ね積み(brand.md §5-3 E)。[x%, y%, 大きさ, 色, しっぽ, 層] を後ろの層から順に置く。
-     大きさ s/m/l/x、色 w=白 y=黄 k=墨(黄字) b=墨(水色字)、しっぽ dl/dr/ul/ur(下左・下右・上左・上右) */
-  const words = ['5.80 GHz', 'S11 -28.4 dB', '50Ω LOCK', 'SIM = REAL.', '64×64 Cu', 'GERBER READY', 'εr 3.66', 'REV.A'];
-  const C = { w: '', y: 'gn-bubble-yellow', k: 'gn-bubble-ink', b: 'gn-bubble-ink is-sky' }, Z = { s: 'gn-bubble-sm', m: '', l: 'gn-bubble-lg', x: 'is-xl' };
-  const bubs = list => list.map(([x, y, s, c, t, z], i) => `<span class="gn-bubble ${Z[s]} ${C[c]}${t[1] === 'r' ? ' gn-bubble-tail-r' : ''}${t[0] === 'u' ? ' is-up' : ''}${i % 3 === 1 ? ' gn-bubble-tail-30' : ''}" style="left:${x}%;top:${y}%;z-index:${z}">${words[(i * 3 + (i >> 3)) % 8]}</span>`).join('');
-  const T = ['dl', 'ur', 'dr', 'ul'];
-  /* 95%: 後ろ 2 層を段違いで一面に敷く(白→黄→墨を斜めに回して同色の隣り合いを避ける) */
-  const full = [];
-  for (let r = 0; r < 13; r++) for (let q = 0; q < 8; q++) {
-    const x = q * 13.5 + (r % 2 ? 7 : 1) + (r * 7 + q * 3) % 5 - 2, y = r * 7.4 + 3 + (q * 3 + r * 2) % 5 - 2;
-    if (x > 28 && x < 72 && y > 28 && y < 74) continue; /* 主役カードの真裏は省く */
-    full.push([x, y, 'llm'[(q + r) % 3], 'wykwyb'[(q + r * 2) % 6], T[(q + r * 3) % 4], 1 + (q + r) % 2]);
-  }
-  /* 手前 2 層: 大型を主役の四方へ。一部はカードの裏へ潜り込ませる */
-  full.push([8, 3.5, 'l', 'b', 'dl', 1], [73, 4, 'l', 'w', 'dl', 2], [11, 15, 'x', 'y', 'dr', 4], [38, 9, 'x', 'w', 'dl', 3], [63, 16, 'x', 'k', 'dr', 3], [89, 12, 'x', 'w', 'dl', 4], [8, 42, 'x', 'w', 'ur', 3], [19, 57, 'x', 'k', 'dl', 4],
-    [93, 38, 'x', 'y', 'ul', 3], [82, 53, 'x', 'w', 'dr', 4], [10, 80, 'x', 'y', 'ur', 4], [33, 89, 'x', 'w', 'ul', 3], [57, 84, 'x', 'y', 'dr', 4], [74, 93, 'x', 'b', 'ul', 3], [91, 77, 'x', 'y', 'ul', 4]);
+  /* 吹き出しの重ね積み(brand.md §5-3 E)。[x%, y%, 大きさ, 色, しっぽ, 層, 文字] を後ろの層から順に置く。
+     大きさ m/l/x、色 w=白 y=黄 k=墨(黄字) b=墨(水色字)、しっぽ dl/dr/ul/ur(下左・下右・上左・上右)。
+     束にして重ね、束のあいだは L0 の水色を見せる(露出 35% 以上)。同じ語は 2 回まで。 */
+  const C = { w: '', y: 'gn-bubble-yellow', k: 'gn-bubble-ink', b: 'gn-bubble-ink is-sky' }, Z = { m: '', l: 'gn-bubble-lg', x: 'is-xl' };
+  /* 座標は 1148×640 で決め、いちばん近い角(または辺の中央)からの距離で置く。幅が変わっても束の重なりがほどけない */
+  const near = (v, a) => v < 35 ? 0 : v > 65 ? 100 : a;
+  const bubs = list => list.map(([x, y, s, c, t, z, w], i) => { const ax = near(x, 47), ay = near(y, 47), d = (v, a, n) => `calc(${a}% + ${((v - a) * n / 100).toFixed(0)}px*var(--k))`; return `<span class="gn-bubble${ax % 100 || ay % 100 ? ' is-far' : ''} ${Z[s]} ${C[c]}${t[1] === 'r' ? ' gn-bubble-tail-r' : ''}${t[0] === 'u' ? ' is-up' : ''}${i % 3 === 1 ? ' gn-bubble-tail-30' : ''}" style="left:${d(x, ax, 1148)};top:${d(y, ay, 640)};z-index:${z}">${w}</span>`; }).join('');
+  const full = [
+    [3, 5, 'm', 'k', 'dr', 1, 'REV.A'], [14, 7, 'l', 'w', 'dl', 1, 'S21 -1.1 dB'], [19, 15, 'l', 'b', 'dr', 2, '2.5D MoM'], [7, 14, 'x', 'y', 'dr', 3, '5.80 GHz'], [3, 22, 'l', 'w', 'ur', 2, 'FIG. 01'],
+    [36, 6, 'l', 'y', 'dr', 2, 'GERBER READY'], [43, 12, 'l', 'k', 'dl', 3, 'DRC OK'],
+    [82, 5, 'l', 'w', 'dl', 1, '28.0 GHz'], [95, 6, 'l', 'k', 'dr', 1, 'εr 3.66'], [75, 12, 'l', 'b', 'dr', 2, '3D FDTD'], [88, 14, 'x', 'y', 'dl', 3, 'S11 -28.4 dB'], [97, 22, 'l', 'w', 'ul', 2, 'PORT 1'],
+    [4, 41, 'x', 'w', 'dr', 3, '50Ω LOCK'], [15, 47, 'l', 'k', 'ur', 2, 'BW 166 MHz'], [4, 48, 'l', 'y', 'dl', 1, 'λ/4'],
+    [96, 43, 'x', 'k', 'dl', 3, '64×64 Cu'], [86, 49, 'l', 'w', 'ul', 2, 'tanδ 0.004'], [98, 53, 'l', 'y', 'dl', 1, '4.2 s'],
+    [4, 77, 'l', 'b', 'ur', 1, 'Cu 18μm'], [11, 84, 'x', 'w', 'ur', 3, 'SIM = REAL.'], [4, 91.5, 'l', 'y', 'ur', 2, '2.45 GHz'], [20, 93, 'l', 'k', 'ul', 2, 'VIA 0.3 mm'],
+    [37, 86, 'l', 'w', 'ul', 1, 'SMA'], [45, 92, 'x', 'y', 'ur', 3, '64×64 Cu'], [55, 88, 'l', 'k', 'ur', 2, 'REV.A'],
+    [90, 78, 'l', 'w', 'ul', 1, '5.80 GHz'], [75, 88, 'l', 'y', 'ul', 1, 'PORT 2'], [84, 93, 'x', 'k', 'ur', 2, 'GERBER READY'], [95, 86, 'x', 'y', 'ul', 3, '50Ω LOCK'], [98, 95, 'm', 'w', 'ul', 3, 'FIG. 02']];
   /* 70%: 四隅に 4〜5 個ずつの束。あいだから方眼と銅箔を見せる */
-  const part = [[3, 7, 'm', 'w', 'dl', 1], [23, 7.5, 'l', 'k', 'dl', 1], [13, 11.5, 'l', 'y', 'dr', 2], [33, 11.5, 'm', 'w', 'dr', 2], [6, 17, 'x', 'w', 'dr', 3],
-    [97, 7, 'm', 'k', 'dr', 1], [76, 7.5, 'l', 'w', 'dl', 1], [87, 11.5, 'l', 'b', 'dl', 2], [94, 17, 'x', 'y', 'dl', 3],
-    [4, 94, 'm', 'k', 'ur', 1], [24, 94, 'l', 'w', 'ul', 1], [13, 89.5, 'l', 'b', 'ur', 2], [7, 84.5, 'x', 'y', 'ur', 3],
-    [97, 94, 'm', 'w', 'ul', 1], [77, 94, 'l', 'y', 'ur', 1], [87, 89.5, 'l', 'k', 'ul', 2], [67, 90, 'm', 'w', 'ul', 2], [93, 84.5, 'x', 'w', 'ul', 3]];
+  const part = [[3, 7, 'm', 'w', 'dl', 1, '5.80 GHz'], [23, 7.5, 'l', 'k', 'dl', 1, 'SIM = REAL.'], [13, 11.5, 'l', 'y', 'dr', 2, 'εr 3.66'], [33, 11.5, 'm', 'w', 'dr', 2, 'S11 -28.4 dB'], [6, 17, 'x', 'w', 'dr', 3, '64×64 Cu'],
+    [97, 10, 'm', 'k', 'dr', 1, 'REV.A'], [76, 7.5, 'l', 'w', 'dl', 1, '50Ω LOCK'], [87, 11.5, 'l', 'b', 'dl', 2, '3D FDTD'], [94, 17, 'x', 'y', 'dl', 3, '28.0 GHz'],
+    [4, 94, 'm', 'k', 'ur', 1, 'PORT 1'], [24, 94, 'l', 'w', 'ul', 1, 'FIG. 01'], [14, 91.5, 'l', 'b', 'ur', 2, '2.5D MoM'], [7, 84.5, 'x', 'y', 'ur', 3, 'GERBER READY'],
+    [97, 94, 'm', 'w', 'ul', 1, 'DRC OK'], [77, 94, 'l', 'y', 'ur', 1, 'Cu 18μm'], [87, 89.5, 'l', 'k', 'ul', 2, 'BW 166 MHz'], [70.5, 90, 'm', 'w', 'ul', 2, 'SMA'], [93, 84.5, 'x', 'w', 'ul', 3, '2.45 GHz']];
   $('#sw95').innerHTML = bubs(full); $('#sw70').innerHTML = bubs(part);
   /* 16×16 銅箔は升目に丸ごと置き、切れ端を出さない */
   const svg = $('#st-cu'); let h = '', r = rng(91);
   const mot = s => { const q = rng(s), g = Array.from({ length: 16 }, () => new Uint8Array(16)); for (let y = 1; y < 15; y += 2) for (let x = 1; x < 9; x += 2) if (q() < .58) for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) { g[y + a][x + b] = 1; g[y + a][15 - x - b] = 1; } return cells(g); };
-  for (let y = 80; y < 560; y += 80) for (let x = 40; x < 1120; x += 80) if (r() < .6) h += `<g transform="translate(${x} ${y})"><rect width="80" height="80" fill="${INK}"/><path transform="translate(8 8) scale(4)" fill="${YEL}" d="${mot(x * 7 + y)}"/></g>`;
+  for (let y = 80; y < 560; y += 80) for (let x = 40; x < 1120; x += 80) if (r() < .15) h += `<g transform="translate(${x} ${y})"><rect width="80" height="80" fill="${INK}"/><path transform="translate(8 8) scale(4)" fill="${YEL}" d="${mot(x * 7 + y)}"/></g>`;
   svg.innerHTML = h;
   const set = d => {
     $('#stage').dataset.d = d;
-    const on = { L0: true, L1: true, L2: d !== '25', L3: d !== '25', L4: true }, nm = { L0: d === '25' ? 'L0 白地' : 'L0 水色地', L1: d === '25' ? 'L1 ルーラーのみ' : 'L1 方眼', L2: d === '95' ? `L2 吹き出し ${full.length} 個＋写真・帯` : `L2 吹き出し ${part.length} 個`, L3: 'L3 銅箔', L4: 'L4 絶縁島' };
+    const seen = id => $$(id + ' .gn-bubble').filter(e => e.offsetWidth).length, cu = getComputedStyle(svg).display !== 'none'; /* 狭い画面で省いた分は数えない */
+    const on = { L0: true, L1: true, L2: d !== '25', L3: d !== '25' && cu, L4: true }, nm = { L0: d === '25' ? 'L0 白地' : 'L0 水色地', L1: d === '25' ? 'L1 ルーラーのみ' : 'L1 方眼', L2: d === '95' ? `L2 吹き出し ${seen('#sw95')} 個＋写真・帯` : `L2 吹き出し ${seen('#sw70')} 個`, L3: 'L3 銅箔', L4: 'L4 絶縁島' };
     $('#lv').innerHTML = Object.keys(on).map(k => `<span data-on="${on[k]}">${nm[k]} ${on[k] ? 'ON' : 'OFF'}</span>`).join('');
   };
   group($('#dens'), set); set('95');
+  matchMedia('(max-width:640px)').addEventListener('change', () => set($('#stage').dataset.d));
 }
 
 /* アイコン一覧 */

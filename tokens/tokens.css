@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Geneon Design System v1.1.0 — Canonical CSS Tokens & Primitives
+   Geneon Design System v1.1.1 — Canonical CSS Tokens & Primitives
    Single Source of Truth: brand.md, DESIGN.md & tokens/tokens.json
 
    1. :root                                         Primitive (shared by both surfaces)
@@ -90,7 +90,8 @@
 
 /* ---------- System UI Surface: precision RF instrument (DESIGN.md 2-1-B) ----------
    0px corners, 1px lines in 3 tiers, no inline shadow, no hover travel.
-   Area budget: neutral 92% / sky 5% / yellow <= 3% (primary run, copper + resonance, 2px selection). */
+   Area budget: neutral 92% / sky 5% / yellow <= 3% (one .gn-btn-run per screen, copper + resonance, 2px selection rail in Dark).
+   Everything else is monochrome: a filled button is ink on Light and white on Dark. */
 [data-surface="app"] {
   color-scheme: light;
   --gn-border-w: 1px;
@@ -112,7 +113,14 @@
   --gn-line-default: #CBD5E1;
   --gn-line-strong: #0F172A;
   --gn-focus: #0F172A;
-  --gn-danger-text: #DC2626;
+  --gn-danger-text: #B91C1C;
+  --gn-danger-line: rgba(220, 38, 38, 0.35);
+  --gn-danger-tint: rgba(220, 38, 38, 0.08);
+  --gn-fill-hover: #334155;      /* hover of the monochrome filled button */
+  --gn-hover: #F1F5F9;           /* hover of everything unfilled */
+  --gn-run-line: #0F172A;
+  --gn-select: #0F172A;          /* 2px selection rail */
+  --gn-select-tint: #F1F5F9;
 
   /* RF multi-trace: inside plot canvases only */
   --gn-trace-s11: #0284C7;
@@ -154,6 +162,11 @@
   --gn-line-strong: #94A3B8;
   --gn-focus: #38BDF8;
   --gn-danger-text: #F87171;
+  --gn-fill-hover: #CBD5E1;
+  --gn-hover: #162033;
+  --gn-run-line: #FACC15;
+  --gn-select: #FACC15;
+  --gn-select-tint: rgba(250, 204, 21, 0.08);
   --gn-trace-s11: #38BDF8;
   --gn-trace-target: #FACC15;
   --gn-trace-s21: #34D399;
@@ -244,7 +257,8 @@
   transition: transform var(--gn-dur-fast) var(--gn-ease);
 }
 
-.gn-btn-primary { background-color: var(--gn-yellow); color: var(--gn-ink); }
+/* -run: the single "start the solver" action of a screen. Same look as -primary on brand, the only yellow button on app. */
+.gn-btn-primary, .gn-btn-run { background-color: var(--gn-yellow); color: var(--gn-ink); }
 .gn-btn-secondary { background-color: var(--gn-white); color: var(--gn-ink); }
 .gn-btn-ink { background-color: var(--gn-ink); color: var(--gn-yellow); }
 .gn-btn-danger { background-color: var(--gn-danger); color: var(--gn-white); }
@@ -260,7 +274,7 @@
 }
 @media (hover: hover) {
   .gn-btn:not(.gn-btn-ghost):hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--gn-btn-shade, var(--gn-ink)); }
-  .gn-btn-primary:hover:not(:disabled) { background-color: var(--gn-yellow-hover); }
+  :is(.gn-btn-primary, .gn-btn-run):hover:not(:disabled) { background-color: var(--gn-yellow-hover); }
   .gn-btn-secondary:hover:not(:disabled) { background-color: var(--gn-sky-tint); }
   .gn-btn-ink:hover:not(:disabled) { --gn-btn-shade: var(--gn-yellow); }
   .gn-btn-ghost:hover:not(:disabled) { background-color: var(--gn-sky-tint); color: var(--gn-ink); }
@@ -302,6 +316,15 @@
   border-color: var(--gn-danger);
   box-shadow: 4px 4px 0px var(--gn-danger);
 }
+
+/* Number + unit as one instrument field. The unit cell never scrolls away or wraps.
+   <span class="gn-num-field"><input inputmode="decimal" value="5.80"><span class="gn-num-unit">GHz</span></span> */
+.gn-num-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; min-width: 0; min-height: var(--gn-control-h); border: var(--gn-border-w) solid var(--gn-line-strong); background-color: var(--gn-panel); color: var(--gn-text); font-family: var(--gn-font-mono); font-variant-numeric: tabular-nums; }
+.gn-num-field input { appearance: none; width: 100%; min-width: 0; margin: 0; padding: 0 var(--gn-space-100); border: 0; border-radius: var(--gn-radius); background-color: transparent; color: inherit; font: inherit; font-size: 16px; line-height: 24px; font-weight: 600; font-variant-numeric: inherit; text-align: right; }
+.gn-num-unit { display: grid; place-items: center; min-width: 48px; padding: 0 var(--gn-space-75); border: solid var(--gn-line-subtle); border-width: 0 0 0 var(--gn-border-w); color: var(--gn-text-muted); font-size: 12px; line-height: 16px; font-weight: 600; }
+.gn-num-field:focus-within { outline: 3px solid var(--gn-ink); outline-offset: 3px; }
+.gn-num-field input:focus-visible { outline: 0; }
+.gn-num-field:has([aria-invalid="true"]) { border-color: var(--gn-danger); }
 
 /* Mono Technical Badge */
 .gn-badge {
@@ -639,23 +662,32 @@
 [data-surface="app"] .gn-split { background-color: var(--gn-line-default); } /* the 1px gap is the divider */
 [data-surface="app"] .gn-pane { border: 0; }
 
-[data-surface="app"] .gn-btn { min-height: var(--gn-control-h); padding: 0 var(--gn-space-100); border-color: var(--gn-line-default); box-shadow: none; font-size: 14px; line-height: 20px; font-weight: 600; transition: none; }
+[data-surface="app"] .gn-btn { min-height: var(--gn-control-h); padding: 0 var(--gn-space-100); border-color: var(--gn-line-default); box-shadow: none; font-family: var(--gn-font-sans); font-size: 14px; line-height: 20px; font-weight: 600; transition: none; }
 [data-surface="app"] .gn-btn-sm { min-height: var(--gn-control-h-dense); padding: 0 var(--gn-space-75); font-size: 12px; line-height: 16px; }
-[data-surface="app"] .gn-btn-primary { border-color: var(--gn-yellow); }
-[data-surface="app"] .gn-btn-secondary { background-color: var(--gn-elevated); color: var(--gn-text); }
-[data-surface="app"] .gn-btn-ink { background-color: var(--gn-text); color: var(--gn-panel); border-color: var(--gn-text); }
-[data-surface="app"] .gn-btn-danger { border-color: var(--gn-danger); }
+/* Button tiers: run (yellow, one per screen) > primary (monochrome fill) > secondary (line) > ghost (text) / danger (red text + hairline) */
+[data-surface="app"] :is(.gn-btn-primary, .gn-btn-ink) { border-color: var(--gn-text); background-color: var(--gn-text); color: var(--gn-panel); }
+[data-surface="app"] .gn-btn-run { border-color: var(--gn-run-line); }
+[data-surface="app"] .gn-btn-secondary { background-color: transparent; color: var(--gn-text); }
+[data-surface="app"] .gn-btn-danger { border-color: var(--gn-danger-line); background-color: transparent; color: var(--gn-danger-text); }
+[data-surface="app"] .gn-float .gn-btn-danger { border-color: #991B1B; background-color: #991B1B; color: var(--gn-white); } /* final confirmation dialog only */
+[data-surface="app"] .gn-btn[aria-pressed="true"] { border-color: var(--gn-line-strong); background-color: var(--gn-select-tint); color: var(--gn-text); }
+[data-surface="app"] .gn-btn kbd { color: var(--gn-text-muted); font-family: var(--gn-font-mono); font-size: 12px; line-height: 16px; font-weight: 500; }
 [data-surface="app"] .gn-btn-ghost { border-color: transparent; color: var(--gn-text-muted); text-decoration: none; }
-[data-surface="app"] .gn-btn:disabled { background-color: transparent; color: var(--gn-text-dim); border-color: var(--gn-line-default); }
+[data-surface="app"] .gn-btn:disabled { background-color: transparent; color: var(--gn-text-dim); border-color: var(--gn-line-subtle); border-style: solid; }
 @media (hover: hover) {
   [data-surface="app"] .gn-btn:hover:not(:disabled) { transform: none; box-shadow: none; border-color: var(--gn-line-strong); }
-  [data-surface="app"] .gn-btn-secondary:hover:not(:disabled) { background-color: var(--gn-chrome); }
-  [data-surface="app"] .gn-btn-ghost:hover:not(:disabled) { background-color: var(--gn-elevated); color: var(--gn-text); }
-  [data-surface="app"] .gn-tab:not([aria-selected="true"]):not([aria-pressed="true"]):hover { background-color: var(--gn-elevated); color: var(--gn-text); }
-  [data-surface="app"] .gn-table tbody tr:not(.is-key):hover > * { background-color: var(--gn-elevated); }
+  [data-surface="app"] :is(.gn-btn-primary, .gn-btn-ink):hover:not(:disabled) { border-color: var(--gn-fill-hover); background-color: var(--gn-fill-hover); }
+  [data-surface="app"] .gn-btn-run:hover:not(:disabled) { border-color: var(--gn-run-line); }
+  [data-surface="app"] .gn-btn-secondary:hover:not(:disabled) { background-color: var(--gn-hover); }
+  [data-surface="app"] .gn-btn-ghost:hover:not(:disabled) { border-color: transparent; background-color: var(--gn-hover); color: var(--gn-text); }
+  [data-surface="app"] .gn-btn-danger:hover:not(:disabled) { border-color: var(--gn-danger-line); background-color: var(--gn-danger-tint); }
+  [data-surface="app"] .gn-float .gn-btn-danger:hover:not(:disabled) { border-color: #7F1D1D; background-color: #7F1D1D; }
+  [data-surface="app"] .gn-tab:not([aria-selected="true"]):not([aria-pressed="true"]):hover { background-color: var(--gn-hover); color: var(--gn-text); }
+  [data-surface="app"] .gn-table tbody tr:not(.is-key):hover > * { background-color: var(--gn-hover); }
   [data-surface="app"] .gn-card-link:hover { transform: none; }
 }
 [data-surface="app"] .gn-btn:active:not(:disabled) { transform: none; box-shadow: none; border-color: var(--gn-text); }
+[data-surface="app"] .gn-btn-ghost:active:not(:disabled) { background-color: var(--gn-select-tint); color: var(--gn-text); }
 [data-surface="app"] .gn-card-link:active { transform: none; }
 [data-surface="app"] :focus-visible { outline: 2px solid var(--gn-focus); outline-offset: 1px; }
 
@@ -668,6 +700,11 @@
 [data-surface="app"] .gn-kpi-value { font-size: 20px; line-height: 28px; }
 
 [data-surface="app"] .gn-input { min-height: var(--gn-control-h); padding: 0 var(--gn-space-75); border-color: var(--gn-line-default); background-color: var(--gn-panel); color: var(--gn-text); font-size: 14px; line-height: 20px; }
+[data-surface="app"] .gn-num-field { border-color: var(--gn-line-default); }
+[data-surface="app"] .gn-num-field input { padding: 0 var(--gn-space-75); font-size: 14px; line-height: 20px; }
+[data-surface="app"] .gn-num-field:has([aria-invalid="true"]) { border-color: var(--gn-danger-text); }
+[data-surface="app"] .gn-input:focus-visible, [data-surface="app"] .gn-num-field:focus-within { outline: 0; border-color: var(--gn-focus); box-shadow: inset 0 -2px 0 var(--gn-focus); }
+@media (pointer: coarse) { [data-surface="app"] :is(.gn-input, .gn-num-field input) { font-size: 16px; } } /* below 16px iOS zooms the page on focus */
 [data-surface="app"] .gn-input::placeholder { color: var(--gn-text-muted); }
 [data-surface="app"] .gn-input[aria-invalid="true"] { border-color: var(--gn-danger-text); box-shadow: none; }
 [data-surface="app"] .gn-input[data-valid="true"] { border-color: var(--gn-success); box-shadow: none; }
@@ -676,22 +713,25 @@
 [data-surface="app"] .gn-label { font-size: 12px; line-height: 16px; }
 [data-surface="app"] .gn-check { min-height: var(--gn-control-h); }
 [data-surface="app"] .gn-check input { width: 16px; height: 16px; border-color: var(--gn-line-strong); background-color: var(--gn-panel); }
-[data-surface="app"] .gn-check input:checked { background-color: var(--gn-yellow); box-shadow: none; }
+[data-surface="app"] .gn-check input:checked { background-color: var(--gn-text); box-shadow: inset 0 0 0 3px var(--gn-panel); }
 
 [data-surface="app"] .gn-tabs { border-color: var(--gn-line-default); background-color: var(--gn-panel); }
 [data-surface="app"] .gn-tab { min-height: var(--gn-control-h-dense); padding: 0 var(--gn-space-100); border-bottom: 2px solid transparent; background-color: transparent; color: var(--gn-text-muted); font-size: 12px; line-height: 16px; }
 [data-surface="app"] .gn-tab + .gn-tab { border-left-color: var(--gn-line-subtle); }
-[data-surface="app"] .gn-tab:is([aria-selected="true"], [aria-pressed="true"]) { border-bottom-color: var(--gn-yellow); background-color: var(--gn-elevated); color: var(--gn-text); font-weight: 700; }
+[data-surface="app"] .gn-tab:is([aria-selected="true"], [aria-pressed="true"]) { border-bottom-color: var(--gn-select); background-color: var(--gn-select-tint); color: var(--gn-text); font-weight: 700; }
 [data-surface="app"] .gn-tab:focus-visible { outline: 2px solid var(--gn-focus); outline-offset: -2px; }
 
 [data-surface="app"] .gn-badge { padding: 0 var(--gn-space-75); border: 1px solid var(--gn-line-default); background-color: transparent; color: var(--gn-text-muted); font-weight: 600; }
 
 [data-surface="app"] .gn-table { color: var(--gn-text); font-size: 12px; line-height: 16px; }
 [data-surface="app"] :is(.gn-table th, .gn-table td) { height: var(--gn-row-h); padding: 0 var(--gn-space-100); }
-[data-surface="app"] .gn-table thead th { background-color: var(--gn-chrome); color: var(--gn-text-muted); }
+/* Rows are ruled horizontally only. Selection = 2px rail + tint, never a box around the row. */
+[data-surface="app"] .gn-table-wrap { border-width: 1px 0; }
+[data-surface="app"] .gn-table thead th { border-bottom: 1px solid var(--gn-line-default); background-color: transparent; color: var(--gn-text-muted); }
 [data-surface="app"] .gn-table tbody tr + tr > * { border-top-color: var(--gn-line-subtle); }
-[data-surface="app"] .gn-table tr.is-key > * { background-color: var(--gn-elevated); }
-[data-surface="app"] .gn-table tr.is-key { outline: 2px solid var(--gn-yellow); outline-offset: -2px; }
+[data-surface="app"] :is(.gn-table tr.is-key > *, .is-selected) { background-color: var(--gn-select-tint); }
+[data-surface="app"] :is(.gn-table tr.is-key > :first-child, .is-selected) { position: relative; }
+[data-surface="app"] :is(.gn-table tr.is-key > :first-child, .is-selected)::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background-color: var(--gn-select); }
 
 [data-surface="app"] .gn-code { border-color: var(--gn-line-default); background-color: var(--gn-panel); color: var(--gn-text); box-shadow: none; }
 [data-surface="app"] .gn-code-head { min-height: var(--gn-control-h-dense); padding-left: var(--gn-space-100); border-bottom: 1px solid var(--gn-line-subtle); background-color: var(--gn-panel); color: var(--gn-text-muted); font-size: 12px; line-height: 16px; }

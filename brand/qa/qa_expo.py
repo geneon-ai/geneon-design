@@ -28,7 +28,7 @@ SKY = lambda r, g, b: 50 <= r <= 250 and g >= 185 and b >= 240 and b - r >= 5  #
 YEL = lambda r, g, b: r > 180 and g > 140 and b < 110 and r - b > 90
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for w in (1440, 820, 390):
+    for w in [int(a) for a in sys.argv[1:]] or (1440, 820, 390):  # 幅を渡すと並列に回せる
         g = b.new_page(viewport={"width": w, "height": 1000}, reduced_motion="reduce")
         g.goto((QA.parent / "index.html").as_uri()); g.evaluate("document.fonts.ready"); g.wait_for_timeout(400)
         g.locator("#stage").evaluate("e => window.scrollTo({top: e.getBoundingClientRect().top + scrollY - 80, behavior: 'instant'})")

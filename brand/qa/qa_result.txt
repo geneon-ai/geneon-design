@@ -41,6 +41,16 @@ PASS [1440] CSV 書き出し
 PASS [1440] 条件を戻す
 PASS [1440] Hero のアイコンの意味
 PASS [1440] Ghost / Danger 標本と 2 層対比表
+PASS [1440] System UI Light: 黄の面は実行だけ・削除は塗らない  gn-btn gn-btn-run
+PASS [1440] System UI Light: 選択行は 2px レール、左右の枠なし
+PASS [1440] System UI Light: 単位付き入力のフォーカス
+PASS [1440] System UI Light: ボタンが 1 行に収まる
+PASS [1440] System UI Dark: 黄の面は実行だけ・削除は塗らない  gn-btn gn-btn-run
+PASS [1440] System UI Dark: 選択行は 2px レール、左右の枠なし
+PASS [1440] System UI Dark: 単位付き入力のフォーカス
+PASS [1440] System UI Dark: ボタンが 1 行に収まる
+PASS [1440] 05 の入力値は本文色
+PASS [1440] 読み取り周波数の入力(反映・範囲外・文字)  6.400
 PASS [1440] T2 は長辺 480px 以上
 PASS [1440] 実寸トークン表
 PASS [1440] 密度 25%
@@ -77,7 +87,7 @@ PASS [1440] 目次 11 節の移動と現在位置
 PASS [1440] 操作後も横スクロール 0  [1440, 1440]
 PASS [1440] コンソールエラー 0・外部通信 0
 
-78 checks, 0 fail []
+88 checks, 0 fail []
 PASS [820] 横スクロール 0  [820, 820]
 PASS [820] 枠からのはみ出し 0
 PASS [820] ローカル書体
@@ -121,6 +131,16 @@ PASS [820] CSV 書き出し
 PASS [820] 条件を戻す
 PASS [820] Hero のアイコンの意味
 PASS [820] Ghost / Danger 標本と 2 層対比表
+PASS [820] System UI Light: 黄の面は実行だけ・削除は塗らない  gn-btn gn-btn-run
+PASS [820] System UI Light: 選択行は 2px レール、左右の枠なし
+PASS [820] System UI Light: 単位付き入力のフォーカス
+PASS [820] System UI Light: ボタンが 1 行に収まる
+PASS [820] System UI Dark: 黄の面は実行だけ・削除は塗らない  gn-btn gn-btn-run
+PASS [820] System UI Dark: 選択行は 2px レール、左右の枠なし
+PASS [820] System UI Dark: 単位付き入力のフォーカス
+PASS [820] System UI Dark: ボタンが 1 行に収まる
+PASS [820] 05 の入力値は本文色
+PASS [820] 読み取り周波数の入力(反映・範囲外・文字)  6.400
 PASS [820] T2 は長辺 480px 以上
 PASS [820] 実寸トークン表
 PASS [820] 密度 25%
@@ -161,7 +181,7 @@ PASS [820] 目次 11 節の移動と現在位置
 PASS [820] 操作後も横スクロール 0  [820, 820]
 PASS [820] コンソールエラー 0・外部通信 0
 
-82 checks, 0 fail []
+92 checks, 0 fail []
 PASS [390] 横スクロール 0  [390, 390]
 PASS [390] 枠からのはみ出し 0
 PASS [390] ローカル書体
@@ -205,6 +225,16 @@ PASS [390] CSV 書き出し
 PASS [390] 条件を戻す
 PASS [390] Hero のアイコンの意味
 PASS [390] Ghost / Danger 標本と 2 層対比表
+PASS [390] System UI Light: 黄の面は実行だけ・削除は塗らない  gn-btn gn-btn-run
+PASS [390] System UI Light: 選択行は 2px レール、左右の枠なし
+PASS [390] System UI Light: 単位付き入力のフォーカス
+PASS [390] System UI Light: ボタンが 1 行に収まる
+PASS [390] System UI Dark: 黄の面は実行だけ・削除は塗らない  gn-btn gn-btn-run
+PASS [390] System UI Dark: 選択行は 2px レール、左右の枠なし
+PASS [390] System UI Dark: 単位付き入力のフォーカス
+PASS [390] System UI Dark: ボタンが 1 行に収まる
+PASS [390] 05 の入力値は本文色
+PASS [390] 読み取り周波数の入力(反映・範囲外・文字)  6.400
 PASS [390] T2 は長辺 480px 以上
 PASS [390] 縦の依存矢印
 PASS [390] 実寸トークン表
@@ -246,29 +276,26 @@ PASS [390] 目次 11 節の移動と現在位置
 PASS [390] 操作後も横スクロール 0  [390, 390]
 PASS [390] コンソールエラー 0・外部通信 0
 
-83 checks, 0 fail []
+93 checks, 0 fail []
 PASS 1440 70 {'total': 18, 'visible': 18, 'overlapped': 18, 'clean': True, 'alone': [], 'sky': 48.2, 'word': ('5.80 GHz', 1)}
-PASS 1440 95 {'total': 30, 'visible': 30, 'overlapped': 30, 'clean': True, 'alone': [], 'sky': 35.9, 'word': ('REV.A', 2)}
-PASS 1440 dark 黄の面積 % [1.27, 0.87, 1.7, 1.27]
-PASS 1440 light 黄の面積 % [1.24, 0.82, 1.73, 1.24]
+PASS 1440 95 {'total': 30, 'visible': 30, 'overlapped': 30, 'clean': True, 'alone': [], 'sky': 36.0, 'word': ('REV.A', 2)}
+PASS 1440 dark 黄の面積 % [1.2, 0.79, 1.62, 1.2]
+PASS 1440 light 黄の面積 % [1.08, 0.67, 1.57, 1.08]
 参考 1440 brand 黄の面積 % [7.49]
 PASS ポスター 水色 % 39.1
 PASS OGP 水色 % 40.4
 PASS 820 70 {'total': 18, 'visible': 18, 'overlapped': 18, 'clean': True, 'alone': [], 'sky': 47.6, 'word': ('5.80 GHz', 1)}
-PASS 820 95 {'total': 30, 'visible': 30, 'overlapped': 30, 'clean': True, 'alone': [], 'sky': 39.9, 'word': ('REV.A', 2)}
-PASS 820 dark 黄の面積 % [1.55, 0.96, 2.28, 1.55]
-PASS 820 light 黄の面積 % [1.57, 0.96, 2.34, 1.57]
+PASS 820 95 {'total': 30, 'visible': 30, 'overlapped': 30, 'clean': True, 'alone': [], 'sky': 39.8, 'word': ('REV.A', 2)}
+PASS 820 dark 黄の面積 % [1.48, 0.89, 2.21, 1.48]
+PASS 820 light 黄の面積 % [1.43, 0.82, 2.21, 1.43]
 参考 820 brand 黄の面積 % [7.31]
-PASS 390 70 {'total': 18, 'visible': 18, 'overlapped': 18, 'clean': True, 'alone': [], 'sky': 39.7, 'word': ('5.80 GHz', 1)}
+PASS 390 70 {'total': 18, 'visible': 18, 'overlapped': 18, 'clean': True, 'alone': [], 'sky': 39.6, 'word': ('5.80 GHz', 1)}
 PASS 390 95 {'total': 30, 'visible': 19, 'overlapped': 19, 'clean': True, 'alone': [], 'sky': 35.3, 'word': ('REV.A', 2)}
-PASS 390 dark 黄の面積 % [1.56, 1.21, 1.99, 1.56]
-PASS 390 light 黄の面積 % [1.65, 1.24, 2.16, 1.65]
+PASS 390 dark 黄の面積 % [1.31, 0.98, 1.36, 1.31]
+PASS 390 light 黄の面積 % [1.28, 0.89, 1.32, 1.28]
 参考 390 brand 黄の面積 % [6.32]
-中央値 26.7%  最小 17.9%  最大 38.9%
-{'em-patch': 29.0, 'em-meander': 27.6, 'em-s11': 26.1, 'em-wave': 25.0, 'em-grid64': 38.9, 'em-port50': 28.5, 'pcb-gerber': 32.2, 'pcb-via': 38.9, 'pcb-layer': 26.2, 'pcb-silk': 22.4, 'pcb-sma': 26.4, 'pcb-verify': 31.2, 'ui-generate': 21.3, 'ui-speed': 17.9, 'ui-spec': 37.5, 'ui-export': 24.2, 'ui-cli': 31.7, 'ui-demo': 37.8, 'app-copy': 27.1, 'app-download': 19.0, 'app-close': 21.0, 'app-search': 20.8, 'app-settings': 33.3, 'app-play': 22.9}
-PASS
 ============================================================
- Geneon Design System v1.0.0 — Lean 4 違反チェッカー
+ Geneon Design System v1.1.0 — Lean 4 違反チェッカー
  Target : .
  Scanned: 63 files | Axioms: 16 | Violations: 0
 ============================================================

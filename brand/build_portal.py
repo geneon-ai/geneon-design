@@ -201,7 +201,7 @@ def app_fig(w: int, h: int, label: str = "") -> str:
     a11y = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
     return (f'<svg viewBox="0 0 {w} {h}" {a11y}><rect width="{w}" height="{h}" fill="#090E1A"/><rect y="{top}" width="{w}" height="{bot - top}" fill="#0F172A"/>'
             f'<svg x="12" y="{round(top * .5 - h * .025)}" width="{round(h * .05 * 763 / 166)}" height="{round(h * .05)}" viewBox="0 0 763 166" color="#F8FAFC"><use href="#wm"/></svg><rect x="{w - round(w * .1) - 12}" y="{round(top * .2)}" width="{round(w * .1)}" height="{round(top * .6)}" fill="#FACC15"/>'
-            f'<path d="M0 {top}H{w}M0 {bot}H{w}M{x1} {top}V{bot}M{x2} {top}V{bot}" stroke="#334155" fill="none"/>{rows}<path d="M12 {top + 30}H{x1 - 12}" stroke="#FACC15" stroke-width="2"/>'
+            f'<path d="M0 {top}H{w}M0 {bot}H{w}M{x1} {top}V{bot}M{x2} {top}V{bot}" stroke="#334155" fill="none"/>{rows}<path d="M1 {top + 10}v20" stroke="#FACC15" stroke-width="2"/>'
             f'<svg x="{cx}" y="{cy}" width="{s}" height="{s}" viewBox="0 0 64 64" shape-rendering="crispEdges"><path data-topo="patch" fill="#94A3B8"/><path d="M0 30H60V34H0Z" fill="#FACC15"/></svg>'
             f'<g fill="none"><path d="{grid}" stroke="#1E293B"/><path d="M{pl} {pt + round(d * .62)}H{pr}" stroke="#FACC15"/><path d="{dip(round(d * .1), round(d * .74), 3)}" stroke="#F8FAFC" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M{pl} {pb - 6}H{m - 40}C{m - 16} {pb - 6} {m - 12} {pt + round(d * .42)} {m} {pt + round(d * .42)}C{m + 12} {pt + round(d * .42)} {m + 16} {pb - 6} {m + 40} {pb - 6}H{pr}" stroke="#34D399" stroke-width="1.5"/><path d="{dip(round(d * .06), round(d * .8), 0)}" stroke="#38BDF8" stroke-width="2"/></g>'
             f'<rect x="{m - 4}" y="{pt + round(d * .8) - 4}" width="8" height="8" fill="#FACC15"/></svg>')
@@ -352,15 +352,39 @@ def squeeze(css: str) -> str:
 
 
 def surfaces() -> str:
-    """同じ部品を 3 つの面に置いた標本。違うのは data-surface / data-theme だけ。"""
-    out = ""
-    for i, (attr, name) in enumerate((('data-surface="brand"', "Brand"), ('data-surface="app"', "System UI Light"), ('data-surface="app" data-theme="dark"', "System UI Dark"))):
-        out += (f'<div {attr}><p class="duo-h">{name}</p>'
-                '<div class="row"><button class="gn-btn gn-btn-primary" type="button">計算</button><button class="gn-btn gn-btn-secondary" type="button">保存</button></div>'
-                '<div class="row"><button class="gn-btn gn-btn-ghost" type="button">戻す</button><button class="gn-btn gn-btn-danger" type="button">削除</button></div>'
-                f'<label class="gn-field"><span class="gn-label">中心周波数（GHz）</span><input class="gn-input" value="5.80" inputmode="decimal"></label>'
-                '<div class="gn-table-wrap duo-t"><table class="gn-table"><thead><tr><th>SAMPLE DATA</th><th class="gn-num">dB</th></tr></thead><tbody><tr class="is-key"><th>S11</th><td class="gn-num">−21.6</td></tr><tr><th>S21</th><td class="gn-num">−17.0</td></tr></tbody></table></div></div>')
-    return out
+    """同じ HTML を 3 つの面に置いた RF パラメータ・インスペクタ。違うのは data-surface / data-theme だけ。"""
+    l, r, t, b = 36, 332, 8, 84  # プロットの枠(viewBox 340×104)
+    x, y = lambda f: l + (f - 5.2) / 1.2 * (r - l), lambda v: t - v / 40 * (b - t)
+    curve = "M" + "L".join(f"{x(f):.1f} {y(-.5 - 21.1 / (1 + ((f - 5.8) / .075) ** 2)):.1f}" for f in (5.8 + .6 * u * abs(u) for u in (i / 24 for i in range(-24, 25))))  # 共振の近くほど細かく刻む
+    svg = '<svg class="insp-plot" viewBox="0 0 340 104" role="img" aria-label="S11 の周波数特性。5.80 GHz で −21.6 dB（見本）">{}</svg>'
+    plot = (f'<g id="insp-g" class="insp-g"><path class="gr" d="'
+            + "".join(f"M{l} {y(v):g}H{r}" for v in (0, -10, -20, -30, -40)) + "".join(f"M{x(5.2 + k * .2):g} {t}V{b}" for k in range(7)) + '"/>'
+            + "".join(f'<text x="{l - 8}" y="{y(v) + 4:g}" text-anchor="end">{str(v).replace("-", "−")}</text>' for v in (0, -20, -40))
+            + "".join(f'<text x="{x(f):g}" y="100" text-anchor="{a}">{f:.2f}</text>' for f, a in ((5.2, "start"), (5.8, "middle"), (6.4, "end")))
+            + f'<path class="tr tr-target" d="M{l} {y(-20):g}H{r}"/><path class="tr tr-s11" d="{curve}"/><rect class="mk" x="{x(5.8) - 3:g}" y="{y(-21.6) - 3:.1f}" width="6" height="6"/></g>')
+    field = lambda n, v, u: f'<label class="insp-f"><span>{n}</span><span class="gn-num-field"><input value="{v}" inputmode="decimal" autocomplete="off"><span class="gn-num-unit">{u}</span></span></label>'
+    row = lambda k, n, v, lim, key="": f'<tr{key}><th scope="row">{k}<small>{n}</small></th><td class="gn-num">{v}</td><td class="gn-num gn-lim">{lim}</td></tr>'
+    body = ('<div class="gn-topbar"><span class="insp-id"><svg class="ic" aria-hidden="true"><use href="#gn-icon-em-patch"/></svg>PATCH_5G80 · REV.A</span><span class="insp-m">2.5D MoM</span></div>'
+            '<p class="gn-pane-head"><span>条件</span></p><div class="insp-in">' + field("中心周波数", "5.80", "GHz") + field("比誘電率", "3.66", "εr") + '</div>'
+            '<p class="gn-pane-head"><span>結果</span><span>SAMPLE DATA</span></p>{plot}'
+            + '<div class="gn-table-wrap"><table class="gn-table"><thead><tr><th>項目</th><th class="gn-num">値</th><th class="gn-num">目標</th></tr></thead><tbody>'
+            + row("S11", "反射", "−21.6 dB", "≤ −20.0", ' class="is-key"') + row("S21", "結合", "−17.0 dB", "≤ −15.0") + row("BW", "−10 dB 帯域", "166 MHz", "≥ 150") + '</tbody></table></div>'
+            '<div class="insp-act"><button class="gn-btn gn-btn-run" type="button"><svg class="ic" aria-hidden="true"><use href="#gn-icon-app-play"/></svg>計算を実行</button><button class="gn-btn gn-btn-secondary" type="button">保存</button>'
+            '<button class="gn-btn gn-btn-ghost" type="button">戻す</button><button class="gn-btn gn-btn-danger" type="button">削除</button></div>'
+            '<div class="gn-statusbar"><span>READY 4.2 s</span><span style="margin-left:auto">Cu 18μm</span></div>')
+    USE = '<use href="#insp-g"/>'  # 図は 1 度だけ書き、色は置いた面の変数を継ぐ
+    return "".join(f'<figure><figcaption>{n}<code>{c}</code></figcaption><div class="gn-console insp" {a}>{body.replace("{plot}", svg.format(plot if c == "brand" else USE))}</div></figure>' for n, c, a in (
+        ("Brand", "brand", 'data-surface="brand"'), ("System UI Light", "app", 'data-surface="app"'), ("System UI Dark", "app / dark", 'data-surface="app" data-theme="dark"')))
+
+
+def tiers() -> str:
+    """System UI のボタン階層。上ほど強い。"""
+    play = '<svg class="ic" aria-hidden="true"><use href="#gn-icon-app-play"/></svg>'
+    rows = (("run", play + "計算を実行", "ソルバの実行だけ。1 画面に 1 つ"), ("primary", "適用", "フォームの主操作"), ("secondary", "保存", "並びの操作"),
+            ("ghost", "戻す <kbd>Ctrl Z</kbd>", "取り消しや補助。枠なし"), ("danger", "削除", "赤は文字と細い枠だけ"), ("danger", "削除する", "最終確認の画面（.gn-float）の中だけ塗る"))
+    body = "".join(f'<div class="tier"><span{' class="gn-float"' if "削除する" in t else ""}><button class="gn-btn gn-btn-{k}" type="button">{t}</button></span><div><b>.gn-btn-{k}</b><p>{d}</p></div></div>' for k, t, d in rows)
+    return "".join(f'<figure><figcaption>{n}</figcaption><div class="gn-console insp" {a}>{body}</div></figure>' for n, a in (
+        ("System UI Light", 'data-surface="app"'), ("System UI Dark", 'data-surface="app" data-theme="dark"')))
 
 
 def lum(h: str) -> float:
@@ -452,7 +476,7 @@ def main() -> None:
         "RATIO": "".join(f'<div class="bg-{k}" style="flex:{ratio[k][:-1]};background:{COL["brand"][k]["$value"]};color:{"#FFFFFF" if k == "ink" else "#0F172A"}"><b>{ratio[k]}</b>{n}</div>' for k, n in (("sky", "Sky"), ("ink", "Ink"), ("white", "White"), ("yellow", "Yellow"))),
         "SW_PRIM": swatches(COL["brand"], names), "SW_SEM": swatches(COL["semantic"], names), "WCAG": wcag(),
         "FORBIDDEN": md(sec(BRAND, "禁止配色")), "TYPE_RULES": md(s4[s4.rindex("|\n") + 2:]), "TYPE_SCALE": scale,
-        "SURFACES": surfaces(), "SURFACE_TABLE": table(tbl(sec(DESIGN, "2-1-B.")), "tk2"),
+        "SURFACES": surfaces(), "TIERS": tiers(), "SURFACE_TABLE": table(tbl(sec(DESIGN, "2-1-B.")), "tk2"),
         "LADDER": "".join(f'<div><span>{v}</span><code>--gn-space-{k}</code><i style="width:{v}"></i></div>' for k, v in TOK["spacing"].items()),
         "LAWS": "".join(f'<article class="law">{f}<div><h4>{inline(a)}</h4><p>{inline(b)}</p></div></article>' for f, (a, b) in zip(LAW_FIGS, laws)),
         "ZFIG": ZFIG, "LAYERS": table(tbl(sec(BRAND, "5-2."))),

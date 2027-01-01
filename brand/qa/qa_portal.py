@@ -126,6 +126,18 @@ def interact(g, w):
     g.mouse.move(2, 2)
     ok(T + "Hero のアイコンの意味", g.evaluate("[...document.querySelectorAll('.hero .gn-btn use')].map(u => u.getAttribute('href')).join()") == "#gn-icon-app-copy,#gn-icon-app-download,#gn-icon-app-download")
     ok(T + "Ghost / Danger 標本と 2 層対比表", g.locator("#type .states .gn-btn-ghost, #type .states .gn-btn-danger").count() == 2 and g.locator(".tk2 tbody tr").count() == 9)
+    # 04 インスペクタ: 黄の塗りは実行だけ、赤は塗らない、選択行は箱で囲まない
+    for k, rail, red, foc in (("System UI Light", "rgb(15, 23, 42)", "rgb(185, 28, 28)", "rgb(15, 23, 42)"), ("System UI Dark", "rgb(250, 204, 21)", "rgb(248, 113, 113)", "rgb(56, 189, 248)")):
+        f = g.locator(".duo figure", has_text=k); q = lambda s, p, e="": f.locator(s).first.evaluate(f"(x) => getComputedStyle(x, '{e}' || null).{p}")
+        yel = f.evaluate("e => [...e.querySelectorAll('.insp *')].filter(x => getComputedStyle(x).backgroundColor === 'rgb(250, 204, 21)').map(x => x.className).join()")
+        ok(T + f"{k}: 黄の面は実行だけ・削除は塗らない", yel == "gn-btn gn-btn-run" and q(".gn-btn-danger", "backgroundColor") == "rgba(0, 0, 0, 0)" and q(".gn-btn-danger", "color") == red, yel)
+        ok(T + f"{k}: 選択行は 2px レール、左右の枠なし", q("tr.is-key", "outlineStyle") == "none" and q(".gn-table-wrap", "borderLeftWidth") == "0px" and q("tr.is-key th", "width", "::before") == "2px" and q("tr.is-key th", "backgroundColor", "::before") == rail)
+        f.locator(".gn-num-field input").first.focus()
+        ok(T + f"{k}: 単位付き入力のフォーカス", q(".gn-num-field", "borderTopColor") == foc and "inset" in q(".gn-num-field", "boxShadow") and f.locator(".gn-num-unit").all_inner_texts() == ["GHz", "εr"])
+        ok(T + f"{k}: ボタンが 1 行に収まる", len({b["y"] for b in (e.bounding_box() for e in f.locator(".insp-act .gn-btn").all())}) == 1)
+    ok(T + "05 の入力値は本文色", g.evaluate("getComputedStyle(document.querySelector('#con-cur')).color === getComputedStyle(document.querySelector('#con')).color"))
+    g.fill("#con-cur", "5.9"); g.keyboard.press("Enter"); a = g.locator("#read").inner_text(); g.fill("#con-cur", "99"); g.keyboard.press("Enter"); b1 = g.input_value("#con-cur"); g.fill("#con-cur", "x"); g.keyboard.press("Enter")
+    ok(T + "読み取り周波数の入力(反映・範囲外・文字)", "5.900 GHz" in a and b1 == "6.400" == g.input_value("#con-cur"), b1)
     ok(T + "T2 は長辺 480px 以上", g.locator("#ph-t2_pcb").bounding_box()["width"] >= 480)
     if w == 390: ok(T + "縦の依存矢印", g.locator(".repo-dn svg:visible").count() == 2)
     live = g.locator("#live").inner_text()

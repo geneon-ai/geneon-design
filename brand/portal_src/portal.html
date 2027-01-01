@@ -137,8 +137,10 @@
     <div><h3 class="sub">角・枠線・影</h3><div class="geo"><div>border-radius<br>0px</div><div style="border-width:4px">border<br>4px solid ink</div><div style="box-shadow:var(--gn-shadow-sm)">shadow-sm<br>4px 4px 0</div><div style="box-shadow:var(--gn-shadow-md)">shadow-md<br>6px 6px 0</div><div style="box-shadow:var(--gn-shadow-lg)">shadow-lg<br>10px 10px 0</div><div style="background:var(--gn-ink);color:var(--gn-white);box-shadow:var(--gn-shadow-yel)">shadow-yel<br>6px 6px 0</div></div></div>
   </div>
   <h3 class="sub">Brand と System UI の 2 層トークン</h3>
-  <p class="lead">同じクラス名のまま、外側の <code>data-surface</code> だけで切り替わります。長時間使う道具には Brand 層の太枠と影を持ち込みません。</p>
+  <p class="lead">同じクラス名のまま、外側の <code>data-surface</code> だけで切り替わります。System UI は白黒の濃淡で組み、黄色の面は計算の実行だけに使います。</p>
   <div class="grid c3 duo">{{SURFACES}}</div>
+  <h3 class="sub">System UI のボタン階層</h3>
+  <div class="grid c2 tiers">{{TIERS}}</div>
   <div class="mt">{{SURFACE_TABLE}}</div>
   <h3 class="sub">操作の 6 状態</h3>
   <div class="grid c75">
@@ -170,7 +172,7 @@
     <div class="gn-topbar">
       <svg class="con-wm" viewBox="0 0 763 166" role="img" aria-label="Geneon"><use href="#wm"/></svg>
       <span class="con-file" id="con-file"></span><span class="gn-badge">SAMPLE SPEC</span>
-      <span class="con-act"><button class="gn-btn gn-btn-ghost" type="button" id="con-reset">条件を戻す</button><button class="gn-btn gn-btn-secondary" type="button" id="con-csv"><svg class="ic" aria-hidden="true"><use href="#gn-icon-app-download"/></svg><span>CSV</span></button><button class="gn-btn gn-btn-primary" type="button" id="con-run"><svg class="ic" aria-hidden="true"><use href="#gn-icon-app-play"/></svg><span>計算を実行</span></button></span>
+      <span class="con-act"><button class="gn-btn gn-btn-ghost" type="button" id="con-reset">条件を戻す</button><button class="gn-btn gn-btn-secondary" type="button" id="con-csv"><svg class="ic" aria-hidden="true"><use href="#gn-icon-app-download"/></svg><span>CSV</span></button><button class="gn-btn gn-btn-run" type="button" id="con-run"><svg class="ic" aria-hidden="true"><use href="#gn-icon-app-play"/></svg><span>計算を実行</span></button></span>
     </div>
     <div class="gn-split con-grid">
       <section class="gn-pane con-rail" aria-label="条件と結果">
@@ -179,6 +181,7 @@
           <div class="ctl"><span id="l-f">周波数</span><div class="gn-tabs is-col" role="group" aria-labelledby="l-f" data-cfg="f"><button class="gn-tab" type="button" value="bpf" aria-pressed="false">2.45 GHz BPF</button><button class="gn-tab" type="button" value="patch" aria-pressed="true">5.80 GHz PATCH</button><button class="gn-tab" type="button" value="array" aria-pressed="false">28.0 GHz ARRAY</button></div></div>
           <div class="ctl"><span id="l-s">ソルバ</span><div class="gn-tabs is-col" role="group" aria-labelledby="l-s" data-cfg="s"><button class="gn-tab" type="button" value="mom" aria-pressed="true">2.5D MoM</button><button class="gn-tab" type="button" value="fdtd" aria-pressed="false">3D FDTD</button><button class="gn-tab" type="button" value="sur" aria-pressed="false">SURROGATE</button></div></div>
           <div class="ctl"><span id="l-t">目標 S11 [dB]</span><div class="gn-tabs" role="group" aria-labelledby="l-t" data-cfg="t"><button class="gn-tab" type="button" value="15" aria-pressed="false">-15</button><button class="gn-tab" type="button" value="20" aria-pressed="true">-20</button><button class="gn-tab" type="button" value="28" aria-pressed="false">-28</button></div></div>
+          <label class="ctl app-only"><span>読み取り周波数</span><span class="gn-num-field"><input id="con-cur" inputmode="decimal" autocomplete="off"><span class="gn-num-unit">GHz</span></span></label>
         </div>
         <p class="gn-pane-head con-h2"><span>結果</span></p>
         <dl class="specs" id="specs"></dl>

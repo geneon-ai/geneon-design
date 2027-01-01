@@ -178,7 +178,7 @@ function render() {
     + `<path class="tr tr-target" d="M${V.L} ${Y(-t)}H${W - V.R}"/><path class="tr tr-s21 app-only" d="${line(f => s21(p, f))}"/><path class="tr tr-meas app-only" d="${line(f => meas(p, depth, f))}"/>`
     + `<path class="tr tr-s11" d="${line(f => s11(p, depth, f))}"/><path class="hot" d="${hot}"/><rect class="mk" x="${X(p.f0) - 4}" y="${Y(peak) - 4}" width="8" height="8"/><path class="tr-cur" id="cur"/>`;
   const spec = [['S11（中心）', db(peak)], ['中心周波数', p.f0.toFixed(2) + ' GHz'], ['−10 dB 帯域', Math.round((hi - lo) * 1000) + ' MHz'], ['計算時間', s.time.toFixed(1) + ' s'], ['基板', 'εr 3.66'], ['外形', p.size]];
-  $('#specs').innerHTML = spec.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('#specs').innerHTML = spec.map(([a, b], i) => `<div${i ? '' : ' class="is-selected"'}><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   const k = x => `<span class="gn-tok-key">${x}</span>`, q = x => `<span class="gn-tok-str">${x}</span>`;
   $('#cli').innerHTML = `$ geneon solve --f0 ${q(p.f0.toFixed(2) + 'GHz')} --solver ${q(s.flag)} --s11 ${q('-' + t + 'dB')}\n${k('[grid]')}  64×64 binary / εr 3.66 / Cu 18μm\n${k('[solve]')} ${s.label} / ${s.iter} iter / ${s.time.toFixed(1)} s\n${k('[check]')} S11 ${db(peak)} @ ${p.f0.toFixed(2)} GHz → PASS\n${k('[out]')}   ${p.name}_s${t}.gbr → GERBER READY\n<span class="gn-tok-dim"># SAMPLE DATA: 表示用の見本で、実測値ではありません</span>`;
   $('#con-file').textContent = `${p.name}_s${t}`; $('#st').textContent = `READY ${s.label} ${s.time.toFixed(1)} s`;
@@ -187,6 +187,7 @@ function render() {
 function read() {
   const { p, depth, H, T, B } = V, x = X(cur).toFixed(1);
   $('#cur').setAttribute('d', `M${x} ${T}V${H - B}`);
+  $('#con-cur').value = cur.toFixed(3);
   $('#read').innerHTML = `<span>CURSOR ${cur.toFixed(3)} GHz</span><span>S11 ${neg(s11(p, depth, cur))}</span><span class="app-only">S21 ${neg(s21(p, cur))}</span><span class="app-only">Meas ${neg(meas(p, depth, cur))}</span><span>dB</span>`;
 }
 function probe() {
@@ -201,6 +202,7 @@ function probe() {
   const onF = e => { const b = sv.getBoundingClientRect(); setF(V.F0 + ((e.clientX - b.left) * V.W / b.width - V.L) / (V.W - V.L - V.R) * V.p.span); };
   const onP = e => { const b = tp.getBoundingClientRect(); setP(Math.floor((e.clientX - b.left) / b.width * 70 - 5), Math.floor((e.clientY - b.top) / b.height * 70 - 1)); };
   ['pointermove', 'pointerdown'].forEach(t => { sv.addEventListener(t, onF); tp.addEventListener(t, onP); });
+  $('#con-cur').onchange = e => { const f = parseFloat(e.target.value); setF(Number.isFinite(f) ? f : cur); }; /* 範囲外は端に丸め、数でなければ元へ戻す */
   sv.addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k) { e.preventDefault(); setF(cur + k * V.p.span / 240); } });
   tp.addEventListener('keydown', e => { const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (k) { e.preventDefault(); setP(pos[0] + k[0], pos[1] + k[1]); } });
   let g = ''; for (let i = 0; i <= 64; i++) g += `M${i} 0V64M0 ${i}H64`;

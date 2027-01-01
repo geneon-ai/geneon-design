@@ -77,7 +77,7 @@ LP・ポスター・Canva・動画のネオブルータリズム装飾を、毎�
 
 ### 2-3. 角丸・枠線・ハード影
 - **角丸（Radius）**: すべての UI 要素・カード・ボタン・入力欄・吹き出し・スライド枠は **`border-radius: 0px`** 徹底。唯一の例外は OS アプリアイコンのスクワークル（`22%`）。
-- **枠線（Borders）**: 全周 `3px solid #0F172A`（主要フレームは `4px solid #0F172A`）。片側だけ線を引く `border-left` 色帯スロップは禁止。
+- **枠線（Borders）**: Brand 層は全周 `3px solid #0F172A`（主要フレームは `4px solid #0F172A`）。App 層は 3 段階 `1px` 枠。カードの片側だけに太帯を貼る `border-left` 色帯スロップ（`4–8px`）は禁止（例外: App 層テーブルの選択行インジケータ `2px` 左レールのみ許可）。
 - **影（Shadows）**: ぼかし半径 `0px` の黒ベタオフセット影のみ許可（`4px 4px 0 #0F172A` / `6px 6px 0 #0F172A` / `10px 10px 0 #0F172A` / 暗面上は `6px 6px 0 #FACC15`）。`blur > 0` の影は全面禁止。
 
 ### 2-4. モーション規約
@@ -95,7 +95,8 @@ LP・ポスター・Canva・動画のネオブルータリズム装飾を、毎�
 | コンポーネント | クラス / トークン | 仕様 |
 |---|---|---|
 | **ナビゲーション** | `.gn-nav` | 高さ `64px`、下端 `3px solid #0F172A`、`960px` 未満でモバイルメニューへ格納。左端は必ず `Geneon` 単体ワードマーク（`G Geneon` 二重表記禁止）。 |
-| **ボタン・操作系** | `.gn-btn`（`.gn-btn-primary` / `.gn-btn-secondary` / `.gn-btn-ink` / `.gn-btn-ghost` / `.gn-btn-danger`） | Brand 層は最小 `44–48px`・`3px` 墨枠・ハード影。App 層（`[data-surface="app"]`）は `32px`（密 `28px`）・`1px` 枠・影なし・ホバー移動禁止。暗面 `.gn-on-ink` では枠・影を白/黄へ自動切替。 |
+| **ボタン・操作系** | `.gn-btn`（`.gn-btn-run` / `.gn-btn-primary` / `.gn-btn-secondary` / `.gn-btn-ink` / `.gn-btn-ghost` / `.gn-btn-danger`） | Brand 層は最小 `44–48px`・`3px` 墨枠・ハード影。App 層（`[data-surface="app"]`）は `32px`（密 `28px`）・`1px` 枠・影なし・ホバー移動禁止。App 層の通常主操作 `.gn-btn-primary` はモノクローム（Light `#0F172A` / Dark `#F8FAFC`）、黄は画面内唯一の物理実行 `.gn-btn-run` 専用、`.gn-btn-danger` は静かな赤文字＋極細赤枠（最終確認モーダル `.gn-float` 内のみ赤塗り）。 |
+| **単位付き数値入力** | `.gn-num-field` | 数値入力と右端の単位セル（`5.80 \| GHz` 等）を一体化し、`tabular-nums`・`1px` 枠で組む精密計器フィールド。 |
 | **製図背景** | `.gn-blueprint` | `#38BDF8` 地＋純 SVG パターン 2 段方眼（`20px` `#E0F2FE` / `80px` `#FFFFFF`）。CSS `linear-gradient` を使わない。 |
 | **絶縁フレーム・カード** | `.gn-frame` / `.gn-island` / `.gn-insulate` / `.gn-kpi` / `.gn-pair` | 白絶縁縁（`12–16px`）＋全周 `3–4px` 墨枠＋ハード影。 |
 | **データ表** | `.gn-table` | 見出し行は墨地 `#0F172A` × 黄字 `#FACC15`、強調行は黄地 `#FACC15` × 墨字 `#0F172A`、`tabular-nums` 必須。根拠未実測の例示値には必ず `SAMPLE DATA` を明記する。 |

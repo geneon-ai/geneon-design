@@ -1,0 +1,210 @@
+PASS [1440] 横スクロール 0  [1440, 1440]
+PASS [1440] 枠からのはみ出し 0
+PASS [1440] ローカル書体
+PASS [1440] 目次・ヘッダーのロゴが墨  {'rgb(15, 23, 42)'}
+PASS [1440] ロゴ背景 ink
+PASS [1440] ロゴ背景 sky
+PASS [1440] 水色で墨に固定し 2.1:1 を表示
+PASS [1440] ロゴ背景 white
+PASS [1440] ワードマーク実寸 88px
+PASS [1440] ワードマーク実寸 120px
+PASS [1440] ワードマーク実寸 180px
+PASS [1440] ワードマーク実寸 260px
+PASS [1440] 余白ガイド = 高さの 0.5×
+PASS [1440] SVG コピー = 原版と一致
+PASS [1440] モノグラム実寸 16px
+PASS [1440] モノグラム実寸 24px
+PASS [1440] モノグラム実寸 32px
+PASS [1440] モノグラム実寸 48px
+PASS [1440] モノグラム実寸 64px
+PASS [1440] モノグラム SVG ダウンロード
+PASS [1440] Semantic タブ
+PASS [1440] Primitive タブ
+PASS [1440] 色コピー #38BDF8
+PASS [1440] 色コピー var(--gn-sky)
+PASS [1440] Error 表示
+PASS [1440] Loading 表示
+PASS [1440] 結果表示
+PASS [1440] Empty 表示
+PASS [1440] Configurator 27 通りがすべて異なり目標を満たす
+PASS [1440] 実寸トークン表
+PASS [1440] 密度 25%
+PASS [1440] 密度 70%
+PASS [1440] 密度 95%
+PASS [1440] ロゴ 0.5× 聖域に装飾が入らない
+PASS [1440] 写真 4 点の読み込み
+PASS [1440] 写真コマンドのコピー
+PASS [1440] 媒体 軸 1
+PASS [1440] 媒体 軸 2
+PASS [1440] 媒体 軸 3
+PASS [1440] 媒体 軸 4
+PASS [1440] アイコン分類 em
+PASS [1440] アイコン分類 pcb
+PASS [1440] アイコン分類 ui
+PASS [1440] アイコン分類 all
+PASS [1440] アイコン 16px
+PASS [1440] アイコン 24px
+PASS [1440] アイコン 32px
+PASS [1440] アイコン面 sky
+PASS [1440] アイコン面 ink
+PASS [1440] アイコン面 white
+PASS [1440] 18 点の SVG コピー = ファイルと一致
+PASS [1440] sprite ダウンロード
+PASS [1440] DESIGN.md タブ
+PASS [1440] DESIGN.md 全文コピー
+PASS [1440] .hero brand.md DL = バイト一致
+PASS [1440] .hero DESIGN.md DL = バイト一致
+PASS [1440] #docs brand.md DL = バイト一致
+PASS [1440] #docs DESIGN.md DL = バイト一致
+PASS [1440] brand.md コピー + トースト
+PASS [1440] 目次 11 節の移動と現在位置
+PASS [1440] 操作後も横スクロール 0  [1440, 1440]
+PASS [1440] コンソールエラー 0・外部通信 0
+PASS [820] 横スクロール 0  [820, 820]
+PASS [820] 枠からのはみ出し 0
+PASS [820] ローカル書体
+PASS [820] 目次・ヘッダーのロゴが墨  {'rgb(15, 23, 42)'}
+PASS [820] ロゴ背景 ink
+PASS [820] ロゴ背景 sky
+PASS [820] 水色で墨に固定し 2.1:1 を表示
+PASS [820] ロゴ背景 white
+PASS [820] ワードマーク実寸 88px
+PASS [820] ワードマーク実寸 120px
+PASS [820] ワードマーク実寸 180px
+PASS [820] ワードマーク実寸 260px
+PASS [820] 余白ガイド = 高さの 0.5×
+PASS [820] SVG コピー = 原版と一致
+PASS [820] モノグラム実寸 16px
+PASS [820] モノグラム実寸 24px
+PASS [820] モノグラム実寸 32px
+PASS [820] モノグラム実寸 48px
+PASS [820] モノグラム実寸 64px
+PASS [820] モノグラム SVG ダウンロード
+PASS [820] Semantic タブ
+PASS [820] Primitive タブ
+PASS [820] 色コピー #38BDF8
+PASS [820] 色コピー var(--gn-sky)
+PASS [820] Error 表示
+PASS [820] Loading 表示
+PASS [820] 結果表示
+PASS [820] Empty 表示
+PASS [820] Configurator 27 通りがすべて異なり目標を満たす
+PASS [820] 実寸トークン表
+PASS [820] 密度 25%
+PASS [820] 密度 70%
+PASS [820] 密度 95%
+PASS [820] ロゴ 0.5× 聖域に装飾が入らない
+PASS [820] 写真 4 点の読み込み
+PASS [820] 写真コマンドのコピー
+PASS [820] 媒体 軸 1
+PASS [820] 媒体 軸 2
+PASS [820] 媒体 軸 3
+PASS [820] 媒体 軸 4
+PASS [820] アイコン分類 em
+PASS [820] アイコン分類 pcb
+PASS [820] アイコン分類 ui
+PASS [820] アイコン分類 all
+PASS [820] アイコン 16px
+PASS [820] アイコン 24px
+PASS [820] アイコン 32px
+PASS [820] アイコン面 sky
+PASS [820] アイコン面 ink
+PASS [820] アイコン面 white
+PASS [820] 18 点の SVG コピー = ファイルと一致
+PASS [820] sprite ダウンロード
+PASS [820] DESIGN.md タブ
+PASS [820] DESIGN.md 全文コピー
+PASS [820] .hero brand.md DL = バイト一致
+PASS [820] .hero DESIGN.md DL = バイト一致
+PASS [820] #docs brand.md DL = バイト一致
+PASS [820] #docs DESIGN.md DL = バイト一致
+PASS [820] brand.md コピー + トースト
+PASS [820] ドロワー初期は閉
+PASS [820] ドロワーを開く
+PASS [820] Esc で閉じる
+PASS [820] 外側で閉じる
+PASS [820] 目次 11 節の移動と現在位置
+PASS [820] 操作後も横スクロール 0  [820, 820]
+PASS [820] コンソールエラー 0・外部通信 0
+PASS [390] 横スクロール 0  [390, 390]
+PASS [390] 枠からのはみ出し 0
+PASS [390] ローカル書体
+PASS [390] 目次・ヘッダーのロゴが墨  {'rgb(15, 23, 42)'}
+PASS [390] ロゴ背景 ink
+PASS [390] ロゴ背景 sky
+PASS [390] 水色で墨に固定し 2.1:1 を表示
+PASS [390] ロゴ背景 white
+PASS [390] ワードマーク実寸 88px
+PASS [390] ワードマーク実寸 120px
+PASS [390] ワードマーク実寸 180px
+PASS [390] ワードマーク実寸 260px
+PASS [390] 余白ガイド = 高さの 0.5×
+PASS [390] SVG コピー = 原版と一致
+PASS [390] モノグラム実寸 16px
+PASS [390] モノグラム実寸 24px
+PASS [390] モノグラム実寸 32px
+PASS [390] モノグラム実寸 48px
+PASS [390] モノグラム実寸 64px
+PASS [390] モノグラム SVG ダウンロード
+PASS [390] Semantic タブ
+PASS [390] Primitive タブ
+PASS [390] 色コピー #38BDF8
+PASS [390] 色コピー var(--gn-sky)
+PASS [390] Error 表示
+PASS [390] Loading 表示
+PASS [390] 結果表示
+PASS [390] Empty 表示
+PASS [390] Configurator 27 通りがすべて異なり目標を満たす
+PASS [390] 実寸トークン表
+PASS [390] 密度 25%
+PASS [390] 密度 70%
+PASS [390] 密度 95%
+PASS [390] ロゴ 0.5× 聖域に装飾が入らない
+PASS [390] 写真 4 点の読み込み
+PASS [390] 写真コマンドのコピー
+PASS [390] 媒体 軸 1
+PASS [390] 媒体 軸 2
+PASS [390] 媒体 軸 3
+PASS [390] 媒体 軸 4
+PASS [390] アイコン分類 em
+PASS [390] アイコン分類 pcb
+PASS [390] アイコン分類 ui
+PASS [390] アイコン分類 all
+PASS [390] アイコン 16px
+PASS [390] アイコン 24px
+PASS [390] アイコン 32px
+PASS [390] アイコン面 sky
+PASS [390] アイコン面 ink
+PASS [390] アイコン面 white
+PASS [390] 18 点の SVG コピー = ファイルと一致
+PASS [390] sprite ダウンロード
+PASS [390] DESIGN.md タブ
+PASS [390] DESIGN.md 全文コピー
+PASS [390] .hero brand.md DL = バイト一致
+PASS [390] .hero DESIGN.md DL = バイト一致
+PASS [390] #docs brand.md DL = バイト一致
+PASS [390] #docs DESIGN.md DL = バイト一致
+PASS [390] brand.md コピー + トースト
+PASS [390] ドロワー初期は閉
+PASS [390] ドロワーを開く
+PASS [390] Esc で閉じる
+PASS [390] 外側で閉じる
+PASS [390] 目次 11 節の移動と現在位置
+PASS [390] 操作後も横スクロール 0  [390, 390]
+PASS [390] コンソールエラー 0・外部通信 0
+
+194 checks, 0 fail []
+
+real	0m57.193s
+user	0m4.747s
+sys	0m1.390s
+PASS 1440 70 {'total': 18, 'visible': 18, 'overlapped': 18, 'clean': True, 'alone': []}
+PASS 1440 95 {'total': 99, 'visible': 99, 'overlapped': 99, 'clean': True, 'alone': []}
+PASS 820 70 {'total': 18, 'visible': 18, 'overlapped': 18, 'clean': True, 'alone': []}
+PASS 820 95 {'total': 99, 'visible': 89, 'overlapped': 89, 'clean': True, 'alone': []}
+PASS 390 70 {'total': 18, 'visible': 18, 'overlapped': 18, 'clean': True, 'alone': []}
+PASS 390 95 {'total': 99, 'visible': 87, 'overlapped': 87, 'clean': True, 'alone': []}
+
+real	0m4.203s
+user	0m1.113s
+sys	0m0.231s

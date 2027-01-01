@@ -1,0 +1,85 @@
+{
+  "$comment": "Machine-readable flattened media tokens for geneon-studio (Canva 16:9 .pptx slides, posters, graphics, videos). Derived from tokens/tokens.json v1.0.0.",
+  "version": "1.0.0",
+  "lockedDate": "2027-01-01",
+  "colors": {
+    "sky": "#38BDF8",
+    "skyTint": "#E0F2FE",
+    "skyHover": "#0EA5E9",
+    "ink": "#0F172A",
+    "inkMuted": "#334155",
+    "white": "#FFFFFF",
+    "surfaceSubtle": "#F8FAFC",
+    "yellow": "#FACC15",
+    "yellowHover": "#EAB308",
+    "success": "#059669",
+    "warning": "#D97706",
+    "danger": "#DC2626",
+    "borderSubtle": "#CBD5E1"
+  },
+  "wcagContrast": {
+    "inkOnWhite": 17.9,
+    "inkOnSky": 8.3,
+    "inkOnYellow": 11.7,
+    "whiteOnInk": 17.9,
+    "whiteOnSky_FORBIDDEN": 2.1
+  },
+  "fonts": {
+    "sans": "IBM Plex Sans JP",
+    "display": "LINE Seed JP",
+    "mono": "IBM Plex Mono",
+    "canvaFallbackSans": "Noto Sans JP"
+  },
+  "geometry": {
+    "cornerRadiusPx": 0,
+    "appIconSquirclePct": 22,
+    "borderStructuralPx": 3,
+    "borderHeavyPx": 4,
+    "shadowOffsetSmPx": 4,
+    "shadowOffsetMdPx": 6,
+    "shadowOffsetLgPx": 10,
+    "shadowBlurPx": 0,
+    "logoSlantDeg": 18.5,
+    "dynamicPanelSlantDeg": 30
+  },
+  "slide16x9": {
+    "widthPx": 1920,
+    "heightPx": 1080,
+    "widthIn": 13.333,
+    "heightIn": 7.5,
+    "safeMarginPx": 80,
+    "gridStepPx": 40,
+    "rulerHeightPx": 28,
+    "coverOrnamentDensity": "70-85%",
+    "bodyOrnamentDensity": "20-30%"
+  },
+  "video16x9": {
+    "widthPx": 1920,
+    "heightPx": 1080,
+    "fps": 30,
+    "easing": [0.22, 1.0, 0.36, 1.0],
+    "durationFastMs": 220,
+    "durationBaseMs": 320,
+    "durationRevealMs": 600
+  },
+  "assets": {
+    "wordmarkMasterSvg": "brand/masters/geneon-wordmark-master.svg",
+    "monogramMasterSvg": "brand/masters/geneon-monogram-g-master.svg",
+    "wordmarkPngInk": "brand/generated/png/geneon-wordmark-ink-1600w.png",
+    "wordmarkPngWhite": "brand/generated/png/geneon-wordmark-white-1600w.png",
+    "monogramPngInk": "brand/generated/png/geneon-monogram-g-ink-512.png",
+    "iconSpriteSvg": "brand/icons/geneon-icons-sprite.svg",
+    "photoProcessor": "scripts/prepare_brand_photo.py"
+  },
+  "prohibitions": {
+    "smithChart": false,
+    "serifFont": false,
+    "italicText": false,
+    "gradients": false,
+    "blurredShadow": false,
+    "roundedCards": false,
+    "stackedMonogramAndWordmark": false,
+    "whiteOnSkyText": false,
+    "rawColorPhoto": false
+  }
+}

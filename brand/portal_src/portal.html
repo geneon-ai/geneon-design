@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geneon ブランドガイド v{{VERSION}}</title>
+<meta name="description" content="Geneon のロゴ・色・書体・アイコン・写真処理を、媒体をまたいで同じ見た目にそろえるための公開ブランドガイド。">
+<meta name="theme-color" content="#38BDF8">
+<link rel="icon" type="image/svg+xml" href="{{FAVICON}}">
+<style>
+{{FONTS}}
+{{TOKENS_CSS}}
+{{CSS}}
+</style>
+</head>
+<body class="gn-root">
+<a class="skip gn-btn gn-btn-primary" href="#overview">本文へ移動</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+{{LOGO_SYMBOLS}}
+<pattern id="bp" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M20 0V80M40 0V80M60 0V80M0 20H80M0 40H80M0 60H80" stroke="#E0F2FE" stroke-opacity=".55"/><path d="M0 0V80M0 0H80" stroke="#FFF" stroke-width="2" stroke-opacity=".85"/></pattern>
+<pattern id="rl" width="80" height="32" patternUnits="userSpaceOnUse"><path d="M1 8V32M20 24V32M40 18V32M60 24V32" stroke="#0F172A" stroke-width="2"/></pattern>
+<pattern id="ht" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><rect width="16" height="16" fill="#FACC15"/><circle cx="8" cy="8" r="4" fill="#0F172A"/></pattern>
+<pattern id="dt" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="8" cy="8" r="5" fill="#0F172A"/></pattern>
+</defs>
+{{SPRITE_SYMBOLS}}
+</svg>
+
+<header class="topbar">
+  <a href="#overview" aria-label="Geneon ブランドガイドの先頭へ"><svg viewBox="0 0 763 166" aria-hidden="true"><use href="#wm"/></svg></a>
+  <button class="gn-btn gn-btn-sm gn-btn-secondary" id="menu" type="button" aria-expanded="false" aria-controls="side">目次</button>
+</header>
+<aside class="side" id="side" data-open="false">
+  <a class="side-logo" href="#overview" aria-label="Geneon ブランドガイドの先頭へ"><svg viewBox="0 0 763 166" aria-hidden="true"><use href="#wm"/></svg></a>
+  <nav aria-label="目次">{{NAV}}</nav>
+  <p class="side-ver">v{{VERSION}}<br>{{LOCKED}} 確定</p>
+</aside>
+<button class="scrim" id="scrim" type="button" aria-label="目次を閉じる" hidden></button>
+
+<main>
+<section class="hero gn-blueprint" id="overview" data-sec>
+  <svg class="ruler" aria-hidden="true"><rect width="100%" height="32" fill="url(#rl)"/></svg>
+  <div class="wrap">
+    <div class="hero-main">
+      <div class="hero-copy">
+        <svg class="hero-wm" viewBox="0 0 763 166" role="img" aria-label="Geneon"><use href="#wm"/></svg>
+        <h1>ブランドガイド</h1>
+        <p class="hero-lead">ロゴ・色・書体・アイコン・写真処理の決まりと、そのまま使える素材をまとめています。Web、スライド、ポスター、基板のどこでも同じ見た目になります。</p>
+        <div class="row">
+          <button class="gn-btn gn-btn-sm gn-btn-primary" type="button" data-copy-doc="brand.md"><svg class="ic" aria-hidden="true"><use href="#gn-icon-ui-spec"/></svg><span>brand.md をコピー</span></button>
+          <button class="gn-btn gn-btn-sm gn-btn-secondary" type="button" data-dl-doc="brand.md"><svg class="ic" aria-hidden="true"><use href="#gn-icon-ui-export"/></svg><span>brand.md を DL</span></button>
+          <button class="gn-btn gn-btn-sm gn-btn-secondary" type="button" data-dl-doc="DESIGN.md"><svg class="ic" aria-hidden="true"><use href="#gn-icon-ui-export"/></svg><span>DESIGN.md を DL</span></button>
+        </div>
+      </div>
+      <figure class="hero-topo gn-insulate">
+        <svg id="hero-topo" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="64×64 バイナリ銅箔トポロジの例"><rect width="64" height="64" fill="#0F172A"/><path fill="#FACC15"/></svg>
+      </figure>
+    </div>
+    <dl class="tb">
+      <div><dt>VERSION</dt><dd>v{{VERSION}} 確定</dd></div><div><dt>LOCKED</dt><dd>{{LOCKED}}</dd></div><div><dt>COPPER</dt><dd>64×64 Cu</dd></div><div><dt>DATA</dt><dd>SAMPLE SPEC</dd></div>
+    </dl>
+    <div>
+      <h2 class="vh">3 つのリポジトリの関係</h2>
+      <div class="repos">
+        <div class="repo ssot"><b>geneon-design</b><p class="small">唯一の正本（SSOT）。規則・トークン・ロゴ・アイコンを管理します。</p></div>
+        <svg class="repo-ar" viewBox="0 0 96 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100H40M40 48V152M40 48H76M40 152H76" fill="none" stroke="#0F172A" stroke-width="4"/><path d="M96 48L72 40V56ZM96 152L72 144V160Z" fill="#0F172A"/></svg>
+        <div class="repo-to">
+          <div class="repo"><b>geneon-web</b><p class="small">公開 LP。正本を一方向に参照します。</p></div>
+          <div class="repo"><b>geneon-studio</b><p class="small">スライド・ポスター・動画。正本を一方向に参照します。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="voice" data-sec><div class="wrap">
+  <header class="sh"><b>01</b><div><h2>方針とトーン</h2><p>何を掲げ、どんな言葉で伝えるか。ポスターの宣言と営業の説明では、言い方を分けます。</p></div></header>
+  <div class="core">{{CORE}}</div>
+  <h3 class="sub">視覚コンセプトの 3 本柱</h3>
+  <div class="grid c3">{{PILLARS}}</div>
+  <h3 class="sub">ポスターの宣言と、B2B 営業の使い分け</h3>
+  <div class="grid c2">
+    <div class="gn-frame"><div class="gn-frame-head"><span>ポスター・ブランド宣言</span></div><div class="gn-frame-body stack"><p class="heading-4">「電磁界設計から人間を排除する。」</p><p>思想を短く言い切ります。説明は添えません。</p></div></div>
+    <div class="gn-frame"><div class="gn-frame-head"><span>営業資料・LP 本文・商談</span></div><div class="gn-frame-body stack"><p class="heading-5">「熟練設計者が手作業の試行錯誤から解放され、システム構想と検証に集中できる」</p><p>相手の仕事がどう楽になるかを、敬体でていねいに伝えます。</p></div></div>
+  </div>
+  <div class="md mt">{{VOICE_RULES}}</div>
+  <h3 class="sub">書き方の対照表</h3>
+  {{VOICE_TABLE}}
+</div></section>
+
+<section class="sec alt" id="logo" data-sec><div class="wrap">
+  <header class="sh"><b>02</b><div><h2>ロゴ体系</h2><p>文字が置ける場所は <code>Geneon</code>、正方形の小さな枠だけ <code>G</code>。並べて使うことはありません。</p></div></header>
+  <div class="grid c2">
+    {{LAB_WM}}
+    {{LAB_G}}
+  </div>
+  <h3 class="sub">使ってはいけない形</h3>
+  <div class="grid c3">
+    <figure class="gn-verdict gn-verdict-ng"><div class="gn-verdict-stage"><div class="row" style="flex-wrap:nowrap;gap:8px"><svg width="56" height="56" viewBox="0 0 256 256" aria-hidden="true"><use href="#gm"/></svg><svg width="152" viewBox="0 0 763 166" aria-hidden="true"><use href="#wm"/></svg></div><svg class="gn-verdict-strike" aria-hidden="true"><line x1="0" y1="100%" x2="100%" y2="0"/></svg></div><figcaption class="gn-verdict-cap"><b>NG</b><span><code>G</code> と <code>Geneon</code> の二重表記</span></figcaption></figure>
+    <figure class="gn-verdict gn-verdict-ng"><div class="gn-verdict-stage" style="background:var(--gn-sky);color:var(--gn-white)"><svg class="ng-wm" viewBox="0 0 763 166" aria-hidden="true"><use href="#wm"/></svg><svg class="gn-verdict-strike" aria-hidden="true"><line x1="0" y1="100%" x2="100%" y2="0"/></svg></div><figcaption class="gn-verdict-cap"><b>NG</b><span>水色の上の白ロゴ（コントラスト 2.1:1）</span></figcaption></figure>
+    <figure class="gn-verdict gn-verdict-ng"><div class="gn-verdict-stage"><svg width="208" height="88" viewBox="0 0 763 166" preserveAspectRatio="none" aria-hidden="true"><use href="#wm"/></svg><svg class="gn-verdict-strike" aria-hidden="true"><line x1="0" y1="100%" x2="100%" y2="0"/></svg></div><figcaption class="gn-verdict-cap"><b>NG</b><span>縦横比の変更</span></figcaption></figure>
+  </div>
+  <h3 class="sub">運用ルール</h3>
+  <div class="md">{{LOGO_RULES}}</div>
+</div></section>
+
+<section class="sec" id="color" data-sec><div class="wrap">
+  <header class="sh"><b>03</b><div><h2>色トークン</h2><p>使うのは 4 色だけです。増やしたくなったら、色ではなく図形を足します。</p></div></header>
+  <h3 class="sub">ポスターとヒーローの目標面積比</h3>
+  <div class="ratio">{{RATIO}}</div>
+  <div class="doc-bar sub" style="margin-bottom:24px"><h3>スウォッチ</h3><div class="seg" role="tablist" aria-label="色トークンの層"><button class="gn-tab" role="tab" id="t-prim" aria-controls="p-prim" aria-selected="true">Primitive</button><button class="gn-tab" role="tab" id="t-sem" aria-controls="p-sem" aria-selected="false">Semantic</button></div></div>
+  <div class="sws" id="p-prim" role="tabpanel" aria-labelledby="t-prim">{{SW_PRIM}}</div>
+  <div class="sws" id="p-sem" role="tabpanel" aria-labelledby="t-sem" hidden>{{SW_SEM}}</div>
+  <h3 class="sub">WCAG 2.1 コントラスト</h3>
+  {{WCAG}}
+  <h3 class="sub">使わない色</h3>
+  <div class="grid c2">
+    <figure class="gn-verdict gn-verdict-ng"><div class="gn-verdict-stage" style="padding:0"><svg style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><rect width="50%" height="100%" fill="#1D4ED8"/><rect x="50%" width="50%" height="100%" fill="#1E40AF"/></svg><svg class="gn-verdict-strike" aria-hidden="true" style="stroke:#fff"><line x1="0" y1="100%" x2="100%" y2="0"/></svg></div><figcaption class="gn-verdict-cap"><b>NG</b><span>濃いコバルト青（<code>#1D4ED8</code> / <code>#1E40AF</code>）</span></figcaption></figure>
+    <figure class="gn-verdict gn-verdict-ng"><div class="gn-verdict-stage" style="padding:0"><svg style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><rect width="25%" height="100%" fill="#7C3AED"/><rect x="25%" width="25%" height="100%" fill="#9A4BE8"/><rect x="50%" width="25%" height="100%" fill="#B85CE2"/><rect x="75%" width="25%" height="100%" fill="#D66DDD"/></svg><svg class="gn-verdict-strike" aria-hidden="true" style="stroke:#fff"><line x1="0" y1="100%" x2="100%" y2="0"/></svg></div><figcaption class="gn-verdict-cap"><b>NG</b><span>紫・ネオン系の階調（見本はベタ塗りの段で表示）</span></figcaption></figure>
+  </div>
+  <div class="md mt">{{FORBIDDEN}}</div>
+</div></section>
+
+<section class="sec alt" id="type" data-sec><div class="wrap">
+  <header class="sh"><b>04</b><div><h2>書体・余白・UI 部品</h2><p>書体は 3 つ、余白は 13 段、角丸は 0px。Serif 体（明朝を含む）と斜体は使いません。</p></div></header>
+  <div class="grid c3">
+    <div class="face"><p style="font-family:var(--gn-font-sans)">電磁界 Aa</p><div><p class="body-1">IBM Plex Sans JP</p><p class="small">見出し・本文・UI。400 / 500 / 700</p></div></div>
+    <div class="face"><p style="font-family:var(--gn-font-display)">OPEN RF</p><div><p class="body-1">LINE Seed JP</p><p class="small">短い大見出しだけに使います。</p></div></div>
+    <div class="face"><p style="font-family:var(--gn-font-mono)">5.80 GHz</p><div><p class="body-1">IBM Plex Mono</p><p class="small">RF 数値・ボタン・バッジ・CLI。表示の値は SAMPLE DATA。</p></div></div>
+  </div>
+  <div class="md mt">{{TYPE_RULES}}</div>
+  <h3 class="sub">命名テキストスケール（実寸）</h3>
+  <div class="gn-frame"><div class="gn-frame-body">{{TYPE_SCALE}}</div></div>
+  <div class="grid c2">
+    <div><h3 class="sub">余白ラダー</h3><div class="lad">{{LADDER}}</div></div>
+    <div><h3 class="sub">角・枠線・影</h3><div class="geo"><div>border-radius<br>0px</div><div style="border-width:4px">border<br>4px solid ink</div><div style="box-shadow:var(--gn-shadow-sm)">shadow-sm<br>4px 4px 0</div><div style="box-shadow:var(--gn-shadow-md)">shadow-md<br>6px 6px 0</div><div style="box-shadow:var(--gn-shadow-lg)">shadow-lg<br>10px 10px 0</div><div style="background:var(--gn-ink);color:var(--gn-white);box-shadow:var(--gn-shadow-yel)">shadow-yel<br>6px 6px 0</div></div></div>
+  </div>
+  <h3 class="sub">操作の 6 状態</h3>
+  <div class="grid c75">
+    <div class="gn-frame"><div class="gn-frame-head"><span>ボタン</span><span>.gn-btn</span></div><div class="gn-frame-body states">
+      <div><button class="gn-btn gn-btn-primary" type="button">計算</button>既定</div>
+      <div><button class="gn-btn gn-btn-primary is-hover" type="button" tabindex="-1">計算</button>Hover</div>
+      <div><button class="gn-btn gn-btn-primary is-active" type="button" tabindex="-1">計算</button>Active</div>
+      <div><button class="gn-btn gn-btn-primary is-focus" type="button" tabindex="-1">計算</button>Focus</div>
+      <div><button class="gn-btn gn-btn-ink" type="button">書き出し</button>Ink</div>
+      <div><button class="gn-btn gn-btn-secondary" type="button" disabled>計算</button>無効</div>
+      <div style="grid-column:1/-1" class="row"><span class="gn-badge gn-badge-yellow">GERBER READY</span><span class="gn-badge gn-badge-ink">50Ω</span><span class="gn-badge gn-badge-white">REV.A</span><span class="gn-badge gn-badge-sky">SAMPLE DATA</span></div>
+    </div></div>
+    <div class="gn-frame"><div class="gn-frame-head"><span>Loading・Empty・Error を試す</span><span>SAMPLE DATA</span></div><div class="gn-frame-body">
+      <form id="demo" class="stack" novalidate>
+        <div class="gn-field"><label class="gn-label" for="demo-f">中心周波数（GHz）</label><input class="gn-input" id="demo-f" inputmode="decimal" value="5.80" aria-describedby="demo-h"><p class="gn-hint" id="demo-h">1〜40 の数値を入れてください。</p></div>
+        <div class="row"><button class="gn-btn gn-btn-primary" type="submit">計算する</button><button class="gn-btn gn-btn-secondary" type="reset">消去</button></div>
+        <div class="demo-out" id="demo-out" aria-live="polite"></div>
+      </form>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="configurator" data-sec><div class="wrap">
+  <header class="sh"><b>05</b><div><h2>実寸 RF Configurator</h2><p>条件を変えると、銅箔トポロジ・S11・ログ・スペックがその場で変わります。数値はすべて見本で、実際の計算結果ではありません。</p></div></header>
+  <div class="gn-frame"><div class="gn-frame-head"><span>RF DESIGN CONSOLE</span><span>SAMPLE SPEC</span></div><div class="gn-frame-body cfg">
+    <div class="cfg-ctl">
+      <div class="ctl"><span id="l-f">周波数</span><div class="seg" role="group" aria-labelledby="l-f" data-cfg="f"><button class="gn-tab" type="button" value="bpf" aria-pressed="false">2.45 GHz BPF</button><button class="gn-tab" type="button" value="patch" aria-pressed="true">5.80 GHz PATCH</button><button class="gn-tab" type="button" value="array" aria-pressed="false">28.0 GHz ARRAY</button></div></div>
+      <div class="ctl"><span id="l-s">ソルバ</span><div class="seg" role="group" aria-labelledby="l-s" data-cfg="s"><button class="gn-tab" type="button" value="mom" aria-pressed="true">2.5D MoM</button><button class="gn-tab" type="button" value="fdtd" aria-pressed="false">3D FDTD</button><button class="gn-tab" type="button" value="sur" aria-pressed="false">SURROGATE</button></div></div>
+      <div class="ctl"><span id="l-t">目標 S11</span><div class="seg" role="group" aria-labelledby="l-t" data-cfg="t"><button class="gn-tab" type="button" value="15" aria-pressed="false">-15 dB</button><button class="gn-tab" type="button" value="20" aria-pressed="true">-20 dB</button><button class="gn-tab" type="button" value="28" aria-pressed="false">-28 dB</button></div></div>
+    </div>
+    <div class="cfg-main">
+      <div class="stack">
+        <div class="scr"><p class="scr-h"><span>64×64 BINARY COPPER</span><span id="topo-n"></span></p><svg id="topo" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="64×64 銅箔トポロジ"><rect width="64" height="64" fill="#0F172A"/><path id="topo-p" fill="#FACC15"/><path id="topo-m" fill="none" stroke="#38BDF8" stroke-width=".25"/></svg></div>
+      </div>
+      <div class="stack">
+        <div class="scr"><p class="scr-h"><span>S11 [dB]</span><span id="s11-n"></span></p><svg id="s11" role="img" aria-label="S11 共振曲線"></svg></div>
+        <dl class="specs" id="specs" aria-live="polite"></dl>
+      </div>
+    </div>
+    <div class="gn-code" style="box-shadow:none"><div class="gn-code-head"><span>CLI LOG</span><span style="padding-right:16px">SAMPLE DATA</span></div><pre id="cli" tabindex="0" aria-label="CLI 出力ログの例"></pre></div>
+  </div></div>
+  <h3 class="sub">今の画面幅での実寸トークン</h3>
+  <div class="gn-table-wrap"><table class="gn-table"><thead><tr><th>項目</th><th>このページの実測値</th></tr></thead><tbody id="live"></tbody></table></div>
+</div></section>
+
+<section class="sec gn-on-ink" id="maximalism" data-sec><div class="wrap">
+  <header class="sh"><b>06</b><div><h2>万博 7 原則と吹き出し</h2><p>要素はいくら積んでもかまいません。濁らせないための条件が 7 つあります。</p></div></header>
+  <h3 class="sub">密度を切り替えて確かめる</h3>
+  <div class="doc-bar"><div class="seg" role="group" aria-label="装飾密度" id="dens" style="border-color:var(--gn-white)"><button class="gn-tab" type="button" value="25" aria-pressed="false">25% 本文・SaaS UI</button><button class="gn-tab" type="button" value="70" aria-pressed="false">70% LP ヒーロー・Canva 表紙</button><button class="gn-tab" type="button" value="95" aria-pressed="true">95% フル万博ポスター</button></div><div class="lv" id="lv" aria-live="polite"></div></div>
+  <div class="stage" id="stage" data-d="95">
+    <div class="lyr gn-blueprint d70" aria-hidden="true"></div>
+    <svg class="lyr d70" viewBox="0 0 1160 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" shape-rendering="crispEdges" id="st-cu"></svg>
+    <svg class="lyr d95" viewBox="0 0 1160 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="cpa"><path d="M-40 420L560 74V-60H-40Z"/></clipPath><clipPath id="cpb"><path d="M1200 220L600 566V700H1200Z"/></clipPath></defs><image data-ph="t1_trace" x="-40" y="-60" width="640" height="480" preserveAspectRatio="xMidYMid slice" clip-path="url(#cpa)"/><image data-ph="t2_pcb" x="580" y="220" width="620" height="480" preserveAspectRatio="xMidYMid slice" clip-path="url(#cpb)"/><g transform="rotate(-30 580 320)"><rect x="-300" y="216" width="1760" height="40" fill="url(#ht)" stroke="#0F172A" stroke-width="4"/><rect x="-300" y="384" width="1760" height="40" fill="url(#ht)" stroke="#0F172A" stroke-width="4"/></g></svg>
+    <svg class="ruler" aria-hidden="true"><rect width="100%" height="32" fill="url(#rl)"/></svg>
+    <div class="gn-swarm-field d95" aria-hidden="true" id="sw95"></div>
+    <div class="gn-swarm-field d70" aria-hidden="true" id="sw70"></div>
+    <div class="front gn-insulate" id="front"><div class="front-in">
+      <svg class="front-wm" viewBox="0 0 763 166" role="img" aria-label="Geneon"><use href="#wm"/></svg>
+      <p class="front-h"><span>電磁界設計から</span><span>人間を排除する。</span></p>
+      <p>条件を入れると、数秒で 64×64 銅箔トポロジと S11 を出力します。</p>
+      <div class="row"><span class="gn-badge gn-badge-yellow">S11 -28.4 dB</span><span class="gn-badge gn-badge-white">5.80 GHz</span><span class="gn-badge gn-badge-sky">SAMPLE DATA</span></div>
+    </div></div>
+  </div>
+  <h3 class="sub">7 原則</h3>
+  <div class="laws">{{LAWS}}</div>
+  <h3 class="sub">5 層 Z-Order</h3>
+  <div class="grid c57"><div class="zfig">{{ZFIG}}</div>{{LAYERS}}</div>
+  <h3 class="sub">パーツカタログ</h3>
+  <div class="parts">{{PARTS}}</div>
+</div></section>
+
+<section class="sec" id="photo" data-sec><div class="wrap">
+  <header class="sh"><b>07</b><div><h2>写真 T1 / T2</h2><p>写真は必ず焼き込んでから置きます。生カラーの直貼りと CSS フィルタでの代用はしません。</p></div></header>
+  <div class="grid c4">
+    <figure class="shot"><img id="ph-raw_trace" src="{{PH_RAW}}" width="480" height="360" alt="処理前の生カラー基板写真"><figcaption><span class="ng">NG</span><b>生カラー</b>raw_trace.jpg をそのまま置いた状態。</figcaption></figure>
+    <figure class="shot"><img id="ph-t1_trace" src="{{PH_T1T}}" width="640" height="480" alt="墨・水色・白の 3 値にした基板写真"><figcaption><span class="ok">T1</span><b>建築デュオトーン（基板）</b>しきい値 [66, 218]。</figcaption></figure>
+    <figure class="shot"><img id="ph-t1_scope" src="{{PH_T1S}}" width="640" height="480" alt="墨・水色・白の 3 値にした計測器写真"><figcaption><span class="ok">T1</span><b>建築デュオトーン（計測器）</b>しきい値 [92, 218]。</figcaption></figure>
+    <figure class="shot"><img id="ph-t2_pcb" src="{{PH_T2}}" width="640" height="480" alt="45° 網点と墨の輪郭で処理した基板写真"><figcaption><span class="ok">T2</span><b>45° ハーフトーン＋墨輪郭</b>斜めコマと表紙に使います。</figcaption></figure>
+  </div>
+  <h3 class="sub">焼き込みコマンド</h3>
+  <div class="gn-code"><div class="gn-code-head"><span>prepare_brand_photo.py</span><button class="gn-code-copy" type="button" data-copy-el="cmd">コピー</button></div><pre tabindex="0" aria-label="焼き込みコマンド"><code id="cmd">{{PHOTO_CMD}}</code></pre></div>
+  <div class="mt">{{PHOTO_TABLE}}</div>
+  <div class="md mt">{{PHOTO_RULES}}</div>
+  <h3 class="sub">主役にする電磁界ビジュアル 4 種</h3>
+  <div class="grid c4">
+    <div class="em4"><svg id="em-topo" viewBox="0 0 64 64" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FACC15"/></svg><p>① 64×64 バイナリ銅箔 RF トポロジ</p></div>
+    <div class="em4"><svg viewBox="0 0 320 160" aria-hidden="true"><path d="M24 16V136H304" fill="none" stroke="#fff" stroke-width="3"/><path d="M24 36H120C150 36 156 60 164 124C172 60 178 36 208 36H304" fill="none" stroke="#38BDF8" stroke-width="5"/><path d="M152 90C158 104 161 112 164 124C167 112 170 104 176 90" fill="none" stroke="#FACC15" stroke-width="8"/></svg><p>② S11 共振曲線</p></div>
+    <div class="em4"><svg id="em-fdtd" viewBox="0 0 64 32" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true"></svg><p>③ 量子化 2D FDTD 波面 <code>|E(x,y)|</code></p></div>
+    <div class="em4"><svg class="emi" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image data-ph="t1_trace" width="320" height="240" y="-40"/></svg><p>④ T1 / T2 処理済みの実機写真</p></div>
+  </div>
+  <div class="md mt">{{EM_RULES}}</div>
+</div></section>
+
+<section class="sec alt" id="media" data-sec><div class="wrap">
+  <header class="sh"><b>08</b><div><h2>媒体 4 軸</h2><p>同じ部品を、媒体ごとに決めた密度で組みます。</p></div></header>
+  <div class="seg" role="tablist" aria-label="媒体">{{MEDIA_TABS}}</div>
+  {{MEDIA_PANELS}}
+</div></section>
+
+<section class="sec" id="icons" data-sec><div class="wrap">
+  <header class="sh"><b>09</b><div><h2>アイコン 18 点</h2><p>24px の整数グリッド、線幅 2px、角は直角かロゴと同じ 18.5°。タイルを押すと SVG コードをコピーします。</p></div></header>
+  <div class="cfg-ctl">
+    <div class="ctl"><span id="l-ic">分類</span><div class="seg" role="group" aria-labelledby="l-ic" data-ic="cat"><button class="gn-tab" type="button" value="all" aria-pressed="true">すべて (18)</button><button class="gn-tab" type="button" value="em" aria-pressed="false">EM・ソルバ (6)</button><button class="gn-tab" type="button" value="pcb" aria-pressed="false">基板・出力 (6)</button><button class="gn-tab" type="button" value="ui" aria-pressed="false">B2B・操作 (6)</button></div></div>
+    <div class="ctl"><span id="l-is">サイズ</span><div class="seg" role="group" aria-labelledby="l-is" data-ic="size"><button class="gn-tab" type="button" value="16" aria-pressed="false">16px</button><button class="gn-tab" type="button" value="24" aria-pressed="false">24px</button><button class="gn-tab" type="button" value="32" aria-pressed="true">32px</button></div></div>
+    <div class="ctl"><span id="l-co">色と面</span><div class="seg" role="group" aria-labelledby="l-co" data-ic="col"><button class="gn-tab" type="button" value="white" aria-pressed="true">墨（白地）</button><button class="gn-tab" type="button" value="sky" aria-pressed="false">墨（水色地）</button><button class="gn-tab" type="button" value="ink" aria-pressed="false">黄（墨地）</button></div></div>
+  </div>
+  <div class="tiles" id="tiles" data-c="white" style="--is:32px">{{TILES}}</div>
+  <div class="row mt"><button class="gn-btn gn-btn-primary" type="button" id="dl-sprite"><svg class="ic" aria-hidden="true"><use href="#gn-icon-ui-export"/></svg><span>全 18 点 sprite.svg をダウンロード</span></button></div>
+</div></section>
+
+<section class="sec alt" id="docs" data-sec><div class="wrap">
+  <header class="sh"><b>10</b><div><h2>正本文書</h2><p>このページの文言は、ビルド時に次の 2 つのファイルから読み込んでいます。迷ったらこちらが正です。</p></div></header>
+  <div class="doc-bar"><div class="seg" role="tablist" aria-label="正本文書"><button class="gn-tab" role="tab" id="t-d1" aria-controls="p-d1" aria-selected="true">brand.md</button><button class="gn-tab" role="tab" id="t-d2" aria-controls="p-d2" aria-selected="false">DESIGN.md</button></div></div>
+  {{DOC_PANELS}}
+</div></section>
+<footer class="foot"><div class="wrap"><svg viewBox="0 0 763 166" role="img" aria-label="Geneon"><use href="#wm"/></svg><p class="small">ブランドガイド v{{VERSION}}</p></div></footer>
+</main>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+{{JS}}
+</script>
+</body>
+</html>

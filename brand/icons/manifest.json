@@ -1,0 +1,151 @@
+{
+  "version": "1.0.0",
+  "grid": 24,
+  "strokeWidth": 2,
+  "icons": [
+    {
+      "name": "em-patch",
+      "category": "em",
+      "categoryLabel": "EM・ソルバ",
+      "jpLabel": "パッチアンテナ",
+      "enLabel": "Patch antenna",
+      "description": "角を 18.5° で落とした矩形パッチと、切り込みへ入る給電線、給電スタブ。"
+    },
+    {
+      "name": "em-meander",
+      "category": "em",
+      "categoryLabel": "EM・ソルバ",
+      "jpLabel": "メアンダ線路",
+      "enLabel": "Meander line",
+      "description": "折り返しを +18.5° で尖らせた遅延線路。"
+    },
+    {
+      "name": "em-s11",
+      "category": "em",
+      "categoryLabel": "EM・ソルバ",
+      "jpLabel": "S11 共振",
+      "enLabel": "S11 resonance",
+      "description": "直交軸の上の鋭い共振ディップと基準線。"
+    },
+    {
+      "name": "em-wave",
+      "category": "em",
+      "categoryLabel": "EM・ソルバ",
+      "jpLabel": "電磁波の伝播",
+      "enLabel": "Wave propagation",
+      "description": "線状の波源から段階的に進む、量子化した波面。"
+    },
+    {
+      "name": "em-grid64",
+      "category": "em",
+      "categoryLabel": "EM・ソルバ",
+      "jpLabel": "64×64 銅箔トポロジ",
+      "enLabel": "64×64 copper grid",
+      "description": "バイナリ銅箔を縮約した非対称ピクセル格子。"
+    },
+    {
+      "name": "em-port50",
+      "category": "em",
+      "categoryLabel": "EM・ソルバ",
+      "jpLabel": "50Ω 給電ポート",
+      "enLabel": "50Ω port",
+      "description": "同軸の外導体と芯線、外へ出る給電線。"
+    },
+    {
+      "name": "pcb-gerber",
+      "category": "pcb",
+      "categoryLabel": "基板・出力",
+      "jpLabel": "ガーバー出力",
+      "enLabel": "Gerber file",
+      "description": "右上を 18.5° で落とした製図シートと、表題欄、配線パターン。"
+    },
+    {
+      "name": "pcb-via",
+      "category": "pcb",
+      "categoryLabel": "基板・出力",
+      "jpLabel": "貫通ビア配列",
+      "enLabel": "Via array",
+      "description": "角ランドの中央に穴が開いた 3×3 のビア配列と、隣へつながる配線。"
+    },
+    {
+      "name": "pcb-layer",
+      "category": "pcb",
+      "categoryLabel": "基板・出力",
+      "jpLabel": "3 層スタック",
+      "enLabel": "3-layer stack",
+      "description": "銅箔・誘電体・地板の 3 層を、18.5° の斜め投影で重ねて表す。"
+    },
+    {
+      "name": "pcb-silk",
+      "category": "pcb",
+      "categoryLabel": "基板・出力",
+      "jpLabel": "シルク印刷",
+      "enLabel": "Silkscreen mark",
+      "description": "レジストレーション十字と部品枠、1 番ピン印。"
+    },
+    {
+      "name": "pcb-sma",
+      "category": "pcb",
+      "categoryLabel": "基板・出力",
+      "jpLabel": "SMA コネクタ",
+      "enLabel": "SMA edge connector",
+      "description": "基板端のフランジ、胴、中心ピン。"
+    },
+    {
+      "name": "pcb-verify",
+      "category": "pcb",
+      "categoryLabel": "基板・出力",
+      "jpLabel": "実測一致",
+      "enLabel": "Measured match",
+      "description": "計測波形の枠と、長辺が +18.5° のチェック。"
+    },
+    {
+      "name": "ui-generate",
+      "category": "ui",
+      "categoryLabel": "B2B・操作",
+      "jpLabel": "逆設計の自動生成",
+      "enLabel": "Generate",
+      "description": "核のピクセルから直交方向へ放射する、先端 18.5° のスパーク。"
+    },
+    {
+      "name": "ui-speed",
+      "category": "ui",
+      "categoryLabel": "B2B・操作",
+      "jpLabel": "高速収束",
+      "enLabel": "Fast convergence",
+      "description": "段差を上がって抜ける、先端 18.5° の前進ベクトル。"
+    },
+    {
+      "name": "ui-spec",
+      "category": "ui",
+      "categoryLabel": "B2B・操作",
+      "jpLabel": "仕様ロック",
+      "enLabel": "Spec lock",
+      "description": "固定パラメータの枠とロックピン。"
+    },
+    {
+      "name": "ui-export",
+      "category": "ui",
+      "categoryLabel": "B2B・操作",
+      "jpLabel": "書き出し",
+      "enLabel": "Export",
+      "description": "枠の外へ抜ける、先端 18.5° の出力矢印。"
+    },
+    {
+      "name": "ui-cli",
+      "category": "ui",
+      "categoryLabel": "B2B・操作",
+      "jpLabel": "CLI 実行",
+      "enLabel": "Run in CLI",
+      "description": "角張った端末枠とプロンプト記号。"
+    },
+    {
+      "name": "ui-demo",
+      "category": "ui",
+      "categoryLabel": "B2B・操作",
+      "jpLabel": "技術デモ予約",
+      "enLabel": "Book a demo",
+      "description": "日程グリッドと、選んだ時間枠。"
+    }
+  ]
+}

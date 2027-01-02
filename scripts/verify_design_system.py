@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated SSOT verifier for standalone geneon-design repo (v1.0.0)."""
+"""Automated SSOT verifier for standalone geneon-design repo (v1.2.0)."""
 import argparse
 import hashlib
 import json
@@ -64,12 +64,14 @@ def main() -> int:
         if media["colors"].get(key) != hx:
             errs.append(f"media-tokens.json color mismatch for {key} ({hx})")
 
+    sky_hex = tokens["color"]["brand"]["sky"]["$value"]
+    yel_hex = tokens["color"]["brand"]["yellow"]["$value"]
     wcag_expected = {
         "inkOnWhite": contrast("#0F172A", "#FFFFFF"),
-        "inkOnSky": contrast("#0F172A", "#38BDF8"),
-        "inkOnYellow": contrast("#0F172A", "#FACC15"),
+        "inkOnSky": contrast("#0F172A", sky_hex),
+        "inkOnYellow": contrast("#0F172A", yel_hex),
         "whiteOnInk": contrast("#FFFFFF", "#0F172A"),
-        "whiteOnSky_FORBIDDEN": contrast("#FFFFFF", "#38BDF8"),
+        "whiteOnSky_FORBIDDEN": contrast("#FFFFFF", sky_hex),
     }
     for k, val in wcag_expected.items():
         if tokens["color"]["wcagContrast"].get(k) != val:

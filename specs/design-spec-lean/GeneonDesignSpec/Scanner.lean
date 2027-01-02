@@ -4,7 +4,7 @@
   Deterministic multi-repo scanner that walks any checked-out repository
   (geneon-design, geneon-web, geneon-studio, or third-party app repos)
   and reports exact file:line violations against the Geneon Design System
-  v1.0.0 formal axioms.
+  v1.2.0 formal axioms.
 -/
 import GeneonDesignSpec.Axioms
 
@@ -148,10 +148,10 @@ def isDefaultEasingLine (line : String) : Bool :=
 /-- Check if a consumer file drifts core --gn-* brand hex tokens. -/
 def checkTokenDrift (line : String) : Option String :=
   let pairs : List (String × String) :=
-    [ ("--gn-sky:", "#38bdf8")
+    [ ("--gn-sky:", "#72b8d8")
     , ("--gn-ink:", "#0f172a")
     , ("--gn-white:", "#ffffff")
-    , ("--gn-yellow:", "#facc15")
+    , ("--gn-yellow:", "#e2b535")
     ]
   pairs.findSome? fun (tok, expected) =>
     match cssPropValue line tok with

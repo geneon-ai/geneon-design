@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Geneon ブランドガイド v{{VERSION}}</title>
 <meta name="description" content="Geneon のロゴ・色・書体・アイコン・写真処理を、媒体をまたいで同じ見た目にそろえるための公開ブランドガイド。">
-<meta name="theme-color" content="#38BDF8">
+<meta name="theme-color" content="#72B8D8">
 <link rel="icon" type="image/svg+xml" href="{{FAVICON}}">
 <style>
 {{FONTS}}
@@ -18,9 +18,9 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
 {{LOGO_SYMBOLS}}
-<pattern id="bp" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M20 0V80M40 0V80M60 0V80M0 20H80M0 40H80M0 60H80" stroke="#E0F2FE" stroke-opacity=".55"/><path d="M0 0V80M0 0H80" stroke="#FFF" stroke-width="2" stroke-opacity=".85"/></pattern>
+<pattern id="bp" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M20 0V80M40 0V80M60 0V80M0 20H80M0 40H80M0 60H80" stroke="#FFF" stroke-opacity=".22"/><path d="M0 0V80M0 0H80" stroke="#FFF" stroke-width="1.5" stroke-opacity=".44"/></pattern>
 <pattern id="rl" width="80" height="32" patternUnits="userSpaceOnUse"><path d="M1 8V32M20 24V32M40 18V32M60 24V32" stroke="#0F172A" stroke-width="2"/></pattern>
-<pattern id="ht" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><rect width="16" height="16" fill="#FACC15"/><circle cx="8" cy="8" r="4" fill="#0F172A"/></pattern>
+<pattern id="ht" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><rect width="16" height="16" fill="#E2B535"/><circle cx="8" cy="8" r="4" fill="#0F172A"/></pattern>
 <pattern id="dt" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="8" cy="8" r="5" fill="#0F172A"/></pattern>
 </defs>
 {{SPRITE_SYMBOLS}}
@@ -53,7 +53,7 @@
         </div>
       </div>
       <figure class="hero-topo gn-insulate">
-        <svg id="hero-topo" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="64×64 バイナリ銅箔トポロジの例"><rect width="64" height="64" fill="#0F172A"/><path fill="#FACC15"/></svg>
+        <svg id="hero-topo" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="64×64 バイナリ銅箔トポロジの例"><rect width="64" height="64" fill="#0F172A"/><path fill="#E2B535"/></svg>
       </figure>
     </div>
     <dl class="tb">
@@ -98,7 +98,7 @@
   <h3 class="sub">使ってはいけない形</h3>
   <div class="grid c3">
     <figure class="gn-verdict gn-verdict-ng"><div class="gn-verdict-stage"><div class="row" style="flex-wrap:nowrap;gap:8px"><svg width="56" height="56" viewBox="0 0 256 256" aria-hidden="true"><use href="#gm"/></svg><svg width="152" viewBox="0 0 763 166" aria-hidden="true"><use href="#wm"/></svg></div><svg class="gn-verdict-strike" aria-hidden="true"><line x1="0" y1="100%" x2="100%" y2="0"/></svg></div><figcaption class="gn-verdict-cap"><b>NG</b><span><code>G</code> と <code>Geneon</code> の二重表記</span></figcaption></figure>
-    <figure class="gn-verdict gn-verdict-ng"><div class="gn-verdict-stage" style="background:var(--gn-sky);color:var(--gn-white)"><svg class="ng-wm" viewBox="0 0 763 166" aria-hidden="true"><use href="#wm"/></svg><svg class="gn-verdict-strike" aria-hidden="true"><line x1="0" y1="100%" x2="100%" y2="0"/></svg></div><figcaption class="gn-verdict-cap"><b>NG</b><span>水色の上の白ロゴ（コントラスト 2.1:1）</span></figcaption></figure>
+    <figure class="gn-verdict gn-verdict-ng"><div class="gn-verdict-stage" style="background:var(--gn-sky);color:var(--gn-white)"><svg class="ng-wm" viewBox="0 0 763 166" aria-hidden="true"><use href="#wm"/></svg><svg class="gn-verdict-strike" aria-hidden="true"><line x1="0" y1="100%" x2="100%" y2="0"/></svg></div><figcaption class="gn-verdict-cap"><b>NG</b><span>水色の上の白ロゴ（コントラスト 2.2:1）</span></figcaption></figure>
     <figure class="gn-verdict gn-verdict-ng"><div class="gn-verdict-stage"><svg width="208" height="88" viewBox="0 0 763 166" preserveAspectRatio="none" aria-hidden="true"><use href="#wm"/></svg><svg class="gn-verdict-strike" aria-hidden="true"><line x1="0" y1="100%" x2="100%" y2="0"/></svg></div><figcaption class="gn-verdict-cap"><b>NG</b><span>縦横比の変更</span></figcaption></figure>
   </div>
   <h3 class="sub">運用ルール</h3>
@@ -134,7 +134,7 @@
   <div class="gn-frame"><div class="gn-frame-body">{{TYPE_SCALE}}</div></div>
   <div class="grid c2">
     <div><h3 class="sub">余白ラダー</h3><div class="lad">{{LADDER}}</div></div>
-    <div><h3 class="sub">角・枠線・影</h3><div class="geo"><div>border-radius<br>0px</div><div style="border-width:4px">border<br>4px solid ink</div><div style="box-shadow:var(--gn-shadow-sm)">shadow-sm<br>4px 4px 0</div><div style="box-shadow:var(--gn-shadow-md)">shadow-md<br>6px 6px 0</div><div style="box-shadow:var(--gn-shadow-lg)">shadow-lg<br>10px 10px 0</div><div style="background:var(--gn-ink);color:var(--gn-white);box-shadow:var(--gn-shadow-yel)">shadow-yel<br>6px 6px 0</div></div></div>
+    <div><h3 class="sub">角・枠線・影</h3><div class="geo"><div>border-radius<br>0px</div><div style="border-width:2px">border<br>2px solid ink</div><div style="box-shadow:var(--gn-shadow-sm)">shadow-sm<br>3px 3px 0</div><div style="box-shadow:var(--gn-shadow-md)">shadow-md<br>4px 4px 0</div><div style="box-shadow:var(--gn-shadow-lg)">shadow-lg<br>6px 6px 0</div><div style="background:var(--gn-ink);color:var(--gn-white);box-shadow:var(--gn-shadow-yel)">shadow-yel<br>4px 4px 0</div></div></div>
   </div>
   <h3 class="sub">今の画面幅での実寸トークン</h3>
   <div class="gn-table-wrap"><table class="gn-table"><thead><tr><th>項目</th><th>このページの実測値</th></tr></thead><tbody id="live"></tbody></table></div>
@@ -217,8 +217,8 @@
   <div class="md mt">{{PHOTO_RULES}}</div>
   <h3 class="sub">主役にする電磁界ビジュアル 4 種</h3>
   <div class="grid c4">
-    <div class="em4"><svg id="em-topo" viewBox="0 0 64 64" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FACC15"/></svg><p>① 64×64 バイナリ銅箔 RF トポロジ</p></div>
-    <div class="em4"><svg viewBox="0 0 320 160" aria-hidden="true"><path d="M24 16V136H304" fill="none" stroke="#fff" stroke-width="3"/><path d="M24 36H120C150 36 156 60 164 124C172 60 178 36 208 36H304" fill="none" stroke="#38BDF8" stroke-width="5"/><path d="M152 90C158 104 161 112 164 124C167 112 170 104 176 90" fill="none" stroke="#FACC15" stroke-width="8"/></svg><p>② S11 共振曲線</p></div>
+    <div class="em4"><svg id="em-topo" viewBox="0 0 64 64" shape-rendering="crispEdges" aria-hidden="true"><path fill="#E2B535"/></svg><p>① 64×64 バイナリ銅箔 RF トポロジ</p></div>
+    <div class="em4"><svg viewBox="0 0 320 160" aria-hidden="true"><path d="M24 16V136H304" fill="none" stroke="#fff" stroke-width="3"/><path d="M24 36H120C150 36 156 60 164 124C172 60 178 36 208 36H304" fill="none" stroke="#72B8D8" stroke-width="5"/><path d="M152 90C158 104 161 112 164 124C167 112 170 104 176 90" fill="none" stroke="#E2B535" stroke-width="8"/></svg><p>② S11 共振曲線</p></div>
     <div class="em4"><svg id="em-fdtd" viewBox="0 0 64 32" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true"></svg><p>③ 量子化 2D FDTD 波面 <code>|E(x,y)|</code></p></div>
     <div class="em4"><svg class="emi" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image data-ph="t1_trace" width="320" height="240" y="-40"/></svg><p>④ T1 / T2 処理済みの実機写真</p></div>
   </div>

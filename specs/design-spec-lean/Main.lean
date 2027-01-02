@@ -53,7 +53,7 @@ private def violationToJson (v : Violation) : Lean.Json :=
 
 private def printHumanReport (repoPath : String) (fileCount : Nat) (vs : List Violation) : IO Unit := do
   IO.println s!"============================================================"
-  IO.println s!" Geneon Design System v1.1.0 — Lean 4 違反チェッカー"
+  IO.println s!" Geneon Design System v1.2.0 — Lean 4 違反チェッカー"
   IO.println s!" Target : {repoPath}"
   IO.println s!" Scanned: {fileCount} files | Axioms: {allRules.length} | Violations: {vs.length}"
   IO.println s!"============================================================"

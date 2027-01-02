@@ -61,7 +61,7 @@ def interact(g, w):
         lab.locator(f"[data-g=bg] [value={bg}]").click()
         ok(T + f"ロゴ背景 {bg}", col() == want)
         if bg == "sky":
-            ok(T + "水色で墨に固定し 2.1:1 を表示", "2.1:1" in lab.locator(".lab-note").inner_text())
+            ok(T + "水色で墨に固定し 2.2:1 を表示", "2.2:1" in lab.locator(".lab-note").inner_text())
     for s in (88, 120, 180, 260):
         lab.locator(f"[data-g=w] [value='{s}']").click()
         ok(T + f"ワードマーク実寸 {s}px", abs(lab.locator(".mark").bounding_box()["width"] - s) < .6)
@@ -80,7 +80,7 @@ def interact(g, w):
     # 色
     g.click("#t-sem"); ok(T + "Semantic タブ", g.locator("#p-sem").is_visible() and not g.locator("#p-prim").is_visible())
     g.click("#t-prim"); ok(T + "Primitive タブ", g.locator("#p-prim").is_visible())
-    for i, want in ((0, "#38BDF8"), (1, "var(--gn-sky)")):
+    for i, want in ((0, "#72B8D8"), (1, "var(--gn-sky)")):
         g.locator("#p-prim .swt").first.locator("button").nth(i).click(); g.wait_for_timeout(80)
         ok(T + f"色コピー {want}", clip() == want)
     # 6 状態
@@ -103,7 +103,7 @@ def interact(g, w):
     g.hover("#con-run"); g.wait_for_timeout(200)
     flat = g.evaluate("[...document.querySelectorAll('#con, #con *')].every(e => { const c = getComputedStyle(e); return c.borderTopLeftRadius === '0px' && c.boxShadow === 'none'; })")
     ok(T + "コンソール: 1px 枠・影なし・0px 角・ホバー移動なし・32px", flat and st("#con", "borderTopWidth") == "1px" and st("#con-run", "transform") == "none" and g.locator("#con-run").bounding_box()["height"] == 32 and g.locator("#con .gn-tab").first.bounding_box()["height"] == 28, str(g.locator("#con .gn-tab").first.bounding_box()["height"]))
-    ok(T + "Dark の地と 4 系列の色", st("#con .gn-pane", "backgroundColor") == "rgb(15, 23, 42)" and [st(f"#s11 .tr-{k}", "stroke") for k in ("s11", "s21", "target", "meas")] == ["rgb(56, 189, 248)", "rgb(52, 211, 153)", "rgb(250, 204, 21)", "rgb(248, 250, 252)"])
+    ok(T + "Dark の地と 4 系列の色", st("#con .gn-pane", "backgroundColor") == "rgb(15, 23, 42)" and [st(f"#s11 .tr-{k}", "stroke") for k in ("s11", "s21", "target", "meas")] == ["rgb(114, 184, 216)", "rgb(52, 211, 153)", "rgb(226, 181, 53)", "rgb(248, 250, 252)"])
     g.locator("#s11").scroll_into_view_if_needed(); a = g.locator("#read").inner_text(); bx = g.locator("#s11").bounding_box(); g.mouse.move(bx["x"] + bx["width"] * .3, bx["y"] + 60); b1 = g.locator("#read").inner_text()
     g.focus("#s11"); g.keyboard.press("ArrowRight"); ok(T + "カーソル読取(指す・矢印キー)", a != b1 != g.locator("#read").inner_text() and "GHz" in b1)
     a = g.locator("#topo-r").inner_text(); g.focus("#topo"); g.keyboard.press("ArrowUp"); g.keyboard.press("ArrowLeft"); ok(T + "銅箔の座標読取", a != g.locator("#topo-r").inner_text() and "mm" in a)
@@ -121,7 +121,7 @@ def interact(g, w):
     ok(T + "T2 は長辺 480px 以上", g.locator("#ph-t2_pcb").bounding_box()["width"] >= 480)
     if w == 390: ok(T + "縦の依存矢印", g.locator(".repo-dn svg:visible").count() == 2)
     live = g.locator("#live").inner_text()
-    ok(T + "実寸トークン表", f"{w}px" in live and "10px 10px 0px" in live)
+    ok(T + "実寸トークン表", f"{w}px" in live and "6px 6px 0px" in live)
     # 万博
     box = lambda: g.locator("#front").evaluate("e => [e.offsetLeft,e.offsetTop,e.offsetWidth,e.offsetHeight].join()")
     vis = lambda: g.evaluate("['#st-cu','#sw70','#sw95'].map(s => getComputedStyle(document.querySelector(s)).visibility === 'visible')")
@@ -145,7 +145,7 @@ def interact(g, w):
         g.click(f"[data-ic=cat] [value={v}]"); ok(T + f"アイコン分類 {v}", g.locator(".tile:visible").count() == n)
     for s in (16, 24, 32):
         g.click(f"[data-ic=size] [value='{s}']"); ok(T + f"アイコン {s}px", g.locator(".tile-i svg").first.bounding_box()["width"] == s)
-    for c, want in (("sky", "rgb(56, 189, 248)"), ("ink", "rgb(15, 23, 42)"), ("white", "rgb(255, 255, 255)")):
+    for c, want in (("sky", "rgb(114, 184, 216)"), ("ink", "rgb(15, 23, 42)"), ("white", "rgb(255, 255, 255)")):
         g.click(f"[data-ic=col] [value={c}]"); ok(T + f"アイコン面 {c}", g.locator(".tile-i").first.evaluate("e => getComputedStyle(e).backgroundColor") == want)
     bad = []
     for n in [i["name"] for i in json.loads((REPO / "brand/icons/manifest.json").read_text())["icons"]]:

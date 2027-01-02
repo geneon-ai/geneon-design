@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Geneon Design System v1.1.1 — Canonical CSS Tokens & Primitives
+   Geneon Design System v1.2.0 — Canonical CSS Tokens & Primitives
    Single Source of Truth: brand.md, DESIGN.md & tokens/tokens.json
 
    1. :root                                         Primitive (shared by both surfaces)
@@ -11,15 +11,15 @@
 
 :root {
   /* Brand Colors */
-  --gn-sky: #38BDF8;
-  --gn-sky-tint: #E0F2FE;
-  --gn-sky-hover: #0EA5E9;
+  --gn-sky: #72B8D8;
+  --gn-sky-tint: #EBF4F9;
+  --gn-sky-hover: #5AA4C6;
   --gn-ink: #0F172A;
   --gn-ink-muted: #334155;
   --gn-white: #FFFFFF;
   --gn-surface-subtle: #F8FAFC;
-  --gn-yellow: #FACC15;
-  --gn-yellow-hover: #EAB308;
+  --gn-yellow: #E2B535;
+  --gn-yellow-hover: #CFA020;
 
   /* Semantic Colors */
   --gn-success: #059669;
@@ -31,7 +31,7 @@
   /* Typography */
   --gn-font-sans: 'IBM Plex Sans JP', 'Noto Sans JP', sans-serif;
   --gn-font-display: 'LINE Seed JP', 'IBM Plex Sans JP', sans-serif;
-  --gn-font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+  --gn-font-mono: 'IBM Plex Mono', 'JetBrains Mono', 'IBM Plex Sans JP', monospace;
 
   /* Spacing Scale (strict ladder) */
   --gn-space-0: 0px;
@@ -55,15 +55,15 @@
 
 /* ---------- Brand Surface (default) ---------- */
 :root, [data-surface="brand"] {
-  --gn-border-w: 3px;
-  --gn-border-w-heavy: 4px;
-  --gn-shadow-sm: 4px 4px 0px #0F172A;
-  --gn-shadow-md: 6px 6px 0px #0F172A;
-  --gn-shadow-lg: 10px 10px 0px #0F172A;
-  --gn-shadow-yel: 6px 6px 0px #FACC15;
+  --gn-border-w: 2px;
+  --gn-border-w-heavy: 2px;
+  --gn-shadow-sm: 3px 3px 0px #0F172A;
+  --gn-shadow-md: 4px 4px 0px #0F172A;
+  --gn-shadow-lg: 6px 6px 0px #0F172A;
+  --gn-shadow-yel: 4px 4px 0px #E2B535;
   --gn-shadow-float: 6px 6px 0px #0F172A;
 
-  --gn-chrome: #38BDF8;
+  --gn-chrome: #72B8D8;
   --gn-panel: #FFFFFF;
   --gn-subtle: #F8FAFC;
   --gn-elevated: #FFFFFF;
@@ -121,7 +121,7 @@
   --gn-trace-limit: #DC2626;
   --gn-trace-ref: #64748B;
   --gn-trace-dash: 6 4; /* measured data is always dashed */
-  --gn-copper: #FACC15;
+  --gn-copper: #E2B535;
 
   --gn-dur-fast: 100ms;
   --gn-dur-base: 180ms;
@@ -151,9 +151,9 @@
   --gn-line-subtle: #1E293B;
   --gn-line-default: #334155;
   --gn-line-strong: #94A3B8;
-  --gn-focus: #38BDF8;
-  --gn-trace-s11: #38BDF8;
-  --gn-trace-target: #FACC15;
+  --gn-focus: #72B8D8;
+  --gn-trace-s11: #72B8D8;
+  --gn-trace-target: #E2B535;
   --gn-trace-s21: #34D399;
   --gn-trace-meas: #F8FAFC;
   --gn-trace-limit: #F87171;
@@ -199,10 +199,11 @@
 /* Digits never shift width while values update */
 .gn-kpi-value, .gn-input, .gn-bubble, .gn-code, .gn-badge, .gn-tab, .gn-table, .gn-statusbar { font-variant-numeric: tabular-nums; }
 
-/* Blueprint Drafting Grid Surface (flat #38BDF8 + 20px / 80px vector grid tile, zero gradient) */
+/* Blueprint Drafting Grid Surface (flat #72B8D8 + calibrated 20px / 80px vector grid tile, zero gradient) */
 .gn-blueprint {
   background-color: var(--gn-sky);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none'%3E%3Cpath d='M20.5 0V80M0 20.5H80M40.5 0V80M0 40.5H80M60.5 0V80M0 60.5H80' stroke='%23E0F2FE' stroke-opacity='.45'/%3E%3Cpath d='M.5 0V80M0 .5H80' stroke='%23FFF' stroke-opacity='.7'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M20 0V80M40 0V80M60 0V80M0 20H80M0 40H80M0 60H80' stroke='%23FFFFFF' stroke-opacity='.22'/%3E%3Cpath d='M0 0V80M0 0H80' stroke='%23FFFFFF' stroke-opacity='.44' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size: 80px 80px;
 }
 
 /* Structural Serious-SaaS Panel */
@@ -222,7 +223,7 @@
   box-shadow: var(--gn-shadow-yel);
 }
 
-/* Primary CTA Button (Copper Yellow + Deep Ink, 11.7:1 AAA, full states) */
+/* Primary CTA Button (Copper Yellow + Deep Ink, 9.3:1 AAA, full states) */
 .gn-btn {
   display: inline-flex;
   align-items: center;
@@ -237,7 +238,7 @@
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 4px 4px 0px var(--gn-btn-shade, var(--gn-ink));
+  box-shadow: 3px 3px 0px var(--gn-btn-shade, var(--gn-ink));
   min-height: 44px;
   transition: transform var(--gn-dur-fast) var(--gn-ease);
 }
@@ -257,13 +258,13 @@
   text-underline-offset: 4px;
 }
 @media (hover: hover) {
-  .gn-btn:not(.gn-btn-ghost):hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--gn-btn-shade, var(--gn-ink)); }
+  .gn-btn:not(.gn-btn-ghost):hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0px var(--gn-btn-shade, var(--gn-ink)); }
   .gn-btn-primary:hover:not(:disabled) { background-color: var(--gn-yellow-hover); }
   .gn-btn-secondary:hover:not(:disabled) { background-color: var(--gn-sky-tint); }
   .gn-btn-ink:hover:not(:disabled) { --gn-btn-shade: var(--gn-yellow); }
   .gn-btn-ghost:hover:not(:disabled) { background-color: var(--gn-sky-tint); color: var(--gn-ink); }
 }
-.gn-btn:not(.gn-btn-ghost):active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--gn-btn-shade, var(--gn-ink)); }
+.gn-btn:not(.gn-btn-ghost):active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--gn-btn-shade, var(--gn-ink)); }
 .gn-btn-ghost:active:not(:disabled) { background-color: var(--gn-yellow); color: var(--gn-ink); }
 
 .gn-btn:focus-visible,
@@ -333,7 +334,7 @@
 
 /* ==========================================================================
    Component Layer — LP / Product UI / Slides
-   Every box: 0px corners, full-perimeter 3px ink border, zero blur.
+   Every box: 0px corners, full-perimeter 2px precision ink border, zero blur.
    ========================================================================== */
 
 /* Deep Ink surface context: flips focus rings, frames and shadows for dark areas */
@@ -567,7 +568,7 @@
 .gn-check input:checked { background-color: var(--gn-yellow); box-shadow: inset 0 0 0 4px var(--gn-white); }
 .gn-check input:focus-visible { outline: 3px solid var(--gn-ink); outline-offset: 3px; }
 
-/* Insulation Frame (maximalism law 3): white edge 16px + 4px ink outline + hard shadow.
+/* Insulation Frame (maximalism law 3): white edge 16px + 2px ink outline + hard shadow.
    Put between any dense background and the foreground hero. */
 .gn-insulate { min-width: 0; padding: var(--gn-space-200); border: var(--gn-border-w-heavy) solid var(--gn-ink); background-color: var(--gn-white); color: var(--gn-ink); box-shadow: var(--gn-shadow-lg); }
 
@@ -590,20 +591,23 @@
   line-height: 28px;
   font-weight: 700;
   white-space: nowrap;
-  filter: drop-shadow(6px 6px 0 var(--gn-ink));
+  filter: drop-shadow(4px 4px 0 var(--gn-ink));
 }
 .gn-bubble::before, .gn-bubble::after { content: ""; position: absolute; top: 100%; clip-path: polygon(0 0, 100% 0, 0 100%); }
 .gn-bubble::before { left: var(--gn-bubble-x); width: 30px; height: 30px; background-color: var(--gn-ink); }
-.gn-bubble::after { left: calc(var(--gn-bubble-x) + 3px); width: 22.75px; height: 22.75px; margin-top: -1px; background-color: var(--gn-bubble-fill); }
+.gn-bubble::after { left: calc(var(--gn-bubble-x) + 2px); width: 25px; height: 25px; margin-top: -1px; background-color: var(--gn-bubble-fill); }
 .gn-bubble-tail-30::before { width: 48px; height: 27.7px; }
-.gn-bubble-tail-30::after { width: 39px; height: 22.5px; }
+.gn-bubble-tail-30::after { width: 41.5px; height: 24px; }
 .gn-bubble-tail-r::before, .gn-bubble-tail-r::after { left: auto; clip-path: polygon(0 0, 100% 0, 100% 100%); }
 .gn-bubble-tail-r::before { right: var(--gn-bubble-x); }
-.gn-bubble-tail-r::after { right: calc(var(--gn-bubble-x) + 3px); }
+.gn-bubble-tail-r::after { right: calc(var(--gn-bubble-x) + 2px); }
+.gn-bubble-up::before, .gn-bubble-up::after, .gn-bubble.is-up::before, .gn-bubble.is-up::after { top: auto; bottom: 100%; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.gn-bubble-up::after, .gn-bubble.is-up::after { margin: 0 0 -1px; }
+.gn-bubble-up.gn-bubble-tail-r::before, .gn-bubble-up.gn-bubble-tail-r::after, .gn-bubble.is-up.gn-bubble-tail-r::before, .gn-bubble.is-up.gn-bubble-tail-r::after { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 .gn-bubble-yellow { --gn-bubble-fill: var(--gn-yellow); }
 .gn-bubble-ink { --gn-bubble-fill: var(--gn-ink); color: var(--gn-yellow); }
-.gn-bubble-sm { padding: var(--gn-space-50) var(--gn-space-100); font-size: 14px; line-height: 20px; filter: drop-shadow(4px 4px 0 var(--gn-ink)); }
-.gn-bubble-lg { padding: var(--gn-space-100) var(--gn-space-300); font-size: 20px; line-height: 28px; filter: drop-shadow(8px 8px 0 var(--gn-ink)); }
+.gn-bubble-sm { padding: var(--gn-space-50) var(--gn-space-100); font-size: 14px; line-height: 20px; filter: drop-shadow(3px 3px 0 var(--gn-ink)); }
+.gn-bubble-lg { padding: var(--gn-space-100) var(--gn-space-300); font-size: 20px; line-height: 28px; filter: drop-shadow(6px 6px 0 var(--gn-ink)); }
 
 /* Bubble Swarm stage: rows bleed off both edges, foreground goes in .gn-swarm-front */
 .gn-swarm { position: relative; display: grid; overflow: hidden; isolation: isolate; }

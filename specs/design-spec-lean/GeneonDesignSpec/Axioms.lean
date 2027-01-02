@@ -1,7 +1,7 @@
 /-
   GeneonDesignSpec.Axioms
   -----------------------
-  Formal Lean 4 specification for Geneon Design System v1.0.0.
+  Formal Lean 4 specification for Geneon Design System v1.2.0.
   Zero `sorry`, zero `admit`, zero `native_decide` — every mathematical
   brand guarantee (WCAG 2.1 contrast, 0px architectural corners, strict
   spacing ladder) is kernel-checked.
@@ -16,28 +16,28 @@ structure Rgb where
   b : Nat
   deriving Repr, DecidableEq
 
-def colorSky     : Rgb := ⟨0x38, 0xBD, 0xF8⟩ -- #38BDF8
+def colorSky     : Rgb := ⟨0x72, 0xB8, 0xD8⟩ -- #72B8D8
 def colorInk     : Rgb := ⟨0x0F, 0x17, 0x2A⟩ -- #0F172A
 def colorWhite   : Rgb := ⟨0xFF, 0xFF, 0xFF⟩ -- #FFFFFF
-def colorYellow  : Rgb := ⟨0xFA, 0xCC, 0x15⟩ -- #FACC15
+def colorYellow  : Rgb := ⟨0xE2, 0xB5, 0x35⟩ -- #E2B535
 def colorInkMute : Rgb := ⟨0x33, 0x41, 0x55⟩ -- #334155
 
 /-- Precomputed IEC 61966-2-1 sRGB linearized channel values scaled by 10^6
     for exact kernel arithmetic on the locked brand channels. -/
 def linChannelX1e6 (c : Nat) : Nat :=
   match c with
-  | 0x0F =>   4777  -- (15/255)
-  | 0x15 =>   7499  -- (21/255)
-  | 0x17 =>   8568  -- (23/255)
-  | 0x2A =>  23153  -- (42/255)
-  | 0x33 =>  33105  -- (51/255)
-  | 0x38 =>  39546  -- (56/255)
-  | 0x41 =>  52861  -- (65/255)
-  | 0x55 =>  90842  -- (85/255)
-  | 0xBD => 508881  -- (189/255)
-  | 0xCC => 603827  -- (204/255)
-  | 0xF8 => 938686  -- (248/255)
-  | 0xFA => 955973  -- (250/255)
+  | 0x0F =>    4777 -- (15/255)
+  | 0x17 =>    8568 -- (23/255)
+  | 0x2A =>   23153 -- (42/255)
+  | 0x33 =>   33105 -- (51/255)
+  | 0x35 =>   35601 -- (53/255)
+  | 0x41 =>   52861 -- (65/255)
+  | 0x55 =>   90842 -- (85/255)
+  | 0x72 =>  168269 -- (114/255)
+  | 0xB5 =>  462077 -- (181/255)
+  | 0xB8 =>  479320 -- (184/255)
+  | 0xD8 =>  686685 -- (216/255)
+  | 0xE2 =>  760525 -- (226/255)
   | 0xFF => 1000000 -- (255/255)
   | _    => (c * c * 1000000) / (255 * 255)
 
@@ -53,7 +53,7 @@ def contrastX10 (a b : Rgb) : Nat :=
   let lo := if la >= lb then lb else la
   ((hi + 50000) * 10 + (lo + 50000) / 2) / (lo + 50000)
 
--- Kernel-verified WCAG 2.1 theorems for the locked Geneon v1.0.0 palette:
+-- Kernel-verified WCAG 2.1 theorems for the locked Geneon v1.2.0 palette:
 theorem ink_on_white_is_aaa : contrastX10 colorInk colorWhite >= 70 := by decide
 theorem ink_on_yellow_is_aaa : contrastX10 colorInk colorYellow >= 70 := by decide
 theorem ink_on_sky_is_aaa : contrastX10 colorInk colorSky >= 70 := by decide
@@ -63,9 +63,9 @@ theorem white_on_sky_fails_aa : contrastX10 colorWhite colorSky < 45 := by decid
 
 theorem exact_wcag_ratios :
     contrastX10 colorInk colorWhite = 179 ∧
-    contrastX10 colorInk colorYellow = 117 ∧
-    contrastX10 colorInk colorSky = 83 ∧
-    contrastX10 colorWhite colorSky = 21 := by decide
+    contrastX10 colorInk colorYellow = 93 ∧
+    contrastX10 colorInk colorSky = 81 ∧
+    contrastX10 colorWhite colorSky = 22 := by decide
 
 /-- Strict 13-step spacing ladder from DESIGN.md §2-2. -/
 def spacingLadder : List Nat :=
@@ -129,11 +129,11 @@ def ruleMeta (r : RuleId) : RuleMeta :=
   match r with
   | .g1ColorCobalt =>
     ⟨r, "G1-COLOR-COBALT", "Color", "濃いコバルト青（#1D4ED8 / #1E40AF）の禁止",
-     "水色 #38BDF8（--gn-sky）と墨 #0F172A（--gn-ink）の4色パレットへ置き換えてください。",
+     "水色 #72B8D8（--gn-sky）と墨 #0F172A（--gn-ink）の4色パレットへ置き換えてください。",
      "brand.md §3"⟩
   | .g1ColorPurple =>
     ⟨r, "G1-COLOR-PURPLE", "Color", "紫・ネオン系スタートアップ配色の禁止",
-     "4色ロック（#38BDF8 / #0F172A / #FFFFFF / #FACC15）のみを使用してください。",
+     "4色ロック（#72B8D8 / #0F172A / #FFFFFF / #E2B535）のみを使用してください。",
      "brand.md §3"⟩
   | .g1ColorGradient =>
     ⟨r, "G1-COLOR-GRADIENT", "Color", "CSS グラデーション（linear/radial/conic-gradient）の禁止",
@@ -141,7 +141,7 @@ def ruleMeta (r : RuleId) : RuleMeta :=
      "brand.md §3 / DESIGN.md §5"⟩
   | .g1TokenDrift =>
     ⟨r, "G1-TOKEN-DRIFT", "TokenSSOT", "Geneon 主要トークン値の独自改変（ドリフト）禁止",
-     "--gn-sky=#38BDF8 / --gn-ink=#0F172A / --gn-white=#FFFFFF / --gn-yellow=#FACC15 を正本からそのまま参照してください。",
+     "--gn-sky=#72B8D8 / --gn-ink=#0F172A / --gn-white=#FFFFFF / --gn-yellow=#E2B535 を正本からそのまま参照してください。",
      "DESIGN.md §1, §6"⟩
   | .g2RadiusNonzero =>
     ⟨r, "G2-RADIUS-NONZERO", "Geometry", "角丸 0px 原則違反（丸四角カード・角丸ボタン禁止）",
@@ -153,7 +153,7 @@ def ruleMeta (r : RuleId) : RuleMeta :=
      "DESIGN.md §2-3"⟩
   | .g2BorderOneSided =>
     ⟨r, "G2-BORDER-ONESIDED", "Geometry", "片側ボーダー（border-left 色帯スロップ）の禁止",
-     "カード・枠は全周 3px または 4px solid #0F172A の均一枠にしてください。",
+     "カード・枠は全周 2px solid #0F172A の均一枠にしてください。",
      "DESIGN.md §2-3, §5"⟩
   | .g3FontSerif =>
     ⟨r, "G3-FONT-SERIF", "Typography", "Serif 体・明朝体の禁止（競合 ArenaPhysica 分離）",

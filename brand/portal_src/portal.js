@@ -2,7 +2,7 @@
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const DATA = JSON.parse($('#data').textContent);
-const INK = '#0F172A', SKY = '#38BDF8', WHITE = '#FFFFFF', YEL = '#FACC15';
+const INK = '#0F172A', SKY = '#72B8D8', WHITE = '#FFFFFF', YEL = '#E2B535';
 
 /* コピー・ダウンロード・通知 */
 let tt;
@@ -73,7 +73,7 @@ $$('.lab').forEach(lab => {
     const h = s.w / m.ratio, c = s.bg === 'ink' ? WHITE : INK;
     st.dataset.bg = s.bg; cl.style.setProperty('--w', s.w + 'px'); cl.style.setProperty('--h', h + 'px');
     $('.t', cl).textContent = `0.5× = ${(h / 2).toFixed(1)}px`; $('.b', cl).textContent = `${s.w} × ${h.toFixed(1)}px`;
-    note.textContent = s.bg === 'sky' ? '水色の上は墨ロゴに固定しています。白ロゴは 2.1:1 で禁止です。' : s.bg === 'ink' ? '墨の上は白抜きにします（17.9:1）。' : '白の上は墨ロゴにします（17.9:1）。';
+    note.textContent = s.bg === 'sky' ? '水色の上は墨ロゴに固定しています。白ロゴは 2.2:1 で禁止です。' : s.bg === 'ink' ? '墨の上は白抜きにします（17.9:1）。' : '白の上は墨ロゴにします（17.9:1）。';
     s.svg = m.svg.replaceAll(INK, c); s.name = `${m.file}-${c === INK ? 'ink' : 'white'}.svg`;
   };
   group($('[data-g=bg]', lab), v => { s.bg = v; draw(); });
@@ -242,8 +242,8 @@ render(); live(); document.fonts.ready.then(() => { render(); });
     [36, 6, 'l', 'y', 'dr', 2, 'GERBER READY'], [43, 12, 'l', 'k', 'dl', 3, 'DRC OK'],
     [82, 5, 'l', 'w', 'dl', 1, '28.0 GHz'], [95, 6, 'l', 'k', 'dr', 1, 'εr 3.66'], [75, 12, 'l', 'b', 'dr', 2, '3D FDTD'], [88, 14, 'x', 'y', 'dl', 3, 'S11 -28.4 dB'], [97, 22, 'l', 'w', 'ul', 2, 'PORT 1'],
     [4, 41, 'x', 'w', 'dr', 3, '50Ω LOCK'], [15, 47, 'l', 'k', 'ur', 2, 'BW 166 MHz'], [4, 48, 'l', 'y', 'dl', 1, 'λ/4'],
-    [96, 43, 'x', 'k', 'dl', 3, '64×64 Cu'], [86, 49, 'l', 'w', 'ul', 2, 'tanδ 0.004'], [98, 53, 'l', 'y', 'dl', 1, '4.2 s'],
-    [4, 77, 'l', 'b', 'ur', 1, 'Cu 18μm'], [11, 84, 'x', 'w', 'ur', 3, 'SIM = REAL.'], [4, 91.5, 'l', 'y', 'ur', 2, '2.45 GHz'], [20, 93, 'l', 'k', 'ul', 2, 'VIA 0.3 mm'],
+    [96, 43, 'x', 'k', 'dl', 3, '64×64 Cu'], [86, 49, 'l', 'w', 'ul', 2, 'tanδ 0.004'], [96, 51, 'l', 'y', 'dl', 1, '4.2 s'],
+    [4, 77, 'l', 'b', 'ur', 1, 'Cu 18μm'], [11, 84, 'x', 'w', 'ur', 3, 'SIM = REAL.'], [4, 91.5, 'l', 'y', 'ur', 2, '2.45 GHz'], [18, 92, 'l', 'k', 'ul', 2, 'VIA 0.3 mm'],
     [37, 86, 'l', 'w', 'ul', 1, 'SMA'], [45, 92, 'x', 'y', 'ur', 3, '64×64 Cu'], [55, 88, 'l', 'k', 'ur', 2, 'REV.A'],
     [90, 78, 'l', 'w', 'ul', 1, '5.80 GHz'], [75, 88, 'l', 'y', 'ul', 1, 'PORT 2'], [84, 93, 'x', 'k', 'ur', 2, 'GERBER READY'], [95, 86, 'x', 'y', 'ul', 3, '50Ω LOCK'], [98, 95, 'm', 'w', 'ul', 3, 'FIG. 02']];
   /* 70%: 四隅に 4〜5 個ずつの束。あいだから方眼と銅箔を見せる */

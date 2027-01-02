@@ -1,14 +1,14 @@
-/* Tailwind CSS v4 Theme Extension for Geneon Design System v1.0.0 */
+/* Tailwind CSS v4 Theme Extension for Geneon Design System v1.2.0 */
 @theme {
-  --color-gn-sky: #38BDF8;
-  --color-gn-sky-tint: #E0F2FE;
-  --color-gn-sky-hover: #0EA5E9;
+  --color-gn-sky: #72B8D8;
+  --color-gn-sky-tint: #EBF4F9;
+  --color-gn-sky-hover: #5AA4C6;
   --color-gn-ink: #0F172A;
   --color-gn-ink-muted: #334155;
   --color-gn-white: #FFFFFF;
   --color-gn-surface: #F8FAFC;
-  --color-gn-yellow: #FACC15;
-  --color-gn-yellow-hover: #EAB308;
+  --color-gn-yellow: #E2B535;
+  --color-gn-yellow-hover: #CFA020;
   --color-gn-success: #059669;
   --color-gn-warning: #D97706;
   --color-gn-danger: #DC2626;
@@ -16,13 +16,13 @@
 
   --font-sans: "IBM Plex Sans JP", "Noto Sans JP", sans-serif;
   --font-display: "LINE Seed JP", "IBM Plex Sans JP", sans-serif;
-  --font-mono: "IBM Plex Mono", "JetBrains Mono", monospace;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", "IBM Plex Sans JP", monospace;
 
   --radius-none: 0px;
-  --shadow-hard-sm: 4px 4px 0px #0F172A;
-  --shadow-hard-md: 6px 6px 0px #0F172A;
-  --shadow-hard-lg: 10px 10px 0px #0F172A;
-  --shadow-hard-yel: 6px 6px 0px #FACC15;
+  --shadow-hard-sm: 3px 3px 0px #0F172A;
+  --shadow-hard-md: 4px 4px 0px #0F172A;
+  --shadow-hard-lg: 6px 6px 0px #0F172A;
+  --shadow-hard-yel: 4px 4px 0px #E2B535;
 
   --ease-geneon: cubic-bezier(0.22, 1, 0.36, 1);
 }

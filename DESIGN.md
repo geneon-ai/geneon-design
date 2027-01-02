@@ -1,6 +1,6 @@
-# Geneon Design System v1.1.0 実装仕様書（`DESIGN.md`）
+# Geneon Design System v1.2.0 実装仕様書（`DESIGN.md`）
 
-- **Version**: `1.1.0`（2027-01-01 敵対的監査反映・Brand / System UI 2 層分離ロック）
+- **Version**: `1.2.0`（2027-01-02 LP 準拠・彩度抑制ブループリント＆2px 精密枠・認知負荷削減ロック）
 - **ブランド規則正本**: [`brand.md`](./brand.md)
 - **AI 向け同梱リファレンス**: [`llms.txt`](./llms.txt) / [`skills/geneon-design-knowledge/SKILL.md`](./skills/geneon-design-knowledge/SKILL.md)
 - **インタラクティブ・ブランドガイド**: [`brand/index.html`](./brand/index.html)（GitHub Pages 公開用: [`docs/index.html`](./docs/index.html)）
@@ -54,22 +54,22 @@ python3 brand/build_portal.py
 | `Button-lg / md / sm` | `lg / base / sm` | `18/28`, `16/24`, `14/20` | `700` | `0.04em` | Mono 操作ボタン |
 | `Caption 1 / 2 / 3` | `sm / xs / xs` | `14/20`, `12/16`, `12/16` | `500 / 600 / 400` | `0.02–0.08em` | 図面注記・スタンプ札 |
 
-- 見出しは `text-wrap: balance`、本文は `text-wrap: pretty`。**日本語 2 行大見出し（Heading 1–3）には行間詰まり防止のため `line-height: 1.15–1.2` を適用する**。RF 数値・周波数・KPI・入力欄・表・CLI・吹き出しの数字には必ず `font-variant-numeric: tabular-nums` を指定する。
+- 見出しは `text-wrap: balance`、本文は `text-wrap: pretty`。**日本語 2 行大見出し（Heading 1–3）には行間詰まり防止のため `line-height: 1.15–1.2`（モバイル `390px` では Heading 1/2=`30px`・カード見出し=`24px`）を適用する**。等幅トークン `--gn-font-mono` には和文フォールバックとして `IBM Plex Sans JP` を末尾指定する。RF 数値・周波数・KPI・入力欄・表・CLI・吹き出しの数字には必ず `font-variant-numeric: tabular-nums` を指定する。
 
 ### 2-1-B. 2 層 Surface トークン分離（Brand Surface vs System UI Surface）
 LP・ポスター・Canva・動画のネオブルータリズム装飾を、毎日 8 時間使う RF 設計ツールへそのまま持ち込むと視線ノイズ過多（スロップ）になる。`tokens/tokens.css` は **5 つの共通 DNA（`0px` 直交角・同一書体・ぼかし影ゼロ・4 色アンカー・`+18.5°` 造形）** を共有しつつ、`[data-surface="brand"]` と `[data-surface="app"]`（Light / **Dark 標準推奨**）を厳格に分離する。
 
 | 設計軸 | Brand Surface（`[data-surface="brand"]`） | System UI — Light（`[data-surface="app"]`） | System UI — Dark（`[data-surface="app"][data-theme="dark"]` 推奨） |
 |---|---|---|---|
-| **背景（Chrome / Panel）** | Sky `#38BDF8` / White `#FFFFFF` | Chrome `#F1F5F9` / Panel `#FFFFFF` / Subtle `#F8FAFC` | Chrome `#090E1A` / Panel `#0F172A` / Elevated `#162033` |
+| **背景（Chrome / Panel）** | Sky `#72B8D8` / White `#FFFFFF` | Chrome `#F1F5F9` / Panel `#FFFFFF` / Subtle `#F8FAFC` | Chrome `#090E1A` / Panel `#0F172A` / Elevated `#162033` |
 | **文字（Primary / Muted）** | `#0F172A` / `#334155` | `#0F172A` / `#475569` / Dim `#64748B` | `#F8FAFC` / `#94A3B8` / Dim `#64748B` |
 | **角丸（Radius）** | `0px`（厳守） | **`0px`（厳守）** | **`0px`（厳守）** |
-| **枠線（3 段階階層）** | 全周 `3px` / `4px solid #0F172A` | Subtle `1px #E2E8F0` / Default `1px #CBD5E1` / Strong `1px #0F172A` | Subtle `1px #1E293B` / Default `1px #334155` / Strong `1px #94A3B8` |
-| **影（Shadow）** | `4/6/10px 0 #0F172A`（常設） | **インライン `none`**（浮遊層のみ `4px 4px 0 rgba(15,23,42,0.14)`） | **インライン `none`**（浮遊層のみ `4px 4px 0 rgba(0,0,0,0.45)`） |
+| **枠線（3 段階階層）** | 全周 `2px solid #0F172A`（精密枠） | Subtle `1px #E2E8F0` / Default `1px #CBD5E1` / Strong `1px #0F172A` | Subtle `1px #1E293B` / Default `1px #334155` / Strong `1px #94A3B8` |
+| **影（Shadow）** | `3/4/6px 0 #0F172A`（軽ハード影・常設） | **インライン `none`**（浮遊層のみ `4px 4px 0 rgba(15,23,42,0.14)`） | **インライン `none`**（浮遊層のみ `4px 4px 0 rgba(0,0,0,0.45)`） |
 | **色面積・黄の役割** | Sky 36% / Ink 32% / White 20% / Yellow 12% | Neutral 92% / Sky 5% / Yellow **≤ 3%**（主実行 CTA・銅箔/共振・2px 選択線のみ） | 同左 |
 | **密度（Bar / Control / Row）** | Nav `64px` / Btn `44–48px` / Row `48px` | Topbar `44px` / Status `24px` / Control `32px`（密 `28px`）/ Row `32px` | 同左 |
 | **モーション** | `220ms / 320ms / 600ms`（CTA 反発可） | **`100ms`**（状態切替）/ `180ms`（開閉）、**ホバー移動 (`translate`) 全面禁止** | 同左 |
-| **プロット多系列色** | 4 色ロック | `S11 #0284C7` / `Target #CA8A04` / `S21 #059669` / `Meas #0F172A (dashed)` / `Limit #DC2626` | `S11 #38BDF8` / `Cu/Res #FACC15` / `S21 #34D399` / `Meas #F8FAFC (dashed)` / `Limit #F87171` |
+| **プロット多系列色** | 4 色ロック | `S11 #0284C7` / `Target #CA8A04` / `S21 #059669` / `Meas #0F172A (dashed)` / `Limit #DC2626` | `S11 #72B8D8` / `Cu/Res #E2B535` / `S21 #34D399` / `Meas #F8FAFC (dashed)` / `Limit #F87171` |
 
 ### 2-2. 余白ラダー（厳守）
 以下の 13 段階以外の任意ピクセル値を禁止する（`--gn-space-*`）：
@@ -77,8 +77,8 @@ LP・ポスター・Canva・動画のネオブルータリズム装飾を、毎�
 
 ### 2-3. 角丸・枠線・ハード影
 - **角丸（Radius）**: すべての UI 要素・カード・ボタン・入力欄・吹き出し・スライド枠は **`border-radius: 0px`** 徹底。唯一の例外は OS アプリアイコンのスクワークル（`22%`）。
-- **枠線（Borders）**: Brand 層は全周 `3px solid #0F172A`（主要フレームは `4px solid #0F172A`）。App 層は 3 段階 `1px` 枠。カードの片側だけに太帯を貼る `border-left` 色帯スロップ（`4–8px`）は禁止（例外: App 層テーブルの選択行インジケータ `2px` 左レールのみ許可）。
-- **影（Shadows）**: ぼかし半径 `0px` の黒ベタオフセット影のみ許可（`4px 4px 0 #0F172A` / `6px 6px 0 #0F172A` / `10px 10px 0 #0F172A` / 暗面上は `6px 6px 0 #FACC15`）。`blur > 0` の影は全面禁止。
+- **枠線（Borders）**: Brand 層は全周 **`2px solid #0F172A`**（認知負荷を抑えた精密製図枠）。App 層は 3 段階 `1px` 枠。カードの片側だけに太帯を貼る `border-left` 色帯スロップ（`4–8px`）は禁止（例外: App 層テーブルの選択行インジケータ `2px` 左レールのみ許可）。
+- **影（Shadows）**: ぼかし半径 `0px` の軽黒ベタオフセット影のみ許可（`3px 3px 0 #0F172A` / `4px 4px 0 #0F172A` / `6px 6px 0 #0F172A` / 暗面上は `4px 4px 0 #E2B535`）。`blur > 0` の影は全面禁止。
 
 ### 2-4. モーション規約
 - イージング: 加重減速 **`cubic-bezier(0.22, 1, 0.36, 1)`** 固定（`ease` / `linear` 禁止）。
@@ -90,17 +90,17 @@ LP・ポスター・Canva・動画のネオブルータリズム装飾を、毎�
 
 ## 3. UI コンポーネント層（`tokens/tokens.css`・`.gn-*` クラス）
 
-すべての Web 操作要素は **Hover / Active / Focus（`3px solid #0F172A`＋`#FACC15` 外縁等の明確なリング）/ Loading（0px 硬質スケルトン）/ Empty / Error（インライン墨枠赤表示）** の 6 状態を必ず備える。
+すべての Web 操作要素は **Hover / Active / Focus（`3px solid #0F172A`＋`#E2B535` 外縁等の明確なリング）/ Loading（0px 硬質スケルトン）/ Empty / Error（インライン墨枠赤表示）** の 6 状態を必ず備える。
 
 | コンポーネント | クラス / トークン | 仕様 |
 |---|---|---|
-| **ナビゲーション** | `.gn-nav` | 高さ `64px`、下端 `3px solid #0F172A`、`960px` 未満でモバイルメニューへ格納。左端は必ず `Geneon` 単体ワードマーク（`G Geneon` 二重表記禁止）。 |
-| **ボタン・操作系（Brand 層）** | `.gn-btn`（`.gn-btn-primary` / `.gn-btn-secondary` / `.gn-btn-ink`） | Brand 層（LP・ポータル等）の操作ボタン（最小 `44–48px`・`3px` 墨枠・ハード影）。※**System UI 層（App 向けボタン・入力・表・ワークベンチ部品）は v2.0 として実プロダクト設計時に `ui-research` からゼロ設計して追加予定**（色・寸法変数のみ先行保持）。 |
-| **製図背景** | `.gn-blueprint` | `#38BDF8` 地＋純 SVG パターン 2 段方眼（`20px` `#E0F2FE` / `80px` `#FFFFFF`）。CSS `linear-gradient` を使わない。 |
-| **絶縁フレーム・カード** | `.gn-frame` / `.gn-island` / `.gn-insulate` / `.gn-kpi` / `.gn-pair` | 白絶縁縁（`12–16px`）＋全周 `3–4px` 墨枠＋ハード影。 |
-| **データ表** | `.gn-table` | 見出し行は墨地 `#0F172A` × 黄字 `#FACC15`、強調行は黄地 `#FACC15` × 墨字 `#0F172A`、`tabular-nums` 必須。根拠未実測の例示値には必ず `SAMPLE DATA` を明記する。 |
+| **ナビゲーション（LP 推奨 / 文書用）** | `.gn-nav-dock` / `.gn-nav` | **LP 推奨（`.gn-nav-dock`）**: 画面下部中央に固定する墨 `#0F172A` 単一面モーフィングドック（`0px` 角・閉 `340px`→開 `496px`・幅→高さ→リンク順次展開・ホバー時他リンク 32% 減光＋黄ダッシュ `—`）。ドキュメント向けには上部 `64px` `.gn-nav`（下端 `2px` 墨線）も併用可。いずれも `Geneon` 単体ワードマークのみ。 |
+| **ボタン・操作系（Brand 層）** | `.gn-btn`（`.gn-btn-primary` / `.gn-btn-secondary` / `.gn-btn-ink`） | Brand 層（LP・ポータル等）の操作ボタン（最小 `44–48px`・`2px` 墨枠・軽ハード影（`3px`））。※**System UI 層（App 向けボタン・入力・表・ワークベンチ部品）は v2.0 として実プロダクト設計時に `ui-research` からゼロ設計して追加予定**（色・寸法変数のみ先行保持）。 |
+| **製図背景** | `.gn-blueprint` | `#72B8D8` 抑彩度ブループリント地＋純 SVG パターン 2 段方眼（`20px` `#FFFFFF` 22% / `80px` `#FFFFFF` 44% `1.5px`）。CSS `linear-gradient` を使わない。 |
+| **絶縁フレーム・カード** | `.gn-frame` / `.gn-island` / `.gn-insulate` / `.gn-kpi` / `.gn-pair` | 白絶縁縁（`12–16px`）＋全周 `2px` 精密墨枠＋軽ハード影。 |
+| **データ表** | `.gn-table` | 見出し行は墨地 `#0F172A` × 黄字 `#E2B535`、強調行は黄地 `#E2B535` × 墨字 `#0F172A`、`tabular-nums` 必須。根拠未実測の例示値には必ず `SAMPLE DATA` を明記する。 |
 | **タブ・アラート・CLI** | `.gn-tabs` / `.gn-alert` / `.gn-code` | 選択タブは墨地×黄字。CLI は墨地 `#0F172A` × 白字（キーワード黄・文字列水色）。 |
-| **建築吹き出し群** | `.gn-bubble` / `.gn-swarm` | `0px` 角＋`3px` 墨枠＋`30°/45°` 鋭角三角しっぽ（向き混在）＋ハード影。L2 背景層では等間隔整列を避け、大小の吹き出し同士を多層 `z-index` で積極的に重ね合わせて高密度に敷き詰める（前面主役は `.gn-insulate` で絶縁）。 |
+| **建築吹き出し群** | `.gn-bubble` / `.gn-swarm` | `0px` 角＋`2px` 精密墨枠＋`30°/45°` 鋭角三角しっぽ（下向き・上向き `.gn-bubble-up` / `.is-up` 混在）＋軽ハード影（`3/4/6px`）。ポスターでは多層 `z-index` 重ね合わせ、LP では控えめな四隅アクセント配置（`opacity: .92`・`1199px` 以下非表示）を採る。 |
 
 ---
 
@@ -110,7 +110,7 @@ Canva インポート用ネイティブ編集可能 `.pptx` およびプレゼ�
 - **キャンバス**: `16:9`（`1920×1080px` / `13.333×7.5 in`）、安全マージン周囲 **`80px`**、基準グリッド **`40px`**。
 - **書体**: `IBM Plex Sans JP`＋`IBM Plex Mono`（Canva 互換フォールバックは `Noto Sans JP Bold`）。セリフ・斜体禁止。
 - **ロゴ配置**: 透過 PNG（`brand/generated/png/`）を縦横比固定で配置。表紙・中表紙・本文とも `Geneon` 単体のみ（`G Geneon` 禁止）。
-- **密度切替**: 表紙・中表紙は水色 `#38BDF8` 全面ブループリント（装飾密度 `70–85%`）、本文スライドは白地 `#FFFFFF`＋上端ルーラー帯＋`0px` 墨枠＆ハード影（装飾密度 `20–30%`）。
+- **密度切替**: 表紙・中表紙は抑彩度水色 `#72B8D8` 全面ブループリント（装飾密度 `60–80%`）、本文スライドは白地 `#FFFFFF`＋上端ルーラー帯＋`0px` `2px` 精密墨枠＆軽ハード影（装飾密度 `20–30%`）。
 - **1 スライド 1 主張**: 過剰な箇条書き詰め込みや丸四角シャドウカード乱立を禁止。未確定の顧客数値・ロゴ・実績は捏造せず `{{placeholder}}` または `SAMPLE DATA` として明示する。
 
 ---
@@ -120,7 +120,7 @@ Canva インポート用ネイティブ編集可能 `.pptx` およびプレゼ�
 | 項目 | Do（合格） | Don't（P0 失格） |
 |---|---|---|
 | **ロゴ** | テキスト可能面は `Geneon` 単体、正方形極小枠だけ `G` 単体 | `[G] Geneon` 横並び、水色地上の白ロゴ、縦横比歪み、`<text>` 残存 SVG |
-| **配色・影** | 4 色ベタ塗り＋`0px` 角＋全周 `3–4px` 墨枠＋ハード影 | 濃いコバルト `#1D4ED8/#1E40AF`、紫グラデ、ぼかし影、角丸カード、片側 `border-left` 色帯 |
+| **配色・影** | 4 色ベタ塗り（`#72B8D8/#0F172A/#FFFFFF/#E2B535`）＋`0px` 角＋全周 `2px` 精密墨枠＋軽ハード影 | 濃いコバルト `#1D4ED8/#1E40AF`、紫グラデ、ぼかし影、角丸カード、片側 `border-left` 色帯 |
 | **競合分離** | 64×64 銅箔トポロジ・S11 共振曲線・FDTD 波面・T1/T2 写真 | **スミスチャート**、**Serif 体**、汎用リロード矢印、マウスカーソル、Wi-Fi 弧 |
 | **写真** | `prepare_brand_photo.py` で事前焼き込みした T1 / T2＋`licenses.md` | 生カラー写真直貼り、CSS `filter` 疑似加工、`UNCALIBRATED` 映り込み放置 |
 | **コピー** | 周波数・dB・秒数などの物理実測で静かに言い切る。**1 行コピー（見出し・宣言・タグライン）は末尾に「。」を付けない** | 根拠なき数値捏造、空疎な誇張語（`圧倒的`/`革新的`/`業界初`/`seamless`/`revolutionary` 等）、**1 行コピー末尾の「。」**、旧表現「人間を排除する」 |
@@ -132,7 +132,7 @@ Canva インポート用ネイティブ編集可能 `.pptx` およびプレゼ�
 ### 機械検証の検査項目
 `python3 scripts/verify_design_system.py` は以下を自動判定し、1 件でも違反があれば終了コード `1` で止まる：
 1. `brand.md`・`DESIGN.md`・`llms.txt`・`SKILL.md`・`tokens.json`・`media-tokens.json` のバージョン完全同期。
-2. `tokens.json` / `tokens.css` / `tailwind.theme.css` / `media-tokens.json` 間の 4 色 HEX 整合と WCAG 2.1 実測値検算（`17.9 / 8.3 / 11.7 / 2.1`）。
+2. `tokens.json` / `tokens.css` / `tailwind.theme.css` / `media-tokens.json` 間の 4 色 HEX 整合と WCAG 2.1 実測値検算（`17.9 / 8.1 / 9.3 / 2.2`）。
 3. 禁止色（`#1D4ED8` / `#1E40AF`）、`linear-gradient`/`radial-gradient`（CSS 内）、ぼかし影（`blur > 0`）の検出 0 件。
 4. `brand/masters/` および `brand/generated/svg/` 全 SVG の `<text>` 0 件と `svg_audit.py` **`100/100`**。
 5. `brand/generated/png/`（15 点以上）・`web-icons/`（必須 8 点以上）・`brand/icons/`（24 点＝ブランド 18 点＋App 操作 6 点＋`geneon-icons-sprite.svg`＋`manifest.json`）の存在検証。

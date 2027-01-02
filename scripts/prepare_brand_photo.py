@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageFilter, ImageOps
 
 INK = (15, 23, 42)      # #0F172A
-SKY = (56, 189, 248)    # #38BDF8
+SKY = (114, 184, 216)   # #72B8D8
 W   = (255, 255, 255)   # #FFFFFF
 
 def preprocess(img_path: Path, max_w: int = 1800) -> Image.Image:
@@ -19,7 +19,7 @@ def preprocess(img_path: Path, max_w: int = 1800) -> Image.Image:
     return ImageOps.autocontrast(im, cutoff=2)
 
 def bake_t1(gray: Image.Image, lo_sky: int = 92, lo_white: int = 188) -> Image.Image:
-    """T1 Architectural Duotone: crisp 3-stop hard quantization (#0F172A / #38BDF8 / #FFFFFF)."""
+    """T1 Architectural Duotone: crisp 3-stop hard quantization (#0F172A / #72B8D8 / #FFFFFF)."""
     g = gray.filter(ImageFilter.GaussianBlur(1.2))
     out = Image.new("RGB", g.size, INK)
     for lo, col in ((lo_sky, SKY), (lo_white, W)):

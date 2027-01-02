@@ -1,17 +1,17 @@
 {
-  "$comment": "Machine-readable flattened media tokens for geneon-studio (Canva 16:9 .pptx slides, posters, graphics, videos). Derived from tokens/tokens.json v1.0.0.",
-  "version": "1.1.0",
-  "lockedDate": "2027-01-01",
+  "$comment": "Machine-readable flattened media tokens for geneon-studio (Canva 16:9 .pptx slides, posters, graphics, videos). Derived from tokens/tokens.json v1.2.0.",
+  "version": "1.2.0",
+  "lockedDate": "2027-01-02",
   "colors": {
-    "sky": "#38BDF8",
-    "skyTint": "#E0F2FE",
-    "skyHover": "#0EA5E9",
+    "sky": "#72B8D8",
+    "skyTint": "#EBF4F9",
+    "skyHover": "#5AA4C6",
     "ink": "#0F172A",
     "inkMuted": "#334155",
     "white": "#FFFFFF",
     "surfaceSubtle": "#F8FAFC",
-    "yellow": "#FACC15",
-    "yellowHover": "#EAB308",
+    "yellow": "#E2B535",
+    "yellowHover": "#CFA020",
     "success": "#059669",
     "warning": "#D97706",
     "danger": "#DC2626",
@@ -22,10 +22,10 @@
   },
   "wcagContrast": {
     "inkOnWhite": 17.9,
-    "inkOnSky": 8.3,
-    "inkOnYellow": 11.7,
+    "inkOnSky": 8.1,
+    "inkOnYellow": 9.3,
     "whiteOnInk": 17.9,
-    "whiteOnSky_FORBIDDEN": 2.1
+    "whiteOnSky_FORBIDDEN": 2.2
   },
   "fonts": {
     "sans": "IBM Plex Sans JP",
@@ -36,11 +36,11 @@
   "geometry": {
     "cornerRadiusPx": 0,
     "appIconSquirclePct": 22,
-    "borderStructuralPx": 3,
-    "borderHeavyPx": 4,
-    "shadowOffsetSmPx": 4,
-    "shadowOffsetMdPx": 6,
-    "shadowOffsetLgPx": 10,
+    "borderStructuralPx": 2,
+    "borderHeavyPx": 2,
+    "shadowOffsetSmPx": 3,
+    "shadowOffsetMdPx": 4,
+    "shadowOffsetLgPx": 6,
     "shadowBlurPx": 0,
     "logoSlantDeg": 18.5,
     "dynamicPanelSlantDeg": 30

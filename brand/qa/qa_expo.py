@@ -24,7 +24,7 @@ def share(png, hit):
 
 
 BLACK = """q => document.querySelectorAll(q).forEach(i => { i.dataset.h = i.getAttribute('href'); i.setAttribute('href', "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='480'%3E%3Crect width='640' height='480'/%3E%3C/svg%3E"); })"""
-SKY = lambda r, g, b: 50 <= r <= 250 and g >= 185 and b >= 240 and b - r >= 5  # 地の水色と、その上の方眼線(水色〜淡色)
+SKY = lambda r, g, b: 100 <= r <= 245 and g >= 175 and b >= 205 and b - r >= 8  # 地の水色(#72B8D8)と、その上の方眼線
 YEL = lambda r, g, b: r > 180 and g > 140 and b < 110 and r - b > 90
 with sync_playwright() as p:
     b = p.chromium.launch()
